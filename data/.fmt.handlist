@@ -1,0 +1,4 @@
+version: 1
+allow:
+  - non-complex-one-line-seq
+  - one-line-in-multi-line-text
