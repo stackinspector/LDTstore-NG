@@ -1,0 +1,30 @@
+{
+  "version": "5",
+  "specifiers": {
+    "npm:preact-render-to-string@6.8.3": "6.8.3_preact@11.2.0",
+    "npm:preact@11.2.0": "11.2.0_preact-render-to-string@6.8.3"
+  },
+  "npm": {
+    "preact-render-to-string@6.8.3_preact@11.2.0": {
+      "integrity": "sha512-yg04edGH7f5yfBUV4uyL2brzPB3e26AimLO5WNfUtwoCv8LBJ7Z+dElG8P5v+o8UqMUM6kZhnn4I/HEXNyP0ZQ==",
+      "dependencies": [
+        "preact"
+      ]
+    },
+    "preact@11.2.0_preact-render-to-string@6.8.3": {
+      "integrity": "sha512-/HfHI/7N84e6GrWBJ3J280z3mLaRJiDcSvj/A+y/4AbLnND/1UlGHe1sR6oYuTGwId0nP7dqDU9OnLxMPZ7xBg==",
+      "dependencies": [
+        "preact-render-to-string"
+      ],
+      "optionalPeers": [
+        "preact-render-to-string"
+      ]
+    }
+  },
+  "workspace": {
+    "dependencies": [
+      "npm:preact-render-to-string@6.8.3",
+      "npm:preact@11.2.0"
+    ]
+  }
+}

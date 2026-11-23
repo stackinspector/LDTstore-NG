@@ -1,0 +1,63 @@
+# Roadmap
+
+按"先能验证、再换实现"的顺序推进。每一项都写清**验收标准**，避免"感觉做完了"。
+
+## 已完成
+
+- [x] **M0 黄金快照**：旧站生产产物冻结在 `../ldtstore-homepage/snapshot/`，
+      带 `meta.json` / `SHA256SUMS` / `verify.py`（SRI 归一化后比对）。
+- [x] **前端骨架**：Deno + Preact 11，无 `node_modules`，`deno.lock` 锁定依赖。
+- [x] **plain 页还原**：预渲染、86 KiB 单文件、0 字节脚本、纯 CSS 三开关、打印样式。
+      验收：与旧版对照 `links=310 / headings=185` 全等，正文文本仅多出"简洁版"三字。
+- [x] **图形页骨架（瓦片 + 所有应用）**：Fluent 风格磁贴主屏、Windows「所有程序」式分类页、
+      右侧抽屉（工具详情 / 分组列表 / 分类列表）、搜索过滤、明暗与移动端适配。
+      13 个磁贴 / 8 个分类 chip / 153 个工具；island 19 KiB；无 hydration 警告。
+
+## 进行中
+
+- [ ] **图形页面设计敲定**：当前是 v0 骨架（Fluent + 磁贴 + 所有应用），待评审后再细化视觉。
+
+## 待办（按依赖顺序）
+
+- [ ] **R1 富文本链接语法** ⚠️ **必须在 data-processor 定稿 IR 之前完成**
+      内容里现在直接写 `<b>`/`<br>`/`<a target="_blank">`，这带来三个问题：
+      排版信息泄漏进数据、构建期字符串 hack（旧的 `<a n`）、无法校验。
+      待定：段落/换行的映射、粗体、链接语法与转义、渲染出来的 a11y 属性。
+      落点：替换 `frontend/src/components/RichText.tsx`，并把 `data/` 里手写 HTML 清掉。
+      （**这是之前约好的提醒项。**）
+
+- [ ] **R2 handlist 依赖锁定**：按 commit 锁死（`git = ..., rev = ...`）。
+      需要确认：构建机/CI 能否直接访问该 remote（旧仓库曾有 GitHub → Forgejo 的
+      `insteadOf` rewrite，新仓库要避开这类环境依赖）。
+
+- [ ] **R3 data-processor**：Rust，handlist → 校验 → 归一化 IR（含 `ts-rs` 导出 TS 类型）。
+      验收：把一个类型写错/引用不存在的名字，能拿到带行列与"你是不是想写 X"的诊断；
+      IR 与 `frontend/src/types.ts` 的差异由编译器而非人眼发现。
+
+- [ ] **R4 图形页前端**：首页 / LDTools 主屏 / 分类 / 搜索，岛屿化水合。
+      验收：禁用 JS 仍能看到全部内容；首屏 HTML 不再内联 153 张卡片（改为按需）。
+
+- [ ] **R5 builder**：编排前端构建、按内容哈希命名、确定性 tar（排序 + 固定 mtime/mode/uid）。
+      验收：连续两次构建得到**相同 tar 哈希**。
+
+- [ ] **R6 部署与 CI**：`deploy` 子命令 + 发布后自检（HTTP 200 / 内容摘要 / robots）；
+      taroot 用 manifest 决定 `Cache-Control`（HTML `no-cache`，assets `immutable`）。
+      验收：一条命令上线，失败自动回滚。
+
+- [ ] **R7 把校验接入 CI**：`check-parity`、`snapshot/verify.py`、`deno check`、`deno lint`、
+      `cargo test`、tar 幂等检查。
+
+## 已定的决策
+
+| 决策 | 结论 |
+|---|---|
+| 前端框架 | Preact 11（JSX + 函数组件，4KB 级运行时；plain 页不水合） |
+| 前端工具链 | Deno，`npm:` 说明符 + `deno.lock`，**不引入打包器**（必要时 `deno bundle`） |
+| plain 页 | 0 字节脚本，三个开关用 CSS `:has()` |
+| 数据格式 | handlist（YAML 严格子集），不使用 JSON/YAML 直接写内容 |
+| JSLDR | 重构中忽略；`page-boot` 属于旧实验支线 |
+| 资产命名 | 内容哈希（不再用 commit） |
+| IR | 归一化、无 untagged 联合、无 flatten、顺序即数组顺序 |
+| 旧界面 | 图形页 UI 视为负资产，整体重做；只保留内容呈现逻辑（plain 页是其最完整形态） |
+| 跨类别项目 | **重复是预期语义**：同一工具在 primary 分组出现一次，再以 `[cross]` / `[cross-top]` 出现在其他分组；IR 用 memberships 表达，渲染必须全部保留 |
+| 磁贴动作 | `tool` → 打开**分组**列表；`category` → 打开**分类**列表；工具本身是叶子（详情） |

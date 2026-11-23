@@ -1,0 +1,959 @@
+{
+  "hero": [
+    {
+      "id": "PCWiki Beta",
+      "title": "PCWiki Beta",
+      "icon": "//s0.ldt.pc.wiki/image/icon/pcwiki.webp",
+      "size": "l1",
+      "href": "//r.ldt.pc.wiki/r/pcwiki-beta1/",
+      "action": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "测试文档",
+      "title": "测试文档",
+      "icon": "//s0.ldt.pc.wiki/image/icon/review.webp",
+      "size": "l2",
+      "href": null,
+      "action": {
+        "kind": "tool",
+        "target": "doc"
+      }
+    },
+    {
+      "id": "简洁版",
+      "title": "简洁版",
+      "icon": "//s0.ldt.pc.wiki/image/icon/ldtools.webp",
+      "size": "l2",
+      "href": "/plain.html",
+      "action": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "站点说明、赞助",
+      "title": "站点说明、赞助",
+      "icon": "//s0.ldt.pc.wiki/image/icon/about.webp",
+      "size": "l2",
+      "href": null,
+      "action": {
+        "kind": "side",
+        "target": "ldtools-about"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "title": "工具集合",
+      "tiles": [
+        {
+          "id": "图吧工具箱",
+          "title": "图吧工具箱",
+          "icon": "//s0.ldt.pc.wiki/image/icon/tbtool.webp",
+          "size": "s1",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "tbtool"
+          }
+        },
+        {
+          "id": "卡吧工具箱",
+          "title": "卡吧工具箱",
+          "icon": "//s0.ldt.pc.wiki/image/icon/kbtool.webp",
+          "size": "s1",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "kbtool"
+          }
+        },
+        {
+          "id": "Dism++",
+          "title": "Dism++",
+          "icon": "//s0.ldt.pc.wiki/image/icon/dismxx.webp",
+          "size": "s1",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "dismxx"
+          }
+        },
+        {
+          "id": "工具站推荐",
+          "title": "工具站推荐",
+          "icon": "//s0.ldt.pc.wiki/image/icon/other.webp",
+          "size": "s1",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "other-collection"
+          }
+        }
+      ]
+    },
+    {
+      "title": "站点链接",
+      "tiles": [
+        {
+          "id": "系统镜像",
+          "title": "系统镜像",
+          "icon": "//s0.ldt.pc.wiki/image/icon/os-images.webp",
+          "size": "s1",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "os-images"
+          }
+        },
+        {
+          "id": "官网驱动",
+          "title": "官网驱动",
+          "icon": "//s0.ldt.pc.wiki/image/icon/drv.webp",
+          "size": "s1",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "drv"
+          }
+        },
+        {
+          "id": "天梯图与数据",
+          "title": "天梯图与数据",
+          "icon": "//s0.ldt.pc.wiki/image/icon/rank.webp",
+          "size": "s1",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "rank"
+          }
+        },
+        {
+          "id": "教程集合",
+          "title": "教程集合",
+          "icon": "//s0.ldt.pc.wiki/image/icon/guide.webp",
+          "size": "s1",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "guide"
+          }
+        }
+      ]
+    },
+    {
+      "title": "工具下载",
+      "tiles": [
+        {
+          "id": "其他工具",
+          "title": "其他工具",
+          "icon": "//s0.ldt.pc.wiki/image/icon/other.webp",
+          "size": "s2",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "other-tool"
+          }
+        }
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "外设工具",
+      "title": "外设工具",
+      "icon": "//s0.ldt.pc.wiki/image/icon/peripheral.webp",
+      "size": "s2",
+      "href": null,
+      "action": {
+        "kind": "tool",
+        "target": "peripheral"
+      }
+    },
+    {
+      "id": "稳定性测试",
+      "title": "稳定性测试",
+      "icon": "//s0.ldt.pc.wiki/image/icon/burning.webp",
+      "size": "s2",
+      "href": null,
+      "action": {
+        "kind": "tool",
+        "target": "burning"
+      }
+    },
+    {
+      "id": "系统安装",
+      "title": "系统安装",
+      "icon": "//s0.ldt.pc.wiki/image/icon/prepare.webp",
+      "size": "s2",
+      "href": null,
+      "action": {
+        "kind": "tool",
+        "target": "prepare"
+      }
+    },
+    {
+      "id": "配置检测",
+      "title": "配置检测",
+      "icon": "//s0.ldt.pc.wiki/image/icon/info.webp",
+      "size": "m2",
+      "href": null,
+      "action": {
+        "kind": "tool",
+        "target": "info"
+      }
+    },
+    {
+      "id": "CPU工具",
+      "title": "CPU工具",
+      "icon": "//s0.ldt.pc.wiki/image/icon/cpu.webp",
+      "size": "s2",
+      "href": null,
+      "action": {
+        "kind": "tool",
+        "target": "cpu"
+      }
+    },
+    {
+      "id": "内存工具",
+      "title": "内存工具",
+      "icon": "//s0.ldt.pc.wiki/image/icon/memory.webp",
+      "size": "s2",
+      "href": null,
+      "action": {
+        "kind": "tool",
+        "target": "memory"
+      }
+    },
+    {
+      "id": "显卡工具",
+      "title": "显卡工具",
+      "icon": "//s0.ldt.pc.wiki/image/icon/gpu.webp",
+      "size": "s2",
+      "href": null,
+      "action": {
+        "kind": "tool",
+        "target": "gpu"
+      }
+    },
+    {
+      "id": "硬盘工具",
+      "title": "硬盘工具",
+      "icon": "//s0.ldt.pc.wiki/image/icon/disk.webp",
+      "size": "s2",
+      "href": null,
+      "action": {
+        "kind": "tool",
+        "target": "disk"
+      }
+    }
+  ],
+  "views": {
+    "tool": {
+      "title": "工具部分",
+      "groups": [
+        {
+          "title": "硬件类",
+          "items": [
+            {
+              "title": "CPU工具",
+              "icon": "//s0.ldt.pc.wiki/image/icon/cpu.webp",
+              "action": {
+                "kind": "tool",
+                "target": "cpu"
+              }
+            },
+            {
+              "title": "显卡工具",
+              "icon": "//s0.ldt.pc.wiki/image/icon/gpu.webp",
+              "action": {
+                "kind": "tool",
+                "target": "gpu"
+              }
+            },
+            {
+              "title": "内存工具",
+              "icon": "//s0.ldt.pc.wiki/image/icon/memory.webp",
+              "action": {
+                "kind": "tool",
+                "target": "memory"
+              }
+            },
+            {
+              "title": "硬盘工具",
+              "icon": "//s0.ldt.pc.wiki/image/icon/disk.webp",
+              "action": {
+                "kind": "tool",
+                "target": "disk"
+              }
+            },
+            {
+              "title": "外设工具",
+              "icon": "//s0.ldt.pc.wiki/image/icon/peripheral.webp",
+              "action": {
+                "kind": "tool",
+                "target": "peripheral"
+              }
+            },
+            {
+              "title": "综合工具",
+              "icon": "//s0.ldt.pc.wiki/image/icon/hardware.webp",
+              "action": {
+                "kind": "category",
+                "target": "hardware"
+              }
+            }
+          ]
+        },
+        {
+          "title": "用途类",
+          "items": [
+            {
+              "title": "检测工具",
+              "icon": "//s0.ldt.pc.wiki/image/icon/info.webp",
+              "action": {
+                "kind": "category",
+                "target": "info"
+              }
+            },
+            {
+              "title": "跑分工具",
+              "icon": "//s0.ldt.pc.wiki/image/icon/benchmark.webp",
+              "action": {
+                "kind": "category",
+                "target": "benchmark"
+              }
+            },
+            {
+              "title": "稳定性测试",
+              "icon": "//s0.ldt.pc.wiki/image/icon/burning.webp",
+              "action": {
+                "kind": "tool",
+                "target": "burning"
+              }
+            },
+            {
+              "title": "超频工具",
+              "icon": "//s0.ldt.pc.wiki/image/icon/overclocking.webp",
+              "action": {
+                "kind": "category",
+                "target": "overclocking"
+              }
+            }
+          ]
+        },
+        {
+          "title": "其他类别",
+          "items": [
+            {
+              "title": "文件工具",
+              "icon": "//s0.ldt.pc.wiki/image/icon/other-file.webp",
+              "action": {
+                "kind": "category",
+                "target": "other-file"
+              }
+            },
+            {
+              "title": "系统工具",
+              "icon": "//s0.ldt.pc.wiki/image/icon/other-os.webp",
+              "action": {
+                "kind": "category",
+                "target": "other-os"
+              }
+            },
+            {
+              "title": "工具箱",
+              "icon": "//s0.ldt.pc.wiki/image/icon/other-toolbox.webp",
+              "action": {
+                "kind": "category",
+                "target": "other-toolbox"
+              }
+            },
+            {
+              "title": "便利性工具",
+              "icon": "//s0.ldt.pc.wiki/image/icon/other-convenience.webp",
+              "action": {
+                "kind": "category",
+                "target": "other-convenience"
+              }
+            }
+          ]
+        },
+        {
+          "title": "装机工具",
+          "items": [
+            {
+              "title": "系统镜像",
+              "icon": "//s0.ldt.pc.wiki/image/icon/os-images.webp",
+              "action": {
+                "kind": "tool",
+                "target": "os-images"
+              }
+            },
+            {
+              "title": "系统维护工具",
+              "icon": "//s0.ldt.pc.wiki/image/icon/os-install.webp",
+              "action": {
+                "kind": "category",
+                "target": "os-install"
+              }
+            },
+            {
+              "title": "PE环境",
+              "icon": "//s0.ldt.pc.wiki/image/icon/os-pe.webp",
+              "action": {
+                "kind": "category",
+                "target": "os-pe"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "link": {
+      "title": "站内菜单",
+      "groups": [
+        {
+          "title": "站内菜单",
+          "items": [
+            {
+              "title": "返回主站",
+              "icon": "//s0.ldt.pc.wiki/image/icon/back.webp",
+              "action": {
+                "kind": "none"
+              }
+            },
+            {
+              "title": "关于本站",
+              "icon": "//s0.ldt.pc.wiki/image/icon/guide.webp",
+              "action": {
+                "kind": "side",
+                "target": "about"
+              }
+            },
+            {
+              "title": "说明与赞助",
+              "icon": "//s0.ldt.pc.wiki/image/icon/about.webp",
+              "action": {
+                "kind": "side",
+                "target": "ldtools-about"
+              }
+            }
+          ]
+        },
+        {
+          "title": "硬件百科",
+          "items": [
+            {
+              "title": "天梯图",
+              "icon": "//s0.ldt.pc.wiki/image/icon/rank.webp",
+              "action": {
+                "kind": "tool",
+                "target": "rank"
+              }
+            },
+            {
+              "title": "教程集合",
+              "icon": "//s0.ldt.pc.wiki/image/icon/guide.webp",
+              "action": {
+                "kind": "tool",
+                "target": "guide"
+              }
+            },
+            {
+              "title": "敬请期待",
+              "icon": "//s0.ldt.pc.wiki/image/icon/commingsoon.webp",
+              "action": {
+                "kind": "none"
+              }
+            }
+          ]
+        },
+        {
+          "title": "链接导航",
+          "items": [
+            {
+              "title": "板厂下载链接",
+              "icon": "//s0.ldt.pc.wiki/image/icon/drv.webp",
+              "action": {
+                "kind": "side",
+                "target": "drv"
+              }
+            },
+            {
+              "title": "工具站推荐",
+              "icon": "//s0.ldt.pc.wiki/image/icon/other.webp",
+              "action": {
+                "kind": "tool",
+                "target": "other-collection"
+              }
+            },
+            {
+              "title": "敬请期待",
+              "icon": "//s0.ldt.pc.wiki/image/icon/commingsoon.webp",
+              "action": {
+                "kind": "none"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "toolGroups": {
+    "burning": {
+      "title": "稳定性测试工具",
+      "single": false,
+      "list": [
+        "p95",
+        "furmark"
+      ],
+      "cross": [
+        "aida64",
+        "cinebench",
+        "intel-xtu",
+        "intel-burntest",
+        "rmtp",
+        "tm5"
+      ],
+      "crossTop": []
+    },
+    "cpu": {
+      "title": "CPU工具",
+      "single": false,
+      "list": [
+        "cpuz",
+        "cinebench",
+        "fritz-chess",
+        "superpi",
+        "wprime",
+        "geekbench",
+        "baiyan",
+        "blender-test",
+        "vray",
+        "intel-xtu",
+        "amd-ryzen-master",
+        "throttle-stop",
+        "ryzen-controller",
+        "ctr",
+        "intel-burntest",
+        "hydra"
+      ],
+      "cross": [
+        "aida64"
+      ],
+      "crossTop": []
+    },
+    "disk": {
+      "title": "硬盘工具",
+      "single": false,
+      "list": [
+        "diskgen",
+        "asssd",
+        "cdm",
+        "atto",
+        "cdi",
+        "hdtune",
+        "partassist",
+        "txbench",
+        "anvil",
+        "urwtest",
+        "mydisktest",
+        "h2testw",
+        "ssdz",
+        "victoria",
+        "llf",
+        "iometer",
+        "hdsentinel",
+        "rstudio",
+        "recuva",
+        "ssd-fresh"
+      ],
+      "cross": [
+        "baiyan"
+      ],
+      "crossTop": []
+    },
+    "dismxx": {
+      "title": "Dism++",
+      "single": true,
+      "list": [
+        "dismxx"
+      ],
+      "cross": [],
+      "crossTop": []
+    },
+    "doc": {
+      "title": "测试文档",
+      "single": false,
+      "list": [
+        "doc-1"
+      ],
+      "cross": [],
+      "crossTop": []
+    },
+    "drv": {
+      "title": "官方驱动下载",
+      "single": true,
+      "list": [
+        "drv"
+      ],
+      "cross": [],
+      "crossTop": []
+    },
+    "gpu": {
+      "title": "显卡工具",
+      "single": false,
+      "list": [
+        "gpuz",
+        "ddu",
+        "msi-afterburner",
+        "gpucaps",
+        "nvidia-inspector",
+        "vgabios",
+        "gpuinfo",
+        "easymats"
+      ],
+      "cross": [
+        "geekbench",
+        "blender-test",
+        "vray"
+      ],
+      "crossTop": []
+    },
+    "guide": {
+      "title": "教程集合",
+      "single": false,
+      "list": [
+        "guide-xtu",
+        "guide-amd-ryzen-master",
+        "guide-ctr",
+        "guide-ryzen-controller",
+        "guide-cpu-burning",
+        "guide-mem-overclock"
+      ],
+      "cross": [],
+      "crossTop": []
+    },
+    "info": {
+      "title": "配置检测与监控",
+      "single": false,
+      "list": [
+        "aida64",
+        "hwinfo",
+        "logviewer",
+        "speccy",
+        "hwmon",
+        "coretemp",
+        "traffic-monitor"
+      ],
+      "cross": [],
+      "crossTop": [
+        "tbtool"
+      ]
+    },
+    "kbtool": {
+      "title": "卡吧工具箱",
+      "single": true,
+      "list": [
+        "kbtool"
+      ],
+      "cross": [],
+      "crossTop": []
+    },
+    "memory": {
+      "title": "内存工具",
+      "single": false,
+      "list": [
+        "rmtp",
+        "memtest",
+        "tm5",
+        "zentimings",
+        "thaiphoon",
+        "intel-mlc"
+      ],
+      "cross": [
+        "aida64",
+        "intel-xtu"
+      ],
+      "crossTop": []
+    },
+    "os-images": {
+      "title": "系统镜像",
+      "single": false,
+      "list": [
+        "itellyou",
+        "techbench"
+      ],
+      "cross": [],
+      "crossTop": []
+    },
+    "other-collection": {
+      "title": "工具站推荐",
+      "single": false,
+      "list": [
+        "techpowerup",
+        "geeks3d",
+        "guru3d"
+      ],
+      "cross": [],
+      "crossTop": []
+    },
+    "other-tool": {
+      "title": "其他工具",
+      "single": false,
+      "list": [
+        "memes",
+        "fancontrol",
+        "chipgenius",
+        "geekuninstaller",
+        "windbg",
+        "everything",
+        "windirstat",
+        "wiztree",
+        "spacesniffer",
+        "desktopok",
+        "ccleaner",
+        "7zip",
+        "nanazip",
+        "bandizip",
+        "fastcopy",
+        "choeazycopy",
+        "freefilesync",
+        "softcnkiller",
+        "speedtest",
+        "speedtest-cn",
+        "powertoys",
+        "autoruns",
+        "eartrumpet",
+        "quicklook",
+        "winaero-tweaker",
+        "utools",
+        "autosizer"
+      ],
+      "cross": [],
+      "crossTop": []
+    },
+    "peripheral": {
+      "title": "外设工具",
+      "single": false,
+      "list": [
+        "cru",
+        "ufotest",
+        "monitorgamut",
+        "monitor-test",
+        "displayx",
+        "monitor-bdw",
+        "keyboard-trigger",
+        "keyboard-test",
+        "passmark-keytest",
+        "mouse-test-web",
+        "mouse-test",
+        "mouse-rate-checker"
+      ],
+      "cross": [],
+      "crossTop": []
+    },
+    "prepare": {
+      "title": "系统安装工具",
+      "single": false,
+      "list": [
+        "rufus",
+        "ventoy",
+        "winnt-setup",
+        "wmct",
+        "bootice",
+        "cmwtat",
+        "vcrt-latest",
+        "vcrtpack",
+        "vcrtpack-ya",
+        "dx-repair",
+        "wtga",
+        "uui",
+        "easyu",
+        "wepe",
+        "edgeless",
+        "firpe",
+        "hotpe",
+        "intel-dsa"
+      ],
+      "cross": [],
+      "crossTop": [
+        "dismxx"
+      ]
+    },
+    "rank": {
+      "title": "天梯图与数据",
+      "single": false,
+      "list": [
+        "rank-cpu-qdy",
+        "rank-gpu-qdy",
+        "rank-expreview",
+        "rank-passmark",
+        "rank-techpowerup",
+        "rank-toms",
+        "rank-socpk",
+        "rank-p-laptop",
+        "rank-p-supergsg",
+        "rank-fcp",
+        "data-cw",
+        "rank-versus",
+        "data-cpumonkey",
+        "data-panelook",
+        "rank-p-mem",
+        "rank-p-pccomp",
+        "rank-kkj",
+        "rank-zol",
+        "data-ark",
+        "rank-octanebench",
+        "rank-keyshot"
+      ],
+      "cross": [],
+      "crossTop": []
+    },
+    "tbtool": {
+      "title": "图吧工具箱",
+      "single": true,
+      "list": [
+        "tbtool"
+      ],
+      "cross": [],
+      "crossTop": []
+    }
+  },
+  "categoryMembers": {
+    "benchmark": [
+      "cpuz",
+      "cinebench",
+      "fritz-chess",
+      "superpi",
+      "wprime",
+      "geekbench",
+      "baiyan",
+      "blender-test",
+      "vray",
+      "intel-mlc",
+      "asssd",
+      "cdm",
+      "atto",
+      "hdtune",
+      "txbench",
+      "anvil",
+      "iometer"
+    ],
+    "hardware": [
+      "tbtool",
+      "kbtool",
+      "aida64",
+      "hwinfo",
+      "logviewer",
+      "speccy",
+      "fancontrol"
+    ],
+    "info": [
+      "tbtool",
+      "aida64",
+      "hwinfo",
+      "logviewer",
+      "speccy",
+      "hwmon",
+      "coretemp",
+      "traffic-monitor",
+      "cpuz",
+      "zentimings",
+      "thaiphoon",
+      "gpuz",
+      "msi-afterburner",
+      "gpucaps",
+      "nvidia-inspector",
+      "gpuinfo",
+      "easymats",
+      "cdi",
+      "hdtune",
+      "ssdz",
+      "ufotest",
+      "monitorgamut",
+      "mouse-test-web",
+      "mouse-test",
+      "mouse-rate-checker",
+      "chipgenius"
+    ],
+    "os-install": [
+      "rufus",
+      "ventoy",
+      "winnt-setup",
+      "wmct",
+      "bootice",
+      "cmwtat",
+      "vcrt-latest",
+      "vcrtpack",
+      "vcrtpack-ya",
+      "dx-repair",
+      "wtga",
+      "uui"
+    ],
+    "os-pe": [
+      "easyu",
+      "wepe",
+      "edgeless",
+      "firpe",
+      "hotpe"
+    ],
+    "other-convenience": [
+      "geekuninstaller",
+      "desktopok",
+      "softcnkiller",
+      "speedtest",
+      "speedtest-cn",
+      "powertoys",
+      "eartrumpet",
+      "quicklook",
+      "utools"
+    ],
+    "other-file": [
+      "windbg",
+      "everything",
+      "windirstat",
+      "wiztree",
+      "spacesniffer",
+      "fastcopy",
+      "choeazycopy",
+      "freefilesync"
+    ],
+    "other-os": [
+      "ddu",
+      "ccleaner",
+      "7zip",
+      "nanazip",
+      "bandizip",
+      "autoruns"
+    ],
+    "other-toolbox": [
+      "tbtool",
+      "kbtool"
+    ],
+    "overclocking": [
+      "intel-xtu",
+      "amd-ryzen-master",
+      "throttle-stop",
+      "ryzen-controller",
+      "ctr",
+      "hydra",
+      "msi-afterburner",
+      "nvidia-inspector"
+    ]
+  },
+  "categoryTitles": {
+    "benchmark": "跑分工具",
+    "hardware": "综合工具",
+    "info": "检测工具",
+    "os-install": "系统维护工具",
+    "os-pe": "PE环境",
+    "other-convenience": "便利性工具",
+    "other-file": "文件工具",
+    "other-os": "系统工具",
+    "other-toolbox": "工具箱",
+    "overclocking": "超频工具"
+  }
+}

@@ -1,0 +1,370 @@
+/*
+ * LDTools plain page.
+ *
+ * No JavaScript is involved: the three view switches are implemented with
+ * `:has()` on the checkboxes. Colours live in custom properties so the
+ * "invert" switch and `prefers-color-scheme` can be expressed declaratively.
+ *
+ * The link icons are generated content so they never enter the accessibility
+ * tree (the label already says 官方网站 / 镜像下载).
+ */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #ffffff;
+  --fg: #17181a;
+  --muted: #5f6672;
+  --tag: #8b8f98;
+  --rule: #e4e6ea;
+  --accent: #0b5fbe;
+  --notice-bg: #fdf6e3;
+  --notice-rule: #e8d9a8;
+  --measure: 74ch;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0f12;
+    --fg: #e4e6ea;
+    --muted: #9aa2ad;
+    --tag: #7d848f;
+    --rule: #262a31;
+    --accent: #6cb6ff;
+    --notice-bg: #1a1710;
+    --notice-rule: #3a3323;
+  }
+}
+
+/* The "invert" switch flips whichever scheme the system asked for. */
+body:has(#invert:checked) {
+  --bg: #0d0f12;
+  --fg: #e4e6ea;
+  --muted: #9aa2ad;
+  --tag: #7d848f;
+  --rule: #262a31;
+  --accent: #6cb6ff;
+  --notice-bg: #1a1710;
+  --notice-rule: #3a3323;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:has(#invert:checked) {
+    --bg: #ffffff;
+    --fg: #17181a;
+    --muted: #5f6672;
+    --tag: #8b8f98;
+    --rule: #e4e6ea;
+    --accent: #0b5fbe;
+    --notice-bg: #fdf6e3;
+    --notice-rule: #e8d9a8;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 6rem;
+  max-width: calc(var(--measure) + 2.5rem);
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    16px/1.65 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "Source Han Sans SC",
+    "Noto Sans CJK SC",
+    sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+/* header */
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* view switches (CSS only) */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 2rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.controls input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+body:has(#show-internal:not(:checked)) .internal-name {
+  display: none;
+}
+
+body:has(#show-notice:not(:checked)) .page-intro {
+  display: none;
+}
+
+/* intro */
+
+.page-intro {
+  margin-bottom: 2.5rem;
+}
+
+.page-intro h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.page-intro div {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* table of contents */
+
+.toc {
+  margin-bottom: 3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.toc h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+}
+
+.toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2 15rem;
+  column-gap: 2rem;
+}
+
+.toc li {
+  margin-bottom: 0.2rem;
+  font-size: 0.95rem;
+  break-inside: avoid;
+}
+
+/* sections */
+
+.section {
+  margin-bottom: 3rem;
+}
+
+.section > h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.45rem;
+}
+
+.to-toc {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* tools */
+
+article + article {
+  margin-top: 1.75rem;
+}
+
+article h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+/* the description is the only unclassed paragraph of a tool */
+article > p:not([class]) {
+  margin: 0 0 0.5rem;
+}
+
+.internal-name {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.85em;
+  color: var(--tag);
+}
+
+.hint {
+  margin-left: 0.4rem;
+  font-size: 0.8em;
+  font-weight: 400;
+  color: var(--tag);
+}
+
+/* links */
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 0.3rem 1.25rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.links li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.links a::before {
+  content: "🔗";
+  margin-right: 0.4rem;
+  font-size: 0.9em;
+  filter: saturate(0.6);
+}
+
+.links a.dl::before {
+  content: "💾";
+}
+
+.links code {
+  color: var(--tag);
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+
+/* notices */
+
+.tool-notice {
+  margin: 0.7rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--notice-rule);
+  border-radius: 0 0.35rem 0.35rem 0;
+  background: var(--notice-bg);
+  font-size: 0.93rem;
+}
+
+.tool-notice strong {
+  color: var(--muted);
+  font-size: 0.85em;
+  letter-spacing: 0.05em;
+}
+
+.cross-note {
+  margin: 0.6rem 0 0;
+  padding-left: 0.8rem;
+  border-left: 2px dotted var(--rule);
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+/* print: always show everything, because paper cannot be toggled */
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --fg: #000000;
+    --muted: #333333;
+    --tag: #555555;
+    --rule: #bbbbbb;
+    --accent: #000000;
+    --notice-bg: #f5f5f5;
+    --notice-rule: #999999;
+    --measure: none;
+  }
+
+  body {
+    max-width: none;
+    padding: 0;
+    font-size: 10.5pt;
+  }
+
+  .controls,
+  .subtitle {
+    display: none;
+  }
+
+  body:has(#show-internal:not(:checked)) .internal-name,
+  body:has(#show-notice:not(:checked)) .page-intro {
+    display: revert;
+  }
+
+  .toc ul {
+    columns: 3;
+  }
+
+  .section > h2 {
+    break-after: avoid;
+  }
+
+  .to-toc {
+    display: none;
+  }
+
+  .tool-notice,
+  .cross-note,
+  .links {
+    break-inside: avoid;
+  }
+}
