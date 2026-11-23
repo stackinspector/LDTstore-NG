@@ -1,0 +1,651 @@
+/*
+ * Tool page — tile board laid out exactly as the design slide specifies:
+ * two four-unit columns, groups stacked inside a column, tiles of 1x1, 2x1 and
+ * 2x2 units. Dark only (the wallpaper is a dark photograph); tiles are
+ * translucent colour blocks with the white glyph centred and the label in the
+ * bottom-right corner.
+ */
+
+:root {
+  color-scheme: dark;
+
+  --u: clamp(56px, calc(10vw - 9px), 128px);
+  --gap: 8px;
+  --col-gap: 16px;
+  --wallpaper: none;
+
+  --fg: #ffffff;
+  --muted: rgba(255, 255, 255, 0.66);
+  --line: rgba(255, 255, 255, 0.16);
+  --surface: rgba(14, 14, 18, 0.8);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #0e0e12;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.46), rgba(0, 0, 0, 0.46)),
+    var(--wallpaper);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  color: var(--fg);
+  font:
+    15px/1.45 "Segoe UI Variable Text",
+    "Segoe UI",
+    -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Microsoft YaHei",
+    "Noto Sans CJK SC",
+    sans-serif;
+}
+
+/* internal names: off unless enabled from the settings menu */
+
+.all-name,
+.tool-id {
+  display: none;
+}
+
+html[data-internal] .all-name,
+html[data-internal] .tool-id {
+  display: inline;
+}
+
+a {
+  color: inherit;
+}
+
+/* top bar */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(24px) saturate(150%);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 28px;
+  height: 28px;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.segmented button {
+  padding: 5px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.segmented button[aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--fg);
+}
+
+.search {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--muted);
+}
+
+.search svg {
+  width: 15px;
+  height: 15px;
+}
+
+.search input {
+  width: 150px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+}
+
+.search input::placeholder {
+  color: var(--muted);
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* the gear shows when a setting is on, so the menu state is visible from the board */
+
+.icon-btn[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.icon-btn:focus-visible,
+.tile:focus-visible,
+.all-item:focus-visible,
+.tool-head:focus-visible,
+.tabs button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* settings menu */
+
+.menu {
+  position: relative;
+}
+
+.popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  min-width: 190px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(24px) saturate(150%);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* board */
+
+.board {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--col-gap);
+  margin: 0 auto;
+  padding: 26px 20px 96px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: calc(var(--u) * 4 + var(--gap) * 3);
+}
+
+.group-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, var(--u));
+  grid-auto-rows: var(--u);
+  gap: var(--gap);
+}
+
+/* tiles */
+
+.tile {
+  --h: 210;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid hsl(var(--h) 65% 88% / 0.22);
+  border-radius: 0;
+  background: hsl(var(--h) 56% 44% / 0.62);
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.tile:hover {
+  background: hsl(var(--h) 58% 50% / 0.76);
+  border-color: hsl(var(--h) 75% 92% / 0.5);
+}
+
+.tile:active {
+  filter: brightness(0.94);
+}
+
+.tile[disabled] {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.tile-icon {
+  width: 46%;
+  height: 46%;
+  object-fit: contain;
+}
+
+.tile-label {
+  position: absolute;
+  right: 7px;
+  bottom: 5px;
+  max-width: calc(100% - 14px);
+  font-size: clamp(11px, 0.95vw, 13px);
+  line-height: 1.2;
+  text-align: right;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  overflow-wrap: anywhere;
+}
+
+/* two-unit-wide blocks get a slightly smaller glyph and a larger label */
+
+.tile.wide .tile-icon,
+.tile.large .tile-icon {
+  width: 38%;
+  height: 38%;
+}
+
+.tile.wide .tile-label,
+.tile.large .tile-label {
+  font-size: clamp(12px, 1.05vw, 14px);
+}
+
+/* all apps */
+
+.view {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 26px 20px 96px;
+}
+
+.tabs {
+  display: flex;
+  gap: 26px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+  margin-bottom: -1px;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tabs button[aria-selected="true"] {
+  color: var(--fg);
+  border-bottom-color: #fff;
+}
+
+.all {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px 32px;
+}
+
+.all-group h3 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.all-group ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.all-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.all-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.all-item[disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.row-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex: none;
+}
+
+.all-name {
+  margin-left: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* sheet */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.scrim[data-open] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sheet {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 21;
+  display: flex;
+  width: min(460px, 94vw);
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+  background: rgba(18, 18, 22, 0.95);
+  box-shadow: -16px 0 40px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(24px) saturate(150%);
+  transform: translateX(101%);
+  transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.sheet[data-open] {
+  transform: translateX(0);
+}
+
+.sheet-head {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 8px 0;
+}
+
+.sheet-body {
+  overflow-y: auto;
+  padding: 2px 20px 36px;
+}
+
+.sheet-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.sheet-count {
+  margin: 2px 0 12px;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+/* tool list: the detail expands in place, exactly like the legacy page */
+
+.tool-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-row {
+  border-bottom: 1px solid var(--line);
+}
+
+.tool-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tool-head:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.tool-plate {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 0.42);
+  height: calc(var(--u) * 0.42);
+  min-width: 36px;
+  min-height: 36px;
+  background: rgba(255, 255, 255, 0.1);
+  flex: none;
+}
+
+.tool-plate img {
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+}
+
+.tool-name {
+  font-size: 14px;
+}
+
+.tool-id {
+  margin-left: auto;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+}
+
+.chev {
+  width: 12px;
+  height: 12px;
+  margin-left: 4px;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+
+.tool-row.open .chev {
+  transform: rotate(90deg);
+}
+
+.tool-detail {
+  padding: 0 4px 16px calc(var(--u) * 0.42 + 16px);
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.tool-detail p {
+  margin: 0 0 8px;
+}
+
+.tool-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-links a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 3px 0;
+  text-decoration: none;
+}
+
+.tool-links a:hover .link-label {
+  text-decoration: underline;
+}
+
+.link-label::before {
+  content: "🔗";
+  margin-right: 0.4em;
+  font-size: 0.9em;
+}
+
+.link-route {
+  margin-left: auto;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+}
+
+.tool-notice {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.tool-notice strong {
+  color: var(--muted);
+  font-size: 0.85em;
+  letter-spacing: 0.05em;
+}
+
+/* responsive: one column, four units wide */
+
+@media (max-width: 760px) {
+  :root {
+    --u: calc((100vw - 32px - 3 * var(--gap)) / 4);
+    --col-gap: 0px;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+
+  .search {
+    order: 4;
+    width: 100%;
+  }
+
+  .search input {
+    width: 100%;
+  }
+
+  .board {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 16px 80px;
+  }
+
+  .column {
+    width: 100%;
+  }
+
+  .view {
+    padding: 18px 14px 80px;
+  }
+}
+
+@media print {
+  .topbar,
+  .scrim,
+  .sheet {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

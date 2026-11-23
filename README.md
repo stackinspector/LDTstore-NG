@@ -22,7 +22,7 @@ builder/         编排、打包成 tar、生成 manifest（Rust，待建）
 | 目录 | 状态 | 说明 |
 |---|---|---|
 | `data/` | ✅ | 8 个 handlist，已从旧 YAML 迁移并格式化（`.fmt.handlist`） |
-| `frontend/` | 🚧 | plain 页已还原（0 字节脚本）；图形页 v0 骨架（瓦片 / 所有应用 / 抽屉） |
+| `frontend/` | 🚧 | plain 页（0 字节脚本）+ 图形页 v1（磁贴列 / 壁纸 / 所有应用 / 抽屉） |
 | `data-processor/` | ⏳ | 未开始，见 `docs/roadmap.md` |
 | `builder/` | ⏳ | 未开始 |
 | `deploy/` | ⏳ | 未开始（Caddy / taroot / 上线检查单） |

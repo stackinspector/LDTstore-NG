@@ -81,10 +81,10 @@ export interface PlainContent {
  * ------------------------------------------------------------------ */
 
 /**
- * Legacy tile size classes, kept because they encode intent:
- * `l1` feature, `l2` wide, `s1` medium, `s2` small, `m2` flat.
+ * Tile footprint in board units, as specified by the design slide:
+ * `small` = 1x1, `wide` = 2x1, `large` = 2x2.
  */
-export type TileSize = "l1" | "l2" | "s1" | "s2" | "m2";
+export type TileSize = "small" | "wide" | "large";
 
 export interface TileAction {
   /**
@@ -139,10 +139,15 @@ export interface ToolGroupInfo {
   crossTop: string[];
 }
 
+/** One labelled block of tiles on the board. */
+export interface BoardGroup {
+  title: string;
+  tiles: Tile[];
+}
+
 export interface ToolPageContent {
-  hero: Tile[];
-  /** Labelled tile rows on the main screen. */
-  rows: TileGroup[];
+  /** The board exactly as specified by the design slide. */
+  board: BoardGroup[];
   /** Category shortcuts shown as chips. */
   categories: Tile[];
   views: { tool: CategoryTab; link: CategoryTab };

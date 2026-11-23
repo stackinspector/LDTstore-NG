@@ -1,4 +1,255 @@
 {
+  "board": [
+    {
+      "title": "关于",
+      "tiles": [
+        {
+          "id": "PCWiki Beta",
+          "title": "PCWiki Beta",
+          "icon": "//s0.ldt.pc.wiki/image/icon/pcwiki.webp",
+          "size": "large",
+          "href": "//r.ldt.pc.wiki/r/pcwiki-beta1/",
+          "action": {
+            "kind": "none"
+          }
+        },
+        {
+          "id": "测试文档",
+          "title": "测试文档",
+          "icon": "//s0.ldt.pc.wiki/image/icon/review.webp",
+          "size": "wide",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "doc"
+          }
+        },
+        {
+          "id": "简洁版",
+          "title": "简洁版",
+          "icon": "//s0.ldt.pc.wiki/image/icon/ldtools.webp",
+          "size": "large",
+          "href": "/plain.html",
+          "action": {
+            "kind": "none"
+          }
+        },
+        {
+          "id": "站点说明、赞助",
+          "title": "站点说明、赞助",
+          "icon": "//s0.ldt.pc.wiki/image/icon/about.webp",
+          "size": "wide",
+          "href": null,
+          "action": {
+            "kind": "side",
+            "target": "ldtools-about"
+          }
+        }
+      ]
+    },
+    {
+      "title": "工具集合",
+      "tiles": [
+        {
+          "id": "图吧工具箱",
+          "title": "图吧工具箱",
+          "icon": "//s0.ldt.pc.wiki/image/icon/tbtool.webp",
+          "size": "small",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "tbtool"
+          }
+        },
+        {
+          "id": "卡吧工具箱",
+          "title": "卡吧工具箱",
+          "icon": "//s0.ldt.pc.wiki/image/icon/kbtool.webp",
+          "size": "small",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "kbtool"
+          }
+        },
+        {
+          "id": "Dism++",
+          "title": "Dism++",
+          "icon": "//s0.ldt.pc.wiki/image/icon/dismxx.webp",
+          "size": "small",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "dismxx"
+          }
+        },
+        {
+          "id": "工具站推荐",
+          "title": "工具站推荐",
+          "icon": "//s0.ldt.pc.wiki/image/icon/other.webp",
+          "size": "small",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "other-collection"
+          }
+        }
+      ]
+    },
+    {
+      "title": "站点链接",
+      "tiles": [
+        {
+          "id": "系统镜像",
+          "title": "系统镜像",
+          "icon": "//s0.ldt.pc.wiki/image/icon/os-images.webp",
+          "size": "small",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "os-images"
+          }
+        },
+        {
+          "id": "官网驱动",
+          "title": "官网驱动",
+          "icon": "//s0.ldt.pc.wiki/image/icon/drv.webp",
+          "size": "small",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "drv"
+          }
+        },
+        {
+          "id": "天梯图与数据",
+          "title": "天梯图与数据",
+          "icon": "//s0.ldt.pc.wiki/image/icon/rank.webp",
+          "size": "small",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "rank"
+          }
+        },
+        {
+          "id": "教程集合",
+          "title": "教程集合",
+          "icon": "//s0.ldt.pc.wiki/image/icon/guide.webp",
+          "size": "small",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "guide"
+          }
+        }
+      ]
+    },
+    {
+      "title": "工具下载",
+      "tiles": [
+        {
+          "id": "配置检测",
+          "title": "配置检测",
+          "icon": "//s0.ldt.pc.wiki/image/icon/info.webp",
+          "size": "wide",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "info"
+          }
+        },
+        {
+          "id": "CPU工具",
+          "title": "CPU工具",
+          "icon": "//s0.ldt.pc.wiki/image/icon/cpu.webp",
+          "size": "small",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "cpu"
+          }
+        },
+        {
+          "id": "内存工具",
+          "title": "内存工具",
+          "icon": "//s0.ldt.pc.wiki/image/icon/memory.webp",
+          "size": "small",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "memory"
+          }
+        },
+        {
+          "id": "显卡工具",
+          "title": "显卡工具",
+          "icon": "//s0.ldt.pc.wiki/image/icon/gpu.webp",
+          "size": "small",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "gpu"
+          }
+        },
+        {
+          "id": "硬盘工具",
+          "title": "硬盘工具",
+          "icon": "//s0.ldt.pc.wiki/image/icon/disk.webp",
+          "size": "small",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "disk"
+          }
+        },
+        {
+          "id": "系统安装",
+          "title": "系统安装",
+          "icon": "//s0.ldt.pc.wiki/image/icon/prepare.webp",
+          "size": "small",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "prepare"
+          }
+        },
+        {
+          "id": "稳定性测试",
+          "title": "稳定性测试",
+          "icon": "//s0.ldt.pc.wiki/image/icon/burning.webp",
+          "size": "small",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "burning"
+          }
+        },
+        {
+          "id": "外设工具",
+          "title": "外设工具",
+          "icon": "//s0.ldt.pc.wiki/image/icon/peripheral.webp",
+          "size": "small",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "peripheral"
+          }
+        },
+        {
+          "id": "其他工具",
+          "title": "其他工具",
+          "icon": "//s0.ldt.pc.wiki/image/icon/other.webp",
+          "size": "small",
+          "href": null,
+          "action": {
+            "kind": "tool",
+            "target": "other-tool"
+          }
+        }
+      ]
+    }
+  ],
   "hero": [
     {
       "id": "PCWiki Beta",

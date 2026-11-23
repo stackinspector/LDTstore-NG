@@ -19,7 +19,7 @@ export function ToolPage(
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="color-scheme" content="light dark" />
+        <meta name="color-scheme" content="dark" />
         <meta name="referrer" content="never" />
         <title>LDTools - LaodiTeachTips</title>
         <link
@@ -27,6 +27,16 @@ export function ToolPage(
           href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23ffd75e'/%3E%3C/svg%3E"
         />
         <style dangerouslySetInnerHTML={{ __html: props.css }} />
+        {
+          /* The wallpaper depends on the weekday, so it cannot be baked into the
+            CSS at build time. Two lines, no dependency on the island. */
+        }
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(()=>{var d=new Date().getDay();document.documentElement.style.setProperty('--wallpaper','url(//s0.ldt.pc.wiki/image/bg/'+d+'.webp)')})()",
+          }}
+        />
         <script
           type="application/json"
           id="page-data"

@@ -45,7 +45,7 @@ export async function build(): Promise<Map<string, Bytes>> {
 
   const content: ToolPageContent = JSON.parse(await text("mock/tool.json"));
   const tools: Record<string, Tool> = plain.tools;
-  const toolCss = await text("src/styles/fluent.css");
+  const toolCss = await text("src/styles/tool.css");
   files.set(
     "tool/index.html",
     encoder.encode(doc(renderToString(<ToolPage content={content} tools={tools} css={toolCss} />))),

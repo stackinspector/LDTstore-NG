@@ -258,7 +258,44 @@ def main(argv: list[str]) -> int:
             group["tiles"].extend(download)
     groups = [g for g in groups if g["tiles"]]
 
+
+    # The board is specified by the design slide (演示文稿1.pptx): four groups of
+    # tiles with an explicit size per tile. Coordinates in that slide (1.16in
+    # unit, 0.16in gutter) map 1:1 onto "small" (1x1), "wide" (2x1), "large" (2x2).
+    board_spec = [
+        ("关于", [
+            ("PCWiki Beta", "large"),
+            ("测试文档", "wide"),
+            ("简洁版", "large"),
+            ("站点说明、赞助", "wide"),
+        ]),
+        ("工具集合", [
+            ("图吧工具箱", "small"), ("卡吧工具箱", "small"),
+            ("Dism++", "small"), ("工具站推荐", "small"),
+        ]),
+        ("站点链接", [
+            ("系统镜像", "small"), ("官网驱动", "small"),
+            ("天梯图与数据", "small"), ("教程集合", "small"),
+        ]),
+        ("工具下载", [
+            ("配置检测", "wide"), ("CPU工具", "small"), ("内存工具", "small"),
+            ("显卡工具", "small"), ("硬盘工具", "small"), ("系统安装", "small"),
+            ("稳定性测试", "small"), ("外设工具", "small"), ("其他工具", "small"),
+        ]),
+    ]
+
+    by_title = {t["title"]: t for t in [*left, *(tt for g in groups for tt in g["tiles"]), *categories]}
+    board = []
+    for group_title, entries in board_spec:
+        tiles = []
+        for tile_title, size in entries:
+            tile = dict(by_title[tile_title])
+            tile["size"] = size
+            tiles.append(tile)
+        board.append({"title": group_title, "tiles": tiles})
+
     payload = {
+        "board": board,
         "hero": left,
         "rows": groups,
         "categories": categories,
