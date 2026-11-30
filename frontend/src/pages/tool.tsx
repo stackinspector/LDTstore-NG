@@ -5,15 +5,13 @@
  * hydrate with exactly the same props the server used (`#page-data` for the tile
  * grid, `#tools-data` for the tool sheets).
  */
-import type { Tool, ToolPageContent } from "../types.ts";
+import type { ToolPageContent } from "../types.ts";
 import { ToolApp } from "../app/tool-app.tsx";
 
 /** JSON safe to embed inside a <script> element. */
 const embed = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c");
 
-export function ToolPage(
-  props: { content: ToolPageContent; tools: Record<string, Tool>; css: string },
-) {
+export function ToolPage(props: { content: ToolPageContent; css: string }) {
   return (
     <html lang="zh">
       <head>
@@ -22,10 +20,9 @@ export function ToolPage(
         <meta name="color-scheme" content="dark" />
         <meta name="referrer" content="never" />
         <title>LDTools - LaodiTeachTips</title>
-        <link
-          rel="icon"
-          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23ffd75e'/%3E%3C/svg%3E"
-        />
+        <link rel="icon" type="image/png" href="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" />
+        <link rel="shortcut icon" href="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" />
+        <link rel="apple-touch-icon" href="//s0.ldt.pc.wiki/image/shared/laodi-512px.png" />
         <style dangerouslySetInnerHTML={{ __html: props.css }} />
         {
           /* The wallpaper depends on the weekday, so it cannot be baked into the
@@ -42,17 +39,12 @@ export function ToolPage(
           id="page-data"
           dangerouslySetInnerHTML={{ __html: embed(props.content) }}
         />
-        <script
-          type="application/json"
-          id="tools-data"
-          dangerouslySetInnerHTML={{ __html: embed(props.tools) }}
-        />
         {/* TODO(builder): hashed filename from the content digest. */}
         <script type="module" src="/assets/tool.js" />
       </head>
       <body>
         <div id="app">
-          <ToolApp content={props.content} tools={props.tools} />
+          <ToolApp content={props.content} />
         </div>
         <noscript>
           <p class="noscript">

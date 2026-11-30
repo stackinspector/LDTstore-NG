@@ -33,6 +33,13 @@ export interface Link {
   target: string;
 }
 
+/** A tile in a tool's `websites_tile` matrix (rendered 3-up inside a detail). */
+export interface ToolTile {
+  href: string;
+  title: string;
+  icon: string | null;
+}
+
 export interface Tool {
   id: string;
   title: string;
@@ -41,6 +48,16 @@ export interface Tool {
   /** Rich text, or `null`. */
   notice: string | null;
   links: Link[];
+  /** `no_icon` in the source data: render the row without an icon plate. */
+  noIcon?: boolean;
+  /** `websites_tile` in the source data: a 3-column tile matrix in the detail. */
+  tiles?: ToolTile[];
+}
+
+/** A side panel ("说明", "关于本站"): prerendered rich text. */
+export interface Side {
+  title: string;
+  text: string;
 }
 
 export type ItemRole = "primary" | "cross" | "cross-top";
@@ -157,4 +174,10 @@ export interface ToolPageContent {
   categoryMembers: Record<string, string[]>;
   /** Category id → display title. */
   categoryTitles: Record<string, string>;
+  /** Search index: "title + keywords" → tool id, as in the legacy page. */
+  all: Record<string, string>;
+  /** Side panels by id (`ldtools-about`, `about`). */
+  sides: Record<string, Side>;
+  /** Tool records, enriched with `noIcon` / `tiles`. */
+  tools: Record<string, Tool>;
 }

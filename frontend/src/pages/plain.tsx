@@ -123,30 +123,31 @@ export function PlainPage(props: { content: PlainContent; css: string }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="referrer" content="never" />
         <title>{page.title} · LaodiTeachTips</title>
-        <link
-          rel="icon"
-          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23ffd75e'/%3E%3C/svg%3E"
-        />
+        <link rel="icon" type="image/png" href="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" />
+        <link rel="shortcut icon" href="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" />
+        <link rel="apple-touch-icon" href="//s0.ldt.pc.wiki/image/shared/laodi-512px.png" />
         <style dangerouslySetInnerHTML={{ __html: css }} />
       </head>
       <body>
+        {
+          /* Each checkbox stays a sibling of `.page` (the CSS depends on it) and
+            sits next to its own label, so the document still reads sensibly with
+            no stylesheet at all. */
+        }
         {SWITCHES.map((item) => (
-          <input class="switch" type="checkbox" id={item.id} checked={item.checked} />
+          <>
+            <input class="switch" type="checkbox" id={item.id} checked={item.checked} />
+            <label class="switch-label" for={item.id}>
+              <span class="box" aria-hidden="true" />
+              {item.label}
+            </label>
+          </>
         ))}
 
         <div class="page">
           <header class="page-header">
             <h1>{page.title}</h1>
           </header>
-
-          <form class="controls">
-            {SWITCHES.map((item) => (
-              <label for={item.id}>
-                <span class="box" aria-hidden="true" />
-                {item.label}
-              </label>
-            ))}
-          </form>
 
           <section class="page-intro">
             <h2>{page.intro.title}</h2>

@@ -5,23 +5,40 @@
  * `hydrate` in the browser (the page embeds its data as JSON for that reason).
  *
  * Vocabulary: a tile whose action is `tool` opens a **group** (a list of tools),
- * `category` opens a **category** (another list), and a **tool** is the leaf.
- * A tool's detail expands *in place* inside the list (as the legacy page did),
- * it never pushes a second layer.
+ * `category` opens a **category** (another list), `side` opens a **text panel**
+ * (说明 / 关于本站), and a **tool** is the leaf. A tool's detail expands *in
+ * place* inside the list, as in the legacy page.
  */
 import { useEffect, useState } from "preact/hooks";
-import type { CategoryTab, Tile, TileLike, Tool, ToolPageContent } from "../types.ts";
+import type { CategoryTab, Side, Tile, TileLike, Tool, ToolPageContent } from "../types.ts";
 import { RichText } from "../components/RichText.tsx";
 import { hue, layoutBoard } from "../lib/board.ts";
 
 type View = "tiles" | "all";
 type Tab = "tool" | "link";
-type Sheet = { title: string; ids: string[] } | null;
+type Sheet =
+  | { kind: "tools"; title: string; ids: string[] }
+  | { kind: "side"; title: string; text: string }
+  | null;
 
 const TABS: Tab[] = ["tool", "link"];
 
 /** Coloured 128×128 icons live under a separate path from the white tile icons. */
 const toolIcon = (id: string) => `//s0.ldt.pc.wiki/image/icon-tool/${id}.webp`;
+
+/** Home glyph from the legacy sprite (`fragment/icon.svg.html`). */
+const HOME_PATH =
+  "M32 18.451l-16-12.42-16 12.42v-5.064l16-12.42 16 12.42zM28 18v12h-8v-8h-8v8h-8v-12l12-9z";
+
+/** Gear, drawn to match the weight of the legacy top-right icons. */
+const GEAR_PATH =
+  "M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46" +
+  "c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4" +
+  "c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46" +
+  "c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64" +
+  "l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42" +
+  "l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65z" +
+  "M12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z";
 
 function ToolPlate(props: { id: string }) {
   return (
@@ -97,12 +114,10 @@ function Board(props: { content: ToolPageContent; onOpen: (item: TileLike) => vo
 function AllApps(props: {
   views: { tool: CategoryTab; link: CategoryTab };
   tab: Tab;
-  query: string;
   onTab: (tab: Tab) => void;
   onOpen: (item: TileLike) => void;
 }) {
-  const { views, tab, query, onTab, onOpen } = props;
-  const needle = query.trim().toLowerCase();
+  const { views, tab, onTab, onOpen } = props;
 
   return (
     <div class="view">
@@ -119,41 +134,72 @@ function AllApps(props: {
         ))}
       </div>
       <div class="all">
-        {views[tab].groups.map((group) => {
-          const items = needle
-            ? group.items.filter((item) =>
-              item.title.toLowerCase().includes(needle) ||
-              (item.action.target ?? "").toLowerCase().includes(needle)
-            )
-            : group.items;
-          if (items.length === 0) return null;
-          return (
-            <section class="all-group">
-              <h3>{group.title}</h3>
-              <ul>
-                {items.map((item) => (
-                  <li>
-                    <button
-                      type="button"
-                      class="all-item"
-                      disabled={item.action.kind === "none"}
-                      onClick={() => onOpen(item)}
-                    >
-                      {item.icon
-                        ? <img class="row-icon" src={item.icon} alt="" loading="lazy" />
-                        : null}
-                      <span class="all-title">{item.title}</span>
-                      {item.action.target
-                        ? <span class="all-name">{item.action.target}</span>
-                        : null}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
+        {views[tab].groups.map((group) => (
+          <section class="all-group">
+            <h3>{group.title}</h3>
+            <ul>
+              {group.items.map((item) => (
+                <li>
+                  <button
+                    type="button"
+                    class="all-item"
+                    disabled={item.action.kind === "none"}
+                    onClick={() => onOpen(item)}
+                  >
+                    {item.icon
+                      ? <img class="row-icon" src={item.icon} alt="" loading="lazy" />
+                      : null}
+                    <span class="all-title">{item.title}</span>
+                    {item.action.target ? <span class="all-name">{item.action.target}</span> : null}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </div>
+    </div>
+  );
+}
+
+/** The legacy search: match the "title + keywords" index, list tool rows. */
+function SearchResults(props: {
+  query: string;
+  content: ToolPageContent;
+  expanded: string | null;
+  onToggle: (id: string) => void;
+}) {
+  const needle = props.query.trim().toLowerCase();
+  const seen = new Set<string>();
+  const ids: string[] = [];
+  for (const [key, id] of Object.entries(props.content.all)) {
+    if (seen.has(id)) continue;
+    if (key.toLowerCase().includes(needle)) {
+      seen.add(id);
+      ids.push(id);
+    }
+  }
+
+  return (
+    <div class="view">
+      <p class="search-summary">
+        搜索「{props.query}」：{ids.length} 项
+      </p>
+      {ids.length === 0 ? <p class="search-empty">没有匹配的工具。</p> : (
+        <ul class="tool-list">
+          {ids.map((id) => {
+            const tool = props.content.tools[id];
+            if (!tool) return null;
+            return (
+              <ToolRow
+                tool={tool}
+                open={props.expanded === id}
+                onToggle={() => props.onToggle(id)}
+              />
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }
@@ -167,6 +213,18 @@ function ToolDetail(props: { tool: Tool }) {
           <p>
             <RichText html={tool.description} />
           </p>
+        )
+        : null}
+      {tool.tiles
+        ? (
+          <div class="link-tiles">
+            {tool.tiles.map((tile) => (
+              <a class="link-tile" href={tile.href} target="_blank" rel="noopener">
+                {tile.icon ? <img src={tile.icon} alt="" loading="lazy" /> : null}
+                <span>{tile.title}</span>
+              </a>
+            ))}
+          </div>
         )
         : null}
       {tool.links.length
@@ -198,16 +256,12 @@ function ToolDetail(props: { tool: Tool }) {
   );
 }
 
-function ToolRow(props: {
-  tool: Tool;
-  open: boolean;
-  onToggle: () => void;
-}) {
+function ToolRow(props: { tool: Tool; open: boolean; onToggle: () => void }) {
   const { tool, open, onToggle } = props;
   return (
     <li class={`tool-row${open ? " open" : ""}`}>
       <button class="tool-head" type="button" aria-expanded={open} onClick={onToggle}>
-        <ToolPlate id={tool.id} />
+        {tool.noIcon ? <span class="tool-plate empty" /> : <ToolPlate id={tool.id} />}
         <span class="tool-name">{tool.title}</span>
         <span class="tool-id">{tool.id}</span>
         <svg class="chev" viewBox="0 0 12 12" aria-hidden="true">
@@ -219,8 +273,8 @@ function ToolRow(props: {
   );
 }
 
-export function ToolApp(props: { content: ToolPageContent; tools: Record<string, Tool> }) {
-  const { content, tools } = props;
+export function ToolApp(props: { content: ToolPageContent }) {
+  const { content } = props;
   const [view, setView] = useState<View>("tiles");
   const [tab, setTab] = useState<Tab>("tool");
   const [query, setQuery] = useState("");
@@ -235,9 +289,37 @@ export function ToolApp(props: { content: ToolPageContent; tools: Record<string,
     document.documentElement.toggleAttribute("data-internal", internal);
   }, [internal]);
 
+  // The ICP record depends on the domain, so it is filled in at runtime, exactly
+  // like the legacy `icpreg.ts` fragment did.
+  useEffect(() => {
+    const host = location.hostname;
+    const record = host.endsWith("ldtstore.com.cn")
+      ? "鲁ICP备2021014114号"
+      : host.endsWith("pc.wiki")
+      ? "鲁ICP备2023022036号"
+      : null;
+    const mount = document.getElementById("icpreg");
+    if (mount && record) {
+      mount.textContent = record;
+      mount.setAttribute("href", "https://beian.miit.gov.cn/");
+      mount.removeAttribute("hidden");
+    }
+  }, []);
+
+  // The legacy rich text contains `onclick="copy('…')"` links; keep them working.
+  useEffect(() => {
+    (globalThis as Record<string, unknown>).copy = (text: string) =>
+      navigator.clipboard?.writeText(text);
+  }, []);
+
   const openSheet = (title: string, ids: string[]) => {
-    setSheet({ title, ids });
+    setSheet({ kind: "tools", title, ids });
     setExpanded(ids.length === 1 ? ids[0] : null);
+  };
+
+  const openSide = (id: string) => {
+    const side: Side | undefined = content.sides[id];
+    if (side) setSheet({ kind: "side", title: side.title, text: side.text });
   };
 
   const open = (item: TileLike) => {
@@ -246,9 +328,7 @@ export function ToolApp(props: { content: ToolPageContent; tools: Record<string,
 
     if (kind === "tool") {
       const group = content.toolGroups[target];
-      if (group) {
-        openSheet(group.title, [...group.crossTop, ...group.list, ...group.cross]);
-      }
+      if (group) openSheet(group.title, [...group.crossTop, ...group.list, ...group.cross]);
       return;
     }
 
@@ -257,7 +337,10 @@ export function ToolApp(props: { content: ToolPageContent; tools: Record<string,
         content.categoryTitles[target] ?? item.title,
         content.categoryMembers[target] ?? [],
       );
+      return;
     }
+
+    if (kind === "side") openSide(target);
   };
 
   useEffect(() => {
@@ -268,6 +351,8 @@ export function ToolApp(props: { content: ToolPageContent; tools: Record<string,
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [sheet]);
+
+  const searching = query.trim().length > 0;
 
   return (
     <>
@@ -280,24 +365,30 @@ export function ToolApp(props: { content: ToolPageContent; tools: Record<string,
           <button
             type="button"
             role="tab"
-            aria-selected={view === "tiles"}
-            onClick={() => setView("tiles")}
+            aria-selected={view === "tiles" && !searching}
+            onClick={() => {
+              setQuery("");
+              setView("tiles");
+            }}
           >
             磁贴
           </button>
           <button
             type="button"
             role="tab"
-            aria-selected={view === "all"}
-            onClick={() => setView("all")}
+            aria-selected={view === "all" && !searching}
+            onClick={() => {
+              setQuery("");
+              setView("all");
+            }}
           >
             所有应用
           </button>
         </div>
         <label class="search">
-          <svg viewBox="0 0 20 20" aria-hidden="true">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
             <path
-              d="M8.5 3a5.5 5.5 0 1 0 3.4 9.8l3.6 3.6 1.1-1.1-3.6-3.6A5.5 5.5 0 0 0 8.5 3Zm0 1.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"
+              d="M31.008 27.231l-7.58-6.447c-0.784-0.705-1.622-1.029-2.299-0.998 1.789-2.096 2.87-4.815 2.87-7.787 0-6.627-5.373-12-12-12s-12 5.373-12 12 5.373 12 12 12c2.972 0 5.691-1.081 7.787-2.87-0.031 0.677 0.293 1.515 0.998 2.299l6.447 7.58c1.104 1.226 2.907 1.33 4.007 0.23s0.997-2.903-0.23-4.007zM12 20c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z"
               fill="currentColor"
             />
           </svg>
@@ -306,10 +397,7 @@ export function ToolApp(props: { content: ToolPageContent; tools: Record<string,
             type="search"
             placeholder="搜索工具"
             value={query}
-            onInput={(event) => {
-              setQuery((event.target as HTMLInputElement).value);
-              setView("all");
-            }}
+            onInput={(event) => setQuery((event.target as HTMLInputElement).value)}
           />
         </label>
         <div class="menu">
@@ -321,21 +409,8 @@ export function ToolApp(props: { content: ToolPageContent; tools: Record<string,
             aria-pressed={internal}
             onClick={() => setMenu((open) => !open)}
           >
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <circle
-                cx="10"
-                cy="10"
-                r="2.6"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.4"
-              />
-              <path
-                d="M10 2.2v2.1M10 15.7v2.1M2.2 10h2.1M15.7 10h2.1M4.5 4.5l1.5 1.5M14 14l1.5 1.5M15.5 4.5L14 6M6 14l-1.5 1.5"
-                stroke="currentColor"
-                stroke-width="1.4"
-                stroke-linecap="round"
-              />
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={GEAR_PATH} fill="currentColor" />
             </svg>
           </button>
           {menu
@@ -353,13 +428,52 @@ export function ToolApp(props: { content: ToolPageContent; tools: Record<string,
             )
             : null}
         </div>
+        <a
+          class="icon-btn"
+          href="//ldt.pc.wiki/"
+          target="_blank"
+          rel="noopener"
+          aria-label="返回首页"
+          title="返回首页"
+        >
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d={HOME_PATH} fill="currentColor" />
+          </svg>
+        </a>
       </header>
 
       <main>
-        {view === "tiles"
+        {searching
+          ? (
+            <SearchResults
+              query={query}
+              content={content}
+              expanded={expanded}
+              onToggle={(id) => setExpanded(expanded === id ? null : id)}
+            />
+          )
+          : view === "tiles"
           ? <Board content={content} onOpen={open} />
-          : <AllApps views={content.views} tab={tab} query={query} onTab={setTab} onOpen={open} />}
+          : <AllApps views={content.views} tab={tab} onTab={setTab} onOpen={open} />}
       </main>
+
+      <footer class="footer">
+        <p>
+          © 老弟一号工作室{" "}
+          <a href="//r.ldt.pc.wiki/r/poweredby-3" target="_blank" rel="noopener">@CarrotGeball</a>
+          {" × "}
+          <a href="//r.ldt.pc.wiki/r/poweredby-1" target="_blank" rel="noopener">Berylsoft</a>
+        </p>
+        <p>
+          <button class="linklike" type="button" onClick={() => openSide("about")}>关于本站</button>
+          <span class="dot">·</span>
+          <button class="linklike" type="button" onClick={() => openSide("ldtools-about")}>
+            站点说明
+          </button>
+          <span class="dot">·</span>
+          <a id="icpreg" hidden target="_blank" rel="noopener"></a>
+        </p>
+      </footer>
 
       <div class="scrim" data-open={sheet ? "" : undefined} onClick={() => setSheet(null)} />
       <div
@@ -374,14 +488,22 @@ export function ToolApp(props: { content: ToolPageContent; tools: Record<string,
             ✕
           </button>
         </div>
-        {sheet
+        {sheet?.kind === "side"
+          ? (
+            <div class="sheet-body side-body">
+              <h2 class="sheet-title">{sheet.title}</h2>
+              <RichText html={sheet.text} block />
+            </div>
+          )
+          : null}
+        {sheet?.kind === "tools"
           ? (
             <div class="sheet-body">
               <h2 class="sheet-title">{sheet.title}</h2>
               <p class="sheet-count">{sheet.ids.length} 项</p>
               <ul class="tool-list">
                 {sheet.ids.map((id) => {
-                  const tool = tools[id];
+                  const tool = content.tools[id];
                   if (!tool) return null;
                   return (
                     <ToolRow

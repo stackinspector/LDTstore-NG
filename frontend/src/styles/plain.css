@@ -85,7 +85,9 @@ html {
 }
 
 body {
-  margin: 0;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 0;
+  max-width: calc(var(--measure) + 2.5rem);
   background: var(--bg);
   font:
     16px/1.65 -apple-system,
@@ -112,10 +114,8 @@ body {
 }
 
 .page {
-  min-height: 100vh;
-  margin: 0 auto;
-  padding: 2.5rem 1.25rem 6rem;
-  max-width: calc(var(--measure) + 2.5rem);
+  padding: 0 0 6rem;
+  min-height: calc(100vh - 2.5rem);
   background: var(--bg);
   color: var(--fg);
 }
@@ -153,27 +153,18 @@ code {
 
 /* view switches */
 
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.6rem;
-  margin: 0 0 2rem;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid var(--rule);
-  border-radius: 0.5rem;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-.controls label {
+.switch-label {
   display: inline-flex;
   align-items: center;
   gap: 0.55em;
+  margin: 0 1.6em 1.1em 0;
+  color: var(--muted);
+  font-size: 0.92rem;
   cursor: pointer;
   user-select: none;
 }
 
-.controls .box {
+.switch-label .box {
   display: inline-block;
   width: 1.05em;
   height: 1.05em;
@@ -186,17 +177,17 @@ code {
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-#show-internal:checked ~ .page .controls label[for="show-internal"] .box,
-#show-notice:checked ~ .page .controls label[for="show-notice"] .box,
-#invert:checked ~ .page .controls label[for="invert"] .box {
+#show-internal:checked + .switch-label .box,
+#show-notice:checked + .switch-label .box,
+#invert:checked + .switch-label .box {
   border-color: var(--accent);
   background-color: var(--accent);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
-#show-internal:focus-visible ~ .page .controls label[for="show-internal"] .box,
-#show-notice:focus-visible ~ .page .controls label[for="show-notice"] .box,
-#invert:focus-visible ~ .page .controls label[for="invert"] .box {
+#show-internal:focus-visible + .switch-label .box,
+#show-notice:focus-visible + .switch-label .box,
+#invert:focus-visible + .switch-label .box {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -378,7 +369,8 @@ article > p:not([class]) {
     color: #000;
   }
 
-  .controls {
+  .switch,
+  .switch-label {
     display: none;
   }
 

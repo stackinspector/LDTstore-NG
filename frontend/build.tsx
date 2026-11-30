@@ -8,12 +8,51 @@
 import { renderToString } from "preact-render-to-string";
 import { PlainPage } from "./src/pages/plain.tsx";
 import { ToolPage } from "./src/pages/tool.tsx";
-import type { PlainContent, Tool, ToolPageContent } from "./src/types.ts";
+import type { PlainContent, ToolPageContent } from "./src/types.ts";
 
 const root = new URL("./", import.meta.url);
 const encoder = new TextEncoder();
 
 const doc = (html: string) => "<!DOCTYPE html>\n" + html + "\n";
+
+/**
+ * Conservative CSS minifier.
+ *
+ * Comments are dropped and whitespace is collapsed, but quoted strings are put
+ * aside first (they hold data URIs) and whitespace around `+ - * /` is left
+ * alone (calc() requires spaces around + and -).
+ */
+function minifyCss(css: string): string {
+  const strings: string[] = [];
+  const guarded = css.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, (match) => {
+    strings.push(match);
+    return `\u0000${strings.length - 1}\u0000`;
+  });
+
+  let out = "";
+  let i = 0;
+  while (i < guarded.length) {
+    const ch = guarded[i];
+    if (ch === "/" && guarded[i + 1] === "*") {
+      const end = guarded.indexOf("*/", i + 2);
+      i = end === -1 ? guarded.length : end + 2;
+      continue;
+    }
+    if (/\s/.test(ch)) {
+      while (i < guarded.length && /\s/.test(guarded[i])) i++;
+      out += " ";
+      continue;
+    }
+    out += ch;
+    i++;
+  }
+
+  return out
+    .replace(/\s*([{};:,>~])\s*/g, "$1")
+    .replace(/;}/g, "}")
+    .replace(/\u0000(\d+)\u0000/g, (_, index: string) => strings[Number(index)])
+    .trim();
+}
 
 async function text(path: string): Promise<string> {
   return await Deno.readTextFile(new URL(path, root));
@@ -37,18 +76,17 @@ export async function build(): Promise<Map<string, Bytes>> {
   const files = new Map<string, Bytes>();
 
   const plain: PlainContent = JSON.parse(await text("mock/plain.json"));
-  const plainCss = await text("src/styles/plain.css");
+  const plainCss = minifyCss(await text("src/styles/plain.css"));
   files.set(
     "plain.html",
     encoder.encode(doc(renderToString(<PlainPage content={plain} css={plainCss} />))),
   );
 
   const content: ToolPageContent = JSON.parse(await text("mock/tool.json"));
-  const tools: Record<string, Tool> = plain.tools;
-  const toolCss = await text("src/styles/tool.css");
+  const toolCss = minifyCss(await text("src/styles/tool.css"));
   files.set(
     "tool/index.html",
-    encoder.encode(doc(renderToString(<ToolPage content={content} tools={tools} css={toolCss} />))),
+    encoder.encode(doc(renderToString(<ToolPage content={content} css={toolCss} />))),
   );
 
   files.set("assets/tool.js", await bundleIsland("src/pages/island-tool.tsx"));

@@ -250,6 +250,3223 @@
       ]
     }
   ],
+  "tools": {
+    "tbtool": {
+      "id": "tbtool",
+      "title": "图吧工具箱",
+      "description": "起源于图吧，由DIY爱好者创造并维护的工具箱。内置硬件检测功能，集合了本站大部分工具，方便使用。",
+      "notice": "内含系统激活工具，可能导致部分杀毒软件（尤其是Windows Defender）误报，详情见官网说明。如有疑虑可以不予理会或者不使用激活工具。其他工具不受影响。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/tbtool",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "tbtool"
+        }
+      ],
+      "note": null
+    },
+    "kbtool": {
+      "id": "kbtool",
+      "title": "卡吧工具箱",
+      "description": "起源于卡吧的工具箱，现名卡硬工具箱，集合了本站大部分工具，方便使用，但版本相对较老。因制作组多为用爱发电，已许久未更新。部分工具比图吧工具箱更加全面。",
+      "notice": "内含系统激活工具，可能导致部分杀毒软件（尤其是Windows Defender）误报，详情见官网说明。如有疑虑可以不予理会或者不使用激活工具。其他工具不受影响。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/kbtool",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "kbtool"
+        }
+      ],
+      "note": null
+    },
+    "dismxx": {
+      "id": "dismxx",
+      "title": "Dism++",
+      "description": "优秀的Windows工具箱。集合了映像工具、系统清理、驱动管理、更新管理等功能，还集合了一些常用的个人习惯相关的系统设置。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/dismxx",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "dismxx"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/dismxx-ghr",
+          "label": "GitHub release",
+          "icon": "link",
+          "route": "r2",
+          "target": "dismxx-ghr"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/dismxx",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "dismxx"
+        }
+      ],
+      "note": null
+    },
+    "techpowerup": {
+      "id": "techpowerup",
+      "title": "TechPowerUp下载页面",
+      "description": "TechPowerUp的工具下载页面。除了自家著名的GPU-Z下载，还提供了不少有用的工具下载链接。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/techpowerup",
+          "label": "网页链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "techpowerup"
+        }
+      ],
+      "note": null
+    },
+    "geeks3d": {
+      "id": "geeks3d",
+      "title": "Geeks3D下载页面",
+      "description": "Geeks3D的工具下载页面。除了自家著名的FurMark下载，还提供了不少有用的工具下载链接。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/geeks3d",
+          "label": "网页链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "geeks3d"
+        }
+      ],
+      "note": null
+    },
+    "guru3d": {
+      "id": "guru3d",
+      "title": "Guru3D下载页面",
+      "description": "Guru3D网站的工具下载页面。提供了不少有用的驱动程序及实用工具的下载。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/guru3d",
+          "label": "网页链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "guru3d"
+        }
+      ],
+      "note": null
+    },
+    "itellyou": {
+      "id": "itellyou",
+      "title": "ITELLYOU",
+      "description": "原版软件镜像提供网站，可下载Windows及其他常见操作系统的镜像。",
+      "notice": "旧站以MSDN资源收集为主，基本停止更新，不包含Windows 10 2004及以后的Windows。 新站不仅包括最新的Windows，而且将收录范围扩展到了除了Windows之外的更多操作系统，同时还加入了BT链接和一些增值服务，建议使用。不过新站需要登录。 <br>检票的私货时间：<a target=\"_blank\" class=\"link\" href=\"//r.ldt.pc.wiki/r2/p-itellyou-msdn\">关于ITELLYOU与MSDN关系的科普</a>",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/itellyou-next",
+          "label": "新站",
+          "icon": "link",
+          "route": "r2",
+          "target": "itellyou-next"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/itellyou-old",
+          "label": "旧站",
+          "icon": "link",
+          "route": "r2",
+          "target": "itellyou-old"
+        }
+      ],
+      "note": null
+    },
+    "techbench": {
+      "id": "techbench",
+      "title": "TechBench链接生成",
+      "description": "从微软官方TechBench资源获取Windows系统镜像和应用商店离线包。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/techbench-os",
+          "label": "系统镜像",
+          "icon": "link",
+          "route": "r2",
+          "target": "techbench-os"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/techbench-store",
+          "label": "应用商店离线包",
+          "icon": "link",
+          "route": "r2",
+          "target": "techbench-store"
+        }
+      ],
+      "note": null
+    },
+    "rank-cpu-qdy": {
+      "id": "rank-cpu-qdy",
+      "title": "CPU天梯图 秋刀鱼半藏版本",
+      "description": "贴吧著名CPU天梯图。作者为秋刀鱼半藏。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-cpu-qdy",
+          "label": "首发链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-cpu-qdy"
+        }
+      ],
+      "note": null
+    },
+    "rank-gpu-qdy": {
+      "id": "rank-gpu-qdy",
+      "title": "GPU天梯图 秋刀鱼半藏版本",
+      "description": "贴吧著名GPU天梯图。作者为秋刀鱼半藏。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-gpu-qdy",
+          "label": "首发链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-gpu-qdy"
+        }
+      ],
+      "note": null
+    },
+    "rank-expreview": {
+      "id": "rank-expreview",
+      "title": "超能网天梯图",
+      "description": "超能网天梯图。详情做的很细致。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-expreview",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-expreview"
+        }
+      ],
+      "note": null
+    },
+    "rank-passmark": {
+      "id": "rank-passmark",
+      "title": "Passmark天梯图",
+      "description": "带量化数据的天梯图，因为收录的型号丰富，十分适合作为冷门处理器选择的参考。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-passmark-cpu",
+          "label": "CPU天梯图",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-passmark-cpu"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-passmark-gpu",
+          "label": "GPU天梯图",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-passmark-gpu"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-passmark-ssd",
+          "label": "SSD天梯图",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-passmark-ssd"
+        }
+      ],
+      "note": null
+    },
+    "rank-techpowerup": {
+      "id": "rank-techpowerup",
+      "title": "TechPowerUp显卡资料库",
+      "description": "食用方法：点击任何你感兴趣的型号，在Relative Performance一栏查看相对性能关系。同时收录了大量非公版的显卡尺寸参数等重要的信息，非常有用。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-techpowerup",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-techpowerup"
+        }
+      ],
+      "note": null
+    },
+    "rank-toms": {
+      "id": "rank-toms",
+      "title": "Tom's Hardware天梯图",
+      "description": "",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-toms-cpu",
+          "label": "CPU天梯图",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-toms-cpu"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-toms-gpu",
+          "label": "GPU天梯图",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-toms-gpu"
+        }
+      ],
+      "note": null
+    },
+    "rank-socpk": {
+      "id": "rank-socpk",
+      "title": "极客湾天梯图（手机SoC）",
+      "description": "著名的手机天梯图，制作精良。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-socpk",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-socpk"
+        }
+      ],
+      "note": null
+    },
+    "rank-p-laptop": {
+      "id": "rank-p-laptop",
+      "title": "极速空间笔记本天梯图",
+      "description": "",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-p-laptop-cpu",
+          "label": "CPU天梯图",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-p-laptop-cpu"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-p-laptop-gpu",
+          "label": "GPU天梯图",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-p-laptop-gpu"
+        }
+      ],
+      "note": null
+    },
+    "rank-p-supergsg": {
+      "id": "rank-p-supergsg",
+      "title": "Supergsg电源天梯",
+      "description": "著名的PC电源天梯图，停更已久。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-p-supergsg-v2",
+          "label": "较新版本",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-p-supergsg-v2"
+        }
+      ],
+      "note": null
+    },
+    "rank-fcp": {
+      "id": "rank-fcp",
+      "title": "FCP电源天梯",
+      "description": "FCPOWERUP上的电源天梯，仅包含了测试过的电源，内容靠谱。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-fcp",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-fcp"
+        }
+      ],
+      "note": null
+    },
+    "data-cw": {
+      "id": "data-cw",
+      "title": "CPU World",
+      "description": "知名CPU数据收集网站，收录较为全面。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/data-cw",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "data-cw"
+        }
+      ],
+      "note": null
+    },
+    "rank-versus": {
+      "id": "rank-versus",
+      "title": "Versus",
+      "description": "综合性对比网站。包含手机、耳机、智能手表等数码产品的对比。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-versus",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-versus"
+        }
+      ],
+      "note": null
+    },
+    "data-cpumonkey": {
+      "id": "data-cpumonkey",
+      "title": "CPU-Monkey",
+      "description": "CPU参数和跑分收集网站，包含手机SoC，可以比较CPU。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/data-cpumonkey",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "data-cpumonkey"
+        }
+      ],
+      "note": null
+    },
+    "data-panelook": {
+      "id": "data-panelook",
+      "title": "屏库Panelook",
+      "description": "液晶屏信息查询的网站。可以通过屏幕型号查询到详细的屏幕信息。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/data-panelook",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "data-panelook"
+        }
+      ],
+      "note": null
+    },
+    "rank-p-mem": {
+      "id": "rank-p-mem",
+      "title": "内存天梯",
+      "description": "简单的内存颗粒天梯图，重在科普。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-p-mem",
+          "label": "首发链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-p-mem"
+        }
+      ],
+      "note": null
+    },
+    "rank-p-pccomp": {
+      "id": "rank-p-pccomp",
+      "title": "PC综合天梯图",
+      "description": "比较全面的天梯图，账号已注销，可能存在一些问题，请适度参考。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-p-pccomp",
+          "label": "首发链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-p-pccomp"
+        }
+      ],
+      "note": null
+    },
+    "rank-kkj": {
+      "id": "rank-kkj",
+      "title": "快科技天梯图",
+      "description": "收录了类别较为丰富的天梯图，但是部分参考性不大。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-kkj",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-kkj"
+        }
+      ],
+      "note": null
+    },
+    "rank-zol": {
+      "id": "rank-zol",
+      "title": "中关村天梯图",
+      "description": "收录了类别较为丰富的天梯图，但是部分参考性不大。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-zol",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-zol"
+        }
+      ],
+      "note": null
+    },
+    "data-ark": {
+      "id": "data-ark",
+      "title": "Intel ARK",
+      "description": "Intel官方的产品参数查询网站（不止包含CPU参数）。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/data-ark",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "data-ark"
+        }
+      ],
+      "note": null
+    },
+    "rank-octanebench": {
+      "id": "rank-octanebench",
+      "title": "OctaneBench跑分排行",
+      "description": "专业软件Octane的跑分排行。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-octanebench",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-octanebench"
+        }
+      ],
+      "note": null
+    },
+    "rank-keyshot": {
+      "id": "rank-keyshot",
+      "title": "KEYSHOT9 GPU-CPU跑分排行",
+      "description": "专业软件KEYSHOT的跑分排行。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rank-keyshot",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "rank-keyshot"
+        }
+      ],
+      "note": null
+    },
+    "aida64": {
+      "id": "aida64",
+      "title": "AIDA64",
+      "description": "综合系统检测工具。以其全面的软硬件检测以及CPU烤机经常出现在各种测评以及排障中。",
+      "notice": "这是收费软件，提供30天的试用期。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/aida64",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "aida64"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/aida64",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "aida64"
+        }
+      ],
+      "note": null
+    },
+    "hwinfo": {
+      "id": "hwinfo",
+      "title": "HWiNFO",
+      "description": "综合硬件检测工具。基于全面收集系统传感器上报的信息，免费且全面。但其使用门槛比AIDA64更高。",
+      "notice": "这个软件对个人使用免费。如需商业使用请前往官网查询。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/hwinfo",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "hwinfo"
+        }
+      ],
+      "note": null
+    },
+    "logviewer": {
+      "id": "logviewer",
+      "title": "LogViewer for HWiNFO",
+      "description": "为HWiNFO记录的日志生成可视化图表的小工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/logviewer",
+          "label": "首发链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "logviewer"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/logviewer",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "logviewer"
+        }
+      ],
+      "note": null
+    },
+    "speccy": {
+      "id": "speccy",
+      "title": "Speccy",
+      "description": "轻量级的硬件检测工具。",
+      "notice": "这是收费软件，提供30天的试用期。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/speccy",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "speccy"
+        }
+      ],
+      "note": null
+    },
+    "hwmon": {
+      "id": "hwmon",
+      "title": "HWMonitor",
+      "description": "简洁方便的硬件温度监控工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/hwmon",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "hwmon"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/hwmon",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "hwmon"
+        }
+      ],
+      "note": null
+    },
+    "coretemp": {
+      "id": "coretemp",
+      "title": "CoreTemp",
+      "description": "在任务栏托盘监控硬件温度的小工具。",
+      "notice": "官网下载的安装包有捆绑，请注意取消勾选。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/coretemp",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "coretemp"
+        }
+      ],
+      "note": null
+    },
+    "traffic-monitor": {
+      "id": "traffic-monitor",
+      "title": "TrafficMonitor",
+      "description": "在任务栏托盘监控网速、硬件温度的小工具，支持多种皮肤。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/traffic-monitor",
+          "label": "首发链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "traffic-monitor"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/traffic-monitor",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "traffic-monitor"
+        }
+      ],
+      "note": null
+    },
+    "cpuz": {
+      "id": "cpuz",
+      "title": "CPU-Z",
+      "description": "最常用的CPU检测工具。除了显示CPU和平台参数信息之外，还内置了单核/多核跑分测试。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/cpuz",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "cpuz"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/cpuz",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "cpuz"
+        }
+      ],
+      "note": null
+    },
+    "cinebench": {
+      "id": "cinebench",
+      "title": "Cinebench",
+      "description": "基于Cinema4D引擎渲染对CPU进行性能测试的软件。 <br>各版本有各自的性能偏重特点，故评测及测试基本需要全部测试一遍，而测试超频稳定性的话仅使用最新版本即可。 <br>Cinebench 2024及以上版本官网不能通过直链下载，请前往官网在页面上下载。由于目前观察到官网下载速度良好（孤例），以及体积较大（多个平台体积更大），暂时不提供镜像，如果大量反馈下载速度很慢再考虑。 <br>目前官网关闭了R20及以下版本的下载。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/cinebench",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "cinebench"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/cinebench-d-r23",
+          "label": "R23官网下载直链",
+          "icon": "download",
+          "route": "r2",
+          "target": "cinebench-d-r23"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/cinebench-r23",
+          "label": "R23镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "cinebench-r23"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/cinebench-r20",
+          "label": "R20镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "cinebench-r20"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/cinebench-r15",
+          "label": "R15镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "cinebench-r15"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/cinebench-r115",
+          "label": "R11.5镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "cinebench-r115"
+        }
+      ],
+      "note": null
+    },
+    "fritz-chess": {
+      "id": "fritz-chess",
+      "title": "Fritz Chess Benchmark",
+      "description": "基于国际象棋步法预测对CPU进行性能测试的软件。常用于CPU性能与稳定性测试。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/fritz-chess",
+          "label": "<b>非官方</b>页面",
+          "icon": "link",
+          "route": "r2",
+          "target": "fritz-chess"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/fritz-chess",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "fritz-chess"
+        }
+      ],
+      "note": null
+    },
+    "superpi": {
+      "id": "superpi",
+      "title": "SuperPi",
+      "description": "基于计算圆周率的CPU单线程基准测试。常用于CPU性能与稳定性测试。官网已不存在。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/superpi-tpu",
+          "label": "TechPowerUp下载页面",
+          "icon": "link",
+          "route": "r2",
+          "target": "superpi-tpu"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/superpi",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "superpi"
+        }
+      ],
+      "note": null
+    },
+    "wprime": {
+      "id": "wprime",
+      "title": "wPrime",
+      "description": "基于计算质数的CPU多线程基准测试。常用于CPU性能与稳定性测试。官网已不存在。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/mirror/wprime",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "wprime"
+        }
+      ],
+      "note": null
+    },
+    "geekbench": {
+      "id": "geekbench",
+      "title": "Geekbench",
+      "description": "CPU、GPU基准测试工具。支持macOS和移动设备等多种平台。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/geekbench",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "geekbench"
+        }
+      ],
+      "note": null
+    },
+    "baiyan": {
+      "id": "baiyan",
+      "title": "白眼",
+      "description": "轻量级CPU跑分、排名，扩容盘检测软件。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/baiyan",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "baiyan"
+        }
+      ],
+      "note": null
+    },
+    "blender-test": {
+      "id": "blender-test",
+      "title": "Blender Open Data",
+      "description": "基于Blender渲染的测试软件。",
+      "notice": "仅为下载器，下载速度受网络影响，请确定自己的使用需求后再去下载。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/blender-test",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "blender-test"
+        }
+      ],
+      "note": null
+    },
+    "vray": {
+      "id": "vray",
+      "title": "Vray Benchmark",
+      "description": "基于Vray渲染器的测试软件，包含CPU、混合、RTX测试。在测试速度和易用性有优势。",
+      "notice": "下载需要注册和登录。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/vray",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "vray"
+        }
+      ],
+      "note": null
+    },
+    "intel-xtu": {
+      "id": "intel-xtu",
+      "title": "Intel XTU",
+      "description": "Intel处理器官方超频调整工具。本站教程集合中有收录本工具相关的教程。",
+      "notice": "CPU调整对不同型号的硬件有针对性，尤其对应不同的笔记本型号，可调整选项/能否安装都会根据机型有所不同。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/intel-xtu",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "intel-xtu"
+        }
+      ],
+      "note": null
+    },
+    "amd-ryzen-master": {
+      "id": "amd-ryzen-master",
+      "title": "AMD Ryzen Master",
+      "description": "AMD处理器官方超频调整工具。本站教程集合中有收录本工具相关的教程。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/amd-ryzen-master",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "amd-ryzen-master"
+        }
+      ],
+      "note": null
+    },
+    "throttle-stop": {
+      "id": "throttle-stop",
+      "title": "ThrottleStop",
+      "description": "轻量级的CPU频率与功率限制控制工具。现多用于移动平台功耗控制。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/throttle-stop",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "throttle-stop"
+        }
+      ],
+      "note": null
+    },
+    "ryzen-controller": {
+      "id": "ryzen-controller",
+      "title": "Ryzen Controller",
+      "description": "针对笔记本AMD锐龙处理器的超频工具。官方的Ryzen Master仅适用于台式机CPU。本站教程集合中有收录本工具相关的教程。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/ryzen-controller",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "ryzen-controller"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/ryzen-controller",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "ryzen-controller"
+        }
+      ],
+      "note": null
+    },
+    "ctr": {
+      "id": "ctr",
+      "title": "ClockTuner for Ryzen",
+      "description": "一款针对AMD Zen处理器自动超频调试，并给出高能效比的设置建议的软件。本站教程集合中有收录本工具相关的教程。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/ctr",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "ctr"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/ctr",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "ctr"
+        }
+      ],
+      "note": null
+    },
+    "intel-burntest": {
+      "id": "intel-burntest",
+      "title": "Intel BurnTest",
+      "description": "基于Intel官方的linpack性能测试制作的烤机工具，压力极高",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/intel-burntest",
+          "label": "<b>非官方</b>页面",
+          "icon": "link",
+          "route": "r2",
+          "target": "intel-burntest"
+        }
+      ],
+      "note": null
+    },
+    "hydra": {
+      "id": "hydra",
+      "title": "HYDRA",
+      "description": "第三方开发的AMD处理器超频工具，还具有体质分查看等功能。具体使用教程可在B站自行搜索。",
+      "notice": "这个软件的官方分发渠道可能需要赞助以查看下载链接。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/hydra",
+          "label": "首发链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "hydra"
+        }
+      ],
+      "note": null
+    },
+    "rmtp": {
+      "id": "rmtp",
+      "title": "RunMemtestPro",
+      "description": "可以自动运行多个Memtest并统计错误数量的内存稳定性测试工具。操作较为简单，测试需要较长时间。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rmtp",
+          "label": "<b>非官方</b>页面",
+          "icon": "link",
+          "route": "r2",
+          "target": "rmtp"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/rmtp",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "rmtp"
+        }
+      ],
+      "note": null
+    },
+    "memtest": {
+      "id": "memtest",
+      "title": "Memtest",
+      "description": "常用内存稳定性测试软件。使用较为麻烦，建议下载下面的RunMemtestPro。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/memtest",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "memtest"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/memtest",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "memtest"
+        }
+      ],
+      "note": null
+    },
+    "tm5": {
+      "id": "tm5",
+      "title": "TestMemory5",
+      "description": "更为高级的内存稳定性测试工具，依靠不同的配置文件达到不同的测试效果，小白请先看教程后使用。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/tm5",
+          "label": "<b>非官方</b>页面",
+          "icon": "link",
+          "route": "r2",
+          "target": "tm5"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/tm5-official",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "tm5-official"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/tm5",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "tm5"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/tm5-config",
+          "label": "配置文件",
+          "icon": "download",
+          "route": "mirror",
+          "target": "tm5-config"
+        }
+      ],
+      "note": null
+    },
+    "zentimings": {
+      "id": "zentimings",
+      "title": "Zentimings",
+      "description": "AMD平台独占，提供内存时序等的实时监测，内存超频便利性工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/zentimings",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "zentimings"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/zentimings",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "zentimings"
+        }
+      ],
+      "note": null
+    },
+    "thaiphoon": {
+      "id": "thaiphoon",
+      "title": "ThaiPhoon",
+      "description": "常用内存SPD检测/编辑工具，可查看颗粒型号。",
+      "notice": "这个软件的基础功能免费，可能含有收费的附加功能，详见软件官网。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/mirror/thaiphoon",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "thaiphoon"
+        }
+      ],
+      "note": null
+    },
+    "intel-mlc": {
+      "id": "intel-mlc",
+      "title": "Intel mlc",
+      "description": "Intel官方的轻量化跨平台内存测试工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/intel-mlc",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "intel-mlc"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/intel-mlc",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "intel-mlc"
+        }
+      ],
+      "note": null
+    },
+    "gpuz": {
+      "id": "gpuz",
+      "title": "GPU-Z",
+      "description": "常用显卡信息检测工具。带有适配较广泛的检测功能。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/gpuz",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "gpuz"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/gpuz",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "gpuz"
+        }
+      ],
+      "note": null
+    },
+    "ddu": {
+      "id": "ddu",
+      "title": "Display Driver Uninstaller",
+      "description": "显卡驱动强力卸载工具。更换显卡及排除故障时使用，可避免因驱动残留导致的系统问题。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/ddu",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "ddu"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/ddu",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "ddu"
+        }
+      ],
+      "note": null
+    },
+    "msi-afterburner": {
+      "id": "msi-afterburner",
+      "title": "MSI Afterburner（小飞机）",
+      "description": "微星开发的显卡超频工具。简单实用，覆盖监测功能，在测评中常见。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/msi-afterburner",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "msi-afterburner"
+        }
+      ],
+      "note": null
+    },
+    "gpucaps": {
+      "id": "gpucaps",
+      "title": "GPU Caps Viewer",
+      "description": "显卡检测工具。还可以进行简单的压力测试。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/gpucaps",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "gpucaps"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/gpucaps",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "gpucaps"
+        }
+      ],
+      "note": null
+    },
+    "nvidia-inspector": {
+      "id": "nvidia-inspector",
+      "title": "NVIDIA Inspector",
+      "description": "第三方开发的NVIDIA显卡检测与超频工具。目前已不常用。显卡配置文件修改功能目前被独立到软件NVIDIA Profile Inspector中，可能与部分网上的教程有所差异。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/nvidia-inspector",
+          "label": "首发链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "nvidia-inspector"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/nvidia-inspector-profile",
+          "label": "Profile Inspector",
+          "icon": "link",
+          "route": "r2",
+          "target": "nvidia-inspector-profile"
+        }
+      ],
+      "note": null
+    },
+    "vgabios": {
+      "id": "vgabios",
+      "title": "TechPowerUp VBIOS下载",
+      "description": "TechPowerUp的VBIOS收集下载站。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/vgabios",
+          "label": "网页链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "vgabios"
+        }
+      ],
+      "note": null
+    },
+    "gpuinfo": {
+      "id": "gpuinfo",
+      "title": "GpuInfo",
+      "description": "通过核心代号、显存位宽等信息识别假卡的工具。",
+      "notice": "由于作者已停止更新，故只能识别9系列之前的显卡。不过对于识别假卡来说已经够用，大部分假卡都是9系列之前刷的。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/gpuinfo",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "gpuinfo"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/gpuinfo",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "gpuinfo"
+        }
+      ],
+      "note": null
+    },
+    "easymats": {
+      "id": "easymats",
+      "title": "EasyMats显存检测",
+      "description": "由B站UP制作的简化 显存检测工具MATS 使用的辅助工具，用于检测显卡显存是否有故障。依赖PE运行。",
+      "notice": "一键安装脚本需要额外的U盘等设备等用来安装系统，请确定自己的使用需求后再去下载。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/easymats",
+          "label": "首发链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "easymats"
+        }
+      ],
+      "note": null
+    },
+    "diskgen": {
+      "id": "diskgen",
+      "title": "DiskGenius",
+      "description": "老牌硬盘管理与分区操作软件，简单易用。",
+      "notice": "这个软件的基础功能免费，可能含有收费的附加功能，详见软件官网。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/diskgen",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "diskgen"
+        }
+      ],
+      "note": null
+    },
+    "asssd": {
+      "id": "asssd",
+      "title": "AS SSD Benchmark",
+      "description": "常见的“SSD跑分三件套”1号。可较为直观的测试固态性能。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/asssd",
+          "label": "<b>非官方</b>页面",
+          "icon": "link",
+          "route": "r2",
+          "target": "asssd"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/asssd",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "asssd"
+        }
+      ],
+      "note": null
+    },
+    "cdm": {
+      "id": "cdm",
+      "title": "CrystalDiskMark",
+      "description": "常见的“SSD跑分三件套”2号。测试结果不是非常直观。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/cdm",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "cdm"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/cdm",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "cdm"
+        }
+      ],
+      "note": null
+    },
+    "atto": {
+      "id": "atto",
+      "title": "AttoDiskMark",
+      "description": "常见的“SSD跑分三件套”3号。可测试固态缓外性能。",
+      "notice": "这是收费软件，提供30天的试用期。官方的试用下载需要邮件。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/atto",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "atto"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/atto",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "atto"
+        }
+      ],
+      "note": null
+    },
+    "cdi": {
+      "id": "cdi",
+      "title": "CrystalDiskInfo",
+      "description": "硬盘信息检测软件。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/cdi",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "cdi"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/cdi",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "cdi"
+        }
+      ],
+      "note": null
+    },
+    "hdtune": {
+      "id": "hdtune",
+      "title": "HDTune",
+      "description": "老牌硬盘检测工具。混合写入测试中常用。",
+      "notice": "这是收费软件，提供15天的试用期。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/hdtune",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "hdtune"
+        }
+      ],
+      "note": null
+    },
+    "partassist": {
+      "id": "partassist",
+      "title": "分区助手",
+      "description": "国产免费无广告的优秀分区软件。",
+      "notice": "收费服务为技术支持，自用免费。官方下载的版本需关注公众号才能使用。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/partassist",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "partassist"
+        }
+      ],
+      "note": null
+    },
+    "txbench": {
+      "id": "txbench",
+      "title": "TxBENCH",
+      "description": "不常用的固态硬盘检测和跑分软件，但却是常用的固态硬盘安全擦除软件。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/txbench",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "txbench"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/txbench",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "txbench"
+        }
+      ],
+      "note": null
+    },
+    "anvil": {
+      "id": "anvil",
+      "title": "AnvilPro",
+      "description": "硬盘测试软件。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/anvil",
+          "label": "<b>非官方</b>页面",
+          "icon": "link",
+          "route": "r2",
+          "target": "anvil"
+        }
+      ],
+      "note": null
+    },
+    "urwtest": {
+      "id": "urwtest",
+      "title": "urwtest",
+      "description": "硬盘测试软件。提供容量测试，老化测试等功能。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/urwtest",
+          "label": "首发链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "urwtest"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/urwtest",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "urwtest"
+        }
+      ],
+      "note": null
+    },
+    "mydisktest": {
+      "id": "mydisktest",
+      "title": "MyDiskTest",
+      "description": "U盘扩容检测软件。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/mydisktest",
+          "label": "首发链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "mydisktest"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/mydisktest",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "mydisktest"
+        }
+      ],
+      "note": null
+    },
+    "h2testw": {
+      "id": "h2testw",
+      "title": "H2testw",
+      "description": "硬盘容量测试工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/h2testw",
+          "label": "<b>非官方</b>页面",
+          "icon": "link",
+          "route": "r2",
+          "target": "h2testw"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/h2testw",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "h2testw"
+        }
+      ],
+      "note": null
+    },
+    "ssdz": {
+      "id": "ssdz",
+      "title": "SSD-Z",
+      "description": "“过气的”硬盘检测工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/ssdz",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "ssdz"
+        }
+      ],
+      "note": null
+    },
+    "victoria": {
+      "id": "victoria",
+      "title": "Victoria",
+      "description": "硬盘扫描，坏道坏块检测软件。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/victoria",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "victoria"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/victoria",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "victoria"
+        }
+      ],
+      "note": null
+    },
+    "llf": {
+      "id": "llf",
+      "title": "LLFTOOL",
+      "description": "硬盘低级格式化工具。",
+      "notice": "这个软件可能会对不购买的用户限制擦除速度。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/llf",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "llf"
+        }
+      ],
+      "note": null
+    },
+    "iometer": {
+      "id": "iometer",
+      "title": "IOMETER",
+      "description": "最初由Intel开发的开源专业IO测试软件。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/iometer",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "iometer"
+        }
+      ],
+      "note": null
+    },
+    "hdsentinel": {
+      "id": "hdsentinel",
+      "title": "磁盘哨兵",
+      "description": "知名硬盘寿命监测软件。",
+      "notice": "这是收费软件，提供30天的试用期。论坛汉化版带破解功能，所以我们不会提供镜像。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/hdsentinel",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "hdsentinel"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/hdsentinel-zh",
+          "label": "论坛汉化版",
+          "icon": "link",
+          "route": "r2",
+          "target": "hdsentinel-zh"
+        }
+      ],
+      "note": null
+    },
+    "rstudio": {
+      "id": "rstudio",
+      "title": "R-Studio",
+      "description": "强大的专业数据恢复软件。",
+      "notice": "免费的演示版有恢复文件大小限制。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rstudio",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "rstudio"
+        }
+      ],
+      "note": null
+    },
+    "recuva": {
+      "id": "recuva",
+      "title": "Recuva",
+      "description": "数据恢复软件。免费版即有基本的恢复功能。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/recuva",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "recuva"
+        }
+      ],
+      "note": null
+    },
+    "ssd-fresh": {
+      "id": "ssd-fresh",
+      "title": "SSD Fresh",
+      "description": "固态硬盘优化工具。",
+      "notice": "安装后需要注册和登录，免费版功能可能略有限制。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/ssd-fresh",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "ssd-fresh"
+        }
+      ],
+      "note": null
+    },
+    "rufus": {
+      "id": "rufus",
+      "title": "Rufus",
+      "description": "最好用的镜像写入工具之一。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/rufus",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "rufus"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/rufus",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "rufus"
+        }
+      ],
+      "note": null
+    },
+    "ventoy": {
+      "id": "ventoy",
+      "title": "Ventoy",
+      "description": "直接从镜像启动，支持多种格式，添加系统无需格式化。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/ventoy",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "ventoy"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/ventoy-bfsu",
+          "label": "开源镜像站下载页面",
+          "icon": "link",
+          "route": "r2",
+          "target": "ventoy-bfsu"
+        }
+      ],
+      "note": null
+    },
+    "winnt-setup": {
+      "id": "winnt-setup",
+      "title": "WinNT Setup",
+      "description": "方便的WIM/ESD解压安装工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/mirror/winnt-setup",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "winnt-setup"
+        }
+      ],
+      "note": null
+    },
+    "wmct": {
+      "id": "wmct",
+      "title": "Windows媒体创建工具",
+      "description": "官方的镜像生成工具，(MSDN) ITELLYOU镜像源之外最方便的系统获取方式。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/wmct-10",
+          "label": "适用于Win10",
+          "icon": "link",
+          "route": "r2",
+          "target": "wmct-10"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/wmct-11",
+          "label": "适用于Win11",
+          "icon": "link",
+          "route": "r2",
+          "target": "wmct-11"
+        }
+      ],
+      "note": null
+    },
+    "bootice": {
+      "id": "bootice",
+      "title": "BOOTICE",
+      "description": "引导修改工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/mirror/bootice",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "bootice"
+        }
+      ],
+      "note": null
+    },
+    "cmwtat": {
+      "id": "cmwtat",
+      "title": "CMWTAT",
+      "description": "伪造升级残留激活Windows的开源工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/cmwtat",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "cmwtat"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/cmwtat",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "cmwtat"
+        }
+      ],
+      "note": null
+    },
+    "vcrt-latest": {
+      "id": "vcrt-latest",
+      "title": "VC 2015+运行库",
+      "description": "绝大多数现代软件只需要最新的VC 2015+运行库，因此可能不需要补齐所有版本的VC运行库。以上链接使用微软提供的直链下载最新版。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/vcrt-latest-d-x64",
+          "label": "x64",
+          "icon": "download",
+          "route": "r2",
+          "target": "vcrt-latest-d-x64"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/vcrt-latest-d-x86",
+          "label": "x86",
+          "icon": "download",
+          "route": "r2",
+          "target": "vcrt-latest-d-x86"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/vcrt-latest-d-ARM64",
+          "label": "arm64",
+          "icon": "download",
+          "route": "r2",
+          "target": "vcrt-latest-d-ARM64"
+        }
+      ],
+      "note": null
+    },
+    "vcrtpack": {
+      "id": "vcrtpack",
+      "title": "VC运行库打包",
+      "description": "VC运行库打包，解决Windows中大多数缺少运行库（丢失DLL）的情况。",
+      "notice": "脚本右键管理员运行更方便。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/vcrtpack",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "vcrtpack"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/vcrtpack",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "vcrtpack"
+        }
+      ],
+      "note": null
+    },
+    "vcrtpack-ya": {
+      "id": "vcrtpack-ya",
+      "title": "VC运行库打包（Dreamcast版）",
+      "description": "由国内大佬维护的VC运行库打包，使用更为方便。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/vcrtpack-ya",
+          "label": "首发链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "vcrtpack-ya"
+        }
+      ],
+      "note": null
+    },
+    "dx-repair": {
+      "id": "dx-repair",
+      "title": "DirectX修复工具",
+      "description": "解决因DirectX相关功能问题导致的故障。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/dx-repair",
+          "label": "首发链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "dx-repair"
+        }
+      ],
+      "note": null
+    },
+    "wtga": {
+      "id": "wtga",
+      "title": "Windows To Go辅助工具",
+      "description": "方便部署Windows To Go的工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/wtga",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "wtga"
+        }
+      ],
+      "note": null
+    },
+    "uui": {
+      "id": "uui",
+      "title": "Universal USB Installer",
+      "description": "另一个可启动镜像写入工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/uui",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "uui"
+        }
+      ],
+      "note": null
+    },
+    "easyu": {
+      "id": "easyu",
+      "title": "优启通PE",
+      "description": "由IT天空论坛开发的知名PE工具，用户口碑较好。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/easyu",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "easyu"
+        }
+      ],
+      "note": null
+    },
+    "wepe": {
+      "id": "wepe",
+      "title": "微PE",
+      "description": "知名PE工具，用户口碑较好。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/wepe",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "wepe"
+        }
+      ],
+      "note": null
+    },
+    "edgeless": {
+      "id": "edgeless",
+      "title": "Edgeless PE",
+      "description": "半开源的新型PE工具，仍不稳定，较高水平的用户可以尝试使用。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/edgeless",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "edgeless"
+        }
+      ],
+      "note": null
+    },
+    "firpe": {
+      "id": "firpe",
+      "title": "FirPE",
+      "description": "新型PE工具，多人推荐。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/firpe",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "firpe"
+        }
+      ],
+      "note": null
+    },
+    "hotpe": {
+      "id": "hotpe",
+      "title": "HotPE",
+      "description": "B站UP主制作的新型PE工具，自带丰富的功能和模块，制作者自荐。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/hotpe",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "hotpe"
+        }
+      ],
+      "note": null
+    },
+    "intel-dsa": {
+      "id": "intel-dsa",
+      "title": "英特尔驱动支持助理",
+      "description": "Intel官方推出的驱动检测与升级服务。使用前需要安装一个本地程序，然后在网页端操作。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/intel-dsa-download",
+          "label": "下载页面",
+          "icon": "link",
+          "route": "r2",
+          "target": "intel-dsa-download"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/intel-dsa-access",
+          "label": "下载后访问以操作",
+          "icon": "link",
+          "route": "r2",
+          "target": "intel-dsa-access"
+        }
+      ],
+      "note": null
+    },
+    "p95": {
+      "id": "p95",
+      "title": "PRIME95",
+      "description": "利用AVX指令集，有时比AIDA64 FPU压力测试负载更高的CPU压力测试。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/p95",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "p95"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/p95",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "p95"
+        }
+      ],
+      "note": null
+    },
+    "furmark": {
+      "id": "furmark",
+      "title": "FurMark（甜甜圈）",
+      "description": "经典的显卡压力测试软件。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/furmark",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "furmark"
+        }
+      ],
+      "note": null
+    },
+    "cru": {
+      "id": "cru",
+      "title": "CRU",
+      "description": "不依赖显卡驱动的高级自定义分辨率工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/cru",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "cru"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/cru",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "cru"
+        }
+      ],
+      "note": null
+    },
+    "ufotest": {
+      "id": "ufotest",
+      "title": "UFO Test",
+      "description": "刷新率测试。可以同时测试屏幕刷新率真实性和拖影。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/ufotest",
+          "label": "网页链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "ufotest"
+        }
+      ],
+      "note": null
+    },
+    "monitorgamut": {
+      "id": "monitorgamut",
+      "title": "显示器色域检测",
+      "description": "通过检测EDID信息获取显示器标称色域参数的软件。",
+      "notice": "读取的是显示器的标称值，结果仅供参考。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/mirror/monitorgamut",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "monitorgamut"
+        }
+      ],
+      "note": null
+    },
+    "monitor-test": {
+      "id": "monitor-test",
+      "title": "显示器检测",
+      "description": "通过各种测试图像测试显示器的网页工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/monitor-test",
+          "label": "网页链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "monitor-test"
+        }
+      ],
+      "note": null
+    },
+    "displayx": {
+      "id": "displayx",
+      "title": "DisplayX",
+      "description": "经典的显示器测试工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/mirror/displayx",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "displayx"
+        }
+      ],
+      "note": null
+    },
+    "monitor-bdw": {
+      "id": "monitor-bdw",
+      "title": "显示器带宽计算器",
+      "description": "LTT论坛大佬制作的查询显示接口带宽和兼容性的网页工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/monitor-bdw",
+          "label": "网页链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "monitor-bdw"
+        }
+      ],
+      "note": null
+    },
+    "keyboard-trigger": {
+      "id": "keyboard-trigger",
+      "title": "键盘触发测试",
+      "description": "网页版键盘触发测试。可测试接触不良，坏轴等。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/keyboard-trigger",
+          "label": "网页链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "keyboard-trigger"
+        }
+      ],
+      "note": null
+    },
+    "keyboard-test": {
+      "id": "keyboard-test",
+      "title": "Keyboard Test Utility",
+      "description": "键盘触发测试工具。可测试接触不良，坏轴等。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/mirror/keyboard-test",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "keyboard-test"
+        }
+      ],
+      "note": null
+    },
+    "passmark-keytest": {
+      "id": "passmark-keytest",
+      "title": "PassMark KeyboardTest",
+      "description": "PassMark出品的键盘测试工具，功能全面，支持自定义布局。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/passmark-keytest",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "passmark-keytest"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/passmark-keytest",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "passmark-keytest"
+        }
+      ],
+      "note": null
+    },
+    "mouse-test-web": {
+      "id": "mouse-test-web",
+      "title": "网页版鼠标检测工具",
+      "description": "网页版鼠标测试。检测鼠标或者触控板拖拽是否灵敏。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/mouse-test-web",
+          "label": "网页链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "mouse-test-web"
+        }
+      ],
+      "note": null
+    },
+    "mouse-test": {
+      "id": "mouse-test",
+      "title": "鼠标检测工具",
+      "description": "鼠标测试工具。可测试按键、滚轮、回报率。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/mirror/mouse-test",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "mouse-test"
+        }
+      ],
+      "note": null
+    },
+    "mouse-rate-checker": {
+      "id": "mouse-rate-checker",
+      "title": "网页版鼠标回报率测试工具",
+      "description": "",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/mouse-rate-checker",
+          "label": "网页链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "mouse-rate-checker"
+        }
+      ],
+      "note": null
+    },
+    "memes": {
+      "id": "memes",
+      "title": "表情包下载",
+      "description": "提取码：ldts <br>（也许未来会有表情包搜索功能）",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/memes-d-noncdn",
+          "label": "合集网盘下载",
+          "icon": "download",
+          "route": "r2",
+          "target": "memes-d-noncdn"
+        }
+      ],
+      "note": null
+    },
+    "fancontrol": {
+      "id": "fancontrol",
+      "title": "Fan Control",
+      "description": "强大且具有易用界面的风扇控制工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/fancontrol",
+          "label": "首发链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "fancontrol"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/fancontrol",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "fancontrol"
+        }
+      ],
+      "note": null
+    },
+    "chipgenius": {
+      "id": "chipgenius",
+      "title": "ChipGenius",
+      "description": "一款能够识别部分USB设备主控芯片与设备路径的工具。",
+      "notice": "这个软件的官方分发渠道可能需要首发地账号以查看下载链接。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/chipgenius",
+          "label": "首发链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "chipgenius"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/chipgenius",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "chipgenius"
+        }
+      ],
+      "note": null
+    },
+    "geekuninstaller": {
+      "id": "geekuninstaller",
+      "title": "Geek Uninstaller",
+      "description": "轻量级的软件卸载、卸载残留删除工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/geekuninstaller",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "geekuninstaller"
+        }
+      ],
+      "note": null
+    },
+    "windbg": {
+      "id": "windbg",
+      "title": "Windbg",
+      "description": "常用于用于蓝屏分析，简单调试只需要找到引起蓝屏的软件/驱动即可。",
+      "notice": "出于易用性考虑建议下载应用商店版。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/windbg",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "windbg"
+        }
+      ],
+      "note": null
+    },
+    "everything": {
+      "id": "everything",
+      "title": "Everything",
+      "description": "知名文件搜索工具。利用文件系统索引搜索文件，比Windows自带搜索速度快很多。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/everything",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "everything"
+        }
+      ],
+      "note": null
+    },
+    "windirstat": {
+      "id": "windirstat",
+      "title": "WinDirStat",
+      "description": "目录大小可视化工具。常用于整理文件。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/windirstat",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "windirstat"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/windirstat",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "windirstat"
+        }
+      ],
+      "note": null
+    },
+    "wiztree": {
+      "id": "wiztree",
+      "title": "WizTree",
+      "description": "目录大小可视化工具。WinDirStat的改进版本。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/wiztree",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "wiztree"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/wiztree",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "wiztree"
+        }
+      ],
+      "note": null
+    },
+    "spacesniffer": {
+      "id": "spacesniffer",
+      "title": "SpaceSniffer",
+      "description": "更为直观的目录大小可视化工具。不过早已不再更新。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/spacesniffer",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "spacesniffer"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/spacesniffer",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "spacesniffer"
+        }
+      ],
+      "note": null
+    },
+    "desktopok": {
+      "id": "desktopok",
+      "title": "DesktopOK",
+      "description": "可以方便地恢复桌面图标排列的小工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/desktopok",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "desktopok"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/desktopok",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "desktopok"
+        }
+      ],
+      "note": null
+    },
+    "ccleaner": {
+      "id": "ccleaner",
+      "title": "CCleaner",
+      "description": "知名系统清理工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/ccleaner",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "ccleaner"
+        }
+      ],
+      "note": null
+    },
+    "7zip": {
+      "id": "7zip",
+      "title": "7-Zip",
+      "description": "简洁、强大、多用途的压缩软件。除常规压缩解压外还适用于校验及各种打包格式解析。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/7zip",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "7zip"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/7zip",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "7zip"
+        }
+      ],
+      "note": null
+    },
+    "nanazip": {
+      "id": "nanazip",
+      "title": "NanaZip",
+      "description": "基于7-Zip，适配现代Windows体验的多用途压缩软件。",
+      "notice": "仅支持Windows 10 2004及以上版本。以MSIX包的形式分发，Server/LTS系统用户需要通过命令行安装，详见首发链接。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/nanazip",
+          "label": "首发链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "nanazip"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/nanazip-msstore",
+          "label": "微软应用商店",
+          "icon": "link",
+          "route": "r2",
+          "target": "nanazip-msstore"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/nanazip-bfsu",
+          "label": "开源镜像站下载页面",
+          "icon": "link",
+          "route": "r2",
+          "target": "nanazip-bfsu"
+        }
+      ],
+      "note": null
+    },
+    "bandizip": {
+      "id": "bandizip",
+      "title": "Bandizip",
+      "description": "知名压缩软件。目前最新的v7免费版包含广告，官网也可以下载到完全免费无广告的v6版本，但<b>官网警告使用旧版可能存在漏洞等风险，且后果自负</b>。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/bandizip",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "bandizip"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/bandizip-dl",
+          "label": "官网下载页面",
+          "icon": "link",
+          "route": "r2",
+          "target": "bandizip-dl"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/bandizip-v6",
+          "label": "官网下载页面（v6）",
+          "icon": "link",
+          "route": "r2",
+          "target": "bandizip-v6"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/bandizip-d-v6",
+          "label": "官网下载直链（v6）",
+          "icon": "download",
+          "route": "r2",
+          "target": "bandizip-d-v6"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/bandizip-d-v6-portable",
+          "label": "官网下载直链（v6，免安装）",
+          "icon": "download",
+          "route": "r2",
+          "target": "bandizip-d-v6-portable"
+        }
+      ],
+      "note": null
+    },
+    "fastcopy": {
+      "id": "fastcopy",
+      "title": "FastCopy",
+      "description": "强大的Windows文件复制工具。可用于在大规模（文件总大小及文件数量上）文件复制时代替资源管理器自带的文件复制，稳定性和速度优势明显。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/fastcopy",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "fastcopy"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/fastcopy",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "fastcopy"
+        }
+      ],
+      "note": null
+    },
+    "choeazycopy": {
+      "id": "choeazycopy",
+      "title": "ChoEazyCopy",
+      "description": "强大的Windows文件复制工具。通过调用原生RoboCopy实现，支持多线程拷贝，在一些方面相对FastCopy具备优势。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/choeazycopy",
+          "label": "首发链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "choeazycopy"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/mirror/choeazycopy",
+          "label": "镜像下载",
+          "icon": "download",
+          "route": "mirror",
+          "target": "choeazycopy"
+        }
+      ],
+      "note": null
+    },
+    "freefilesync": {
+      "id": "freefilesync",
+      "title": "FreeFileSync",
+      "description": "文件夹对比和同步工具，操作简单。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/freefilesync",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "freefilesync"
+        }
+      ],
+      "note": null
+    },
+    "softcnkiller": {
+      "id": "softcnkiller",
+      "title": "SoftCnKiller",
+      "description": "针对流氓软件、下载器、弹窗广告等恶意软件制作的一键清理工具。",
+      "notice": "Windows Defender误报，请自行确定是否使用。由于含有弹窗定位等功能请尽量避免在游戏反作弊引擎作用期间使用。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/softcnkiller",
+          "label": "首发链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "softcnkiller"
+        }
+      ],
+      "note": null
+    },
+    "speedtest": {
+      "id": "speedtest",
+      "title": "Speedtest",
+      "description": "知名网络测速站。国内网页打开速度可能较慢，但不影响测速结果。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/speedtest",
+          "label": "网页链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "speedtest"
+        }
+      ],
+      "note": null
+    },
+    "speedtest-cn": {
+      "id": "speedtest-cn",
+      "title": "测速网",
+      "description": "国内常用网络测速站。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/speedtest-cn",
+          "label": "网页链接",
+          "icon": "link",
+          "route": "r2",
+          "target": "speedtest-cn"
+        }
+      ],
+      "note": null
+    },
+    "powertoys": {
+      "id": "powertoys",
+      "title": "PowerToys",
+      "description": "微软官方推出的Windows实用工具集。包含窗口置顶、批量重命名、键盘管理等实用功能。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/powertoys",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "powertoys"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/powertoys-bfsu",
+          "label": "开源镜像站下载页面",
+          "icon": "link",
+          "route": "r2",
+          "target": "powertoys-bfsu"
+        }
+      ],
+      "note": null
+    },
+    "autoruns": {
+      "id": "autoruns",
+      "title": "Autoruns",
+      "description": "微软官方推出的自动启动管理工具，功能比任务管理器的启动管理全面得多。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/autoruns",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "autoruns"
+        }
+      ],
+      "note": null
+    },
+    "eartrumpet": {
+      "id": "eartrumpet",
+      "title": "EarTrumpet",
+      "description": "强大的Windows 10/11音量设置辅助工具，可以直接调节各个应用音量。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/eartrumpet",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "eartrumpet"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/eartrumpet-msstore",
+          "label": "微软应用商店",
+          "icon": "link",
+          "route": "r2",
+          "target": "eartrumpet-msstore"
+        }
+      ],
+      "note": null
+    },
+    "quicklook": {
+      "id": "quicklook",
+      "title": "QuickLook",
+      "description": "Windows资源管理器的文件快速预览工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/quicklook-msstore",
+          "label": "微软应用商店",
+          "icon": "link",
+          "route": "r2",
+          "target": "quicklook-msstore"
+        }
+      ],
+      "note": null
+    },
+    "winaero-tweaker": {
+      "id": "winaero-tweaker",
+      "title": "Winaero tweaker",
+      "description": "系统微调软件，整合了许多新系统需要调整的优化选项，并且可以保存和加载配置文件。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/winaero-tweaker",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "winaero-tweaker"
+        }
+      ],
+      "note": null
+    },
+    "utools": {
+      "id": "utools",
+      "title": "uTools",
+      "description": "使用搜索框/鼠标中键菜单进行快捷操作的效率工具，通过自由选配丰富的插件，打造得心应手的工具集合。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/utools",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "utools"
+        }
+      ],
+      "note": null
+    },
+    "autosizer": {
+      "id": "autosizer",
+      "title": "AutoSizer",
+      "description": "强制调整Windows窗口大小的工具。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/autosizer",
+          "label": "官方网站",
+          "icon": "link",
+          "route": "r2",
+          "target": "autosizer"
+        }
+      ],
+      "note": null
+    },
+    "guide-xtu": {
+      "id": "guide-xtu",
+      "title": "Intel XTU 教程",
+      "description": "",
+      "notice": "此处只收录老弟的教程（桌面平台带K适用），笔记本相关的建议在B站搜索，同时确保自己理解超频/降压的理论后在进行。",
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/guide-xtu-1",
+          "label": "老弟的视频教程",
+          "icon": "link",
+          "route": "r2",
+          "target": "guide-xtu-1"
+        }
+      ],
+      "note": null
+    },
+    "guide-amd-ryzen-master": {
+      "id": "guide-amd-ryzen-master",
+      "title": "AMD Ryzen Master 教程",
+      "description": "",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/guide-amd-ryzen-master-1",
+          "label": "PCEVA视频教程",
+          "icon": "link",
+          "route": "r2",
+          "target": "guide-amd-ryzen-master-1"
+        }
+      ],
+      "note": null
+    },
+    "guide-ctr": {
+      "id": "guide-ctr",
+      "title": "ClockTuner for Ryzen 教程",
+      "description": "",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/guide-ctr-1",
+          "label": "极客湾视频教程",
+          "icon": "link",
+          "route": "r2",
+          "target": "guide-ctr-1"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/guide-ctr-2",
+          "label": "KENNY视频教程",
+          "icon": "link",
+          "route": "r2",
+          "target": "guide-ctr-2"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/guide-ctr-3",
+          "label": "专栏教程",
+          "icon": "link",
+          "route": "r2",
+          "target": "guide-ctr-3"
+        }
+      ],
+      "note": null
+    },
+    "guide-ryzen-controller": {
+      "id": "guide-ryzen-controller",
+      "title": "Ryzen Controller 教程",
+      "description": "",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/guide-ryzen-controller-1",
+          "label": "专栏教程",
+          "icon": "link",
+          "route": "r2",
+          "target": "guide-ryzen-controller-1"
+        }
+      ],
+      "note": null
+    },
+    "guide-cpu-burning": {
+      "id": "guide-cpu-burning",
+      "title": "CPU稳定性测试教程",
+      "description": "视频中也同时介绍了超频的相关知识，17:29后为CPU稳定性相关内容。",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/guide-cpu-burning-1",
+          "label": "极客湾视频教程",
+          "icon": "link",
+          "route": "r2",
+          "target": "guide-cpu-burning-1"
+        }
+      ],
+      "note": null
+    },
+    "guide-mem-overclock": {
+      "id": "guide-mem-overclock",
+      "title": "内存超频/稳定性测试教程",
+      "description": "",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/guide-mem-overclock-1",
+          "label": "专栏教程（Intel相关）",
+          "icon": "link",
+          "route": "r2",
+          "target": "guide-mem-overclock-1"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/guide-mem-overclock-2",
+          "label": "专栏教程（AMD相关）",
+          "icon": "link",
+          "route": "r2",
+          "target": "guide-mem-overclock-2"
+        }
+      ],
+      "note": null
+    },
+    "drv": {
+      "id": "drv",
+      "title": "官方驱动下载",
+      "description": "",
+      "notice": null,
+      "links": [],
+      "note": null,
+      "tiles": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/drv-intel/",
+          "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-intel.webp",
+          "title": "英特尔"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/drv-amd/",
+          "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-amd.webp",
+          "title": "AMD"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/drv-nvidia-new/",
+          "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-nvidia-new.webp",
+          "title": "英伟达（新）"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/drv-nvidia-old/",
+          "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-nvidia-old.webp",
+          "title": "英伟达（旧）"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/drv-asus/",
+          "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-asus.webp",
+          "title": "华硕"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/drv-msi/",
+          "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-msi.webp",
+          "title": "微星"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/drv-asrock/",
+          "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-asrock.webp",
+          "title": "华擎"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/drv-maxsun/",
+          "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-maxsun.webp",
+          "title": "铭瑄"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/drv-biostar/",
+          "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-biostar.webp",
+          "title": "映泰"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/drv-gigabyte/",
+          "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-gigabyte.webp",
+          "title": "寄嘉"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/drv-colorful/",
+          "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-colorful.webp",
+          "title": "七彩虹"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/drv-galaxy/",
+          "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-galaxy.webp",
+          "title": "影驰"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/drv-soyo/",
+          "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-soyo.webp",
+          "title": "梅捷"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/drv-shengqi/",
+          "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-shengqi.webp",
+          "title": "圣旗"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/drv-onda/",
+          "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-onda.webp",
+          "title": "昂达"
+        }
+      ]
+    },
+    "doc-1": {
+      "id": "doc-1",
+      "title": "分体水VS一体水",
+      "description": "",
+      "notice": null,
+      "links": [
+        {
+          "href": "//r.ldt.pc.wiki/r2/doc-1-1",
+          "label": "文案",
+          "icon": "link",
+          "route": "r2",
+          "target": "doc-1-1"
+        },
+        {
+          "href": "//r.ldt.pc.wiki/r2/doc-1-2",
+          "label": "数据",
+          "icon": "link",
+          "route": "r2",
+          "target": "doc-1-2"
+        }
+      ],
+      "note": "</body>\n</html>",
+      "noIcon": true
+    }
+  },
+  "all": {
+    "7-Zip压缩解压校验RAR7zip": "7zip",
+    "AIDA64硬件检测烤机烤鸡CPU内存": "aida64",
+    "AMD Ryzen Master 教程": "guide-amd-ryzen-master",
+    "AMD Ryzen MasterCPU内存超频功耗墙功耗控制": "amd-ryzen-master",
+    "AS SSD BenchmarkSSD跑分三件套固态硬盘": "asssd",
+    "AnvilPro硬盘": "anvil",
+    "AttoDiskMarkSSD跑分三件套固态硬盘": "atto",
+    "AutoSizer": "autosizer",
+    "Autoruns自启自动启动管理": "autoruns",
+    "BOOTICEWindows引导启动": "bootice",
+    "Bandizip压缩解压RAR": "bandizip",
+    "Blender Open Data": "blender-test",
+    "CCleaner系统清理垃圾": "ccleaner",
+    "CMWTATWindows激活": "cmwtat",
+    "CPU World": "data-cw",
+    "CPU-Monkey": "data-cpumonkey",
+    "CPU-Z": "cpuz",
+    "CPU天梯图 秋刀鱼半藏版本": "rank-cpu-qdy",
+    "CPU稳定性测试教程": "guide-cpu-burning",
+    "CRU显示器分辨率自定义": "cru",
+    "ChipGeniusUSB主控芯片USB设备路径": "chipgenius",
+    "ChoEazyCopy复制拷贝": "choeazycopy",
+    "Cinebench": "cinebench",
+    "ClockTuner for Ryzen 教程": "guide-ctr",
+    "ClockTuner for RyzenCPU超频功耗墙功耗控制自动超频": "ctr",
+    "CoreTemp温度监控显示插件": "coretemp",
+    "CrystalDiskInfo硬盘信息CDI": "cdi",
+    "CrystalDiskMarkSSD跑分三件套固态硬盘CDM": "cdm",
+    "DesktopOK系统桌面图标整理图标排列Windows": "desktopok",
+    "DirectX修复工具缺少丢失DLL": "dx-repair",
+    "DiskGenius硬盘分区管理分区调整坏道坏块数据恢复": "diskgen",
+    "Dism++Windows映像系统清理更新管理设置安装驱动卸载": "dismxx",
+    "Display Driver Uninstaller显卡驱动卸载": "ddu",
+    "DisplayX显示器坏点": "displayx",
+    "EarTrumpet": "eartrumpet",
+    "EasyMats显存检测显卡显存": "easymats",
+    "Edgeless PEU盘启动PE": "edgeless",
+    "Everything文件搜索": "everything",
+    "FCP电源天梯大魔王FCP": "rank-fcp",
+    "Fan Control风扇控制调速散热": "fancontrol",
+    "FastCopy复制拷贝": "fastcopy",
+    "FirPEU盘启动PE": "firpe",
+    "FreeFileSync文件比对比较文件同步": "freefilesync",
+    "Fritz Chess Benchmark国际象棋": "fritz-chess",
+    "FurMark（甜甜圈）烤机烤鸡GPU显卡压力": "furmark",
+    "GPU Caps Viewer显卡信息压力测试": "gpucaps",
+    "GPU-Z显卡信息检测": "gpuz",
+    "GPU天梯图 秋刀鱼半藏版本": "rank-gpu-qdy",
+    "Geek Uninstaller软件卸载残留清理": "geekuninstaller",
+    "Geekbench跑分": "geekbench",
+    "Geeks3D下载页面": "geeks3d",
+    "GpuInfo显卡核心代号假卡识别": "gpuinfo",
+    "Guru3D下载页面": "guru3d",
+    "H2testw硬盘容量": "h2testw",
+    "HDTune硬盘检测": "hdtune",
+    "HWMonitor温度监控": "hwmon",
+    "HWiNFO硬件检测": "hwinfo",
+    "HYDRAAMDCPU超频": "hydra",
+    "HotPEU盘启动PE": "hotpe",
+    "IOMETER硬盘": "iometer",
+    "ITELLYOUWindows系统镜像下载资源MSDN我告诉你": "itellyou",
+    "Intel ARK": "data-ark",
+    "Intel BurnTestlinpack烤鸡": "intel-burntest",
+    "Intel XTU 教程": "guide-xtu",
+    "Intel XTUCPU内存超频功耗墙功耗控制": "intel-xtu",
+    "Intel mlcIntel内存延迟测试": "intel-mlc",
+    "KEYSHOT9 GPU-CPU跑分排行": "rank-keyshot",
+    "Keyboard Test Utility键盘触发": "keyboard-test",
+    "LLFTOOL低级格式化低格": "llf",
+    "LogViewer for HWiNFO硬件检测": "logviewer",
+    "MSI Afterburner（小飞机）微星显卡超频": "msi-afterburner",
+    "Memtest内存稳定性烤机烤鸡": "memtest",
+    "MyDiskTestU盘扩容坏块": "mydisktest",
+    "NVIDIA InspectorN卡检测N卡超频": "nvidia-inspector",
+    "NanaZip压缩解压校验RAR7zip7-zip": "nanazip",
+    "OctaneBench跑分排行": "rank-octanebench",
+    "PC综合天梯图": "rank-p-pccomp",
+    "PRIME95烤机烤鸡CPU压力": "p95",
+    "PassMark KeyboardTest": "passmark-keytest",
+    "Passmark天梯图": "rank-passmark",
+    "PowerToys": "powertoys",
+    "QuickLook": "quicklook",
+    "R-Studio": "rstudio",
+    "Recuva": "recuva",
+    "RufusU盘启动镜像写入": "rufus",
+    "RunMemtestPro自动内存稳定性烤机烤鸡": "rmtp",
+    "Ryzen Controller 教程": "guide-ryzen-controller",
+    "Ryzen ControllerCPU超频功耗墙功耗控制自动超频": "ryzen-controller",
+    "SSD Fresh": "ssd-fresh",
+    "SSD-Z固态硬盘": "ssdz",
+    "SoftCnKiller": "softcnkiller",
+    "SpaceSniffer目录大小可视化": "spacesniffer",
+    "Speccy硬件检测": "speccy",
+    "Speedtest网络测速": "speedtest",
+    "SuperPi圆周率稳定单核性能单线程": "superpi",
+    "Supergsg电源天梯": "rank-p-supergsg",
+    "TechBench链接生成Windows系统镜像下载资源": "techbench",
+    "TechPowerUp VBIOS下载显卡驱动": "vgabios",
+    "TechPowerUp下载页面": "techpowerup",
+    "TechPowerUp显卡资料库": "rank-techpowerup",
+    "TestMemory5内存稳定性内存压力烤机烤鸡": "tm5",
+    "ThaiPhoon内存SPD编辑": "thaiphoon",
+    "ThrottleStopCPU超频功耗墙功耗控制": "throttle-stop",
+    "Tom's Hardware天梯图": "rank-toms",
+    "TrafficMonitor网速温度监控显示插件": "traffic-monitor",
+    "TxBENCHSSD安全擦除固态硬盘跑分": "txbench",
+    "UFO Test显示器刷新率拖影": "ufotest",
+    "Universal USB InstallerU盘启动镜像写入": "uui",
+    "VC 2015+运行库缺少丢失DLL": "vcrt-latest",
+    "VC运行库打包缺少丢失DLL": "vcrtpack",
+    "VC运行库打包（Dreamcast版）缺少丢失DLL": "vcrtpack-ya",
+    "VentoyU盘启动镜像": "ventoy",
+    "Versus": "rank-versus",
+    "Victoria硬盘扫描坏道坏块": "victoria",
+    "Vray Benchmark渲染测试": "vray",
+    "WinDirStat目录大小可视化": "windirstat",
+    "WinNT SetupWIMESD释放Windows": "winnt-setup",
+    "Winaero tweaker": "winaero-tweaker",
+    "Windbg文件搜索": "windbg",
+    "Windows To Go辅助工具": "wtga",
+    "Windows媒体创建工具微软Windows系统下载获取镜像U盘安装": "wmct",
+    "WizTree目录大小可视化": "wiztree",
+    "ZentimingsAMD内存超频监测": "zentimings",
+    "uTools": "utools",
+    "urwtest硬盘容量老化": "urwtest",
+    "wPrime": "wprime",
+    "中关村天梯图ZOL": "rank-zol",
+    "优启通PEIT天空U盘启动PE": "easyu",
+    "内存天梯": "rank-p-mem",
+    "内存超频/稳定性测试教程": "guide-mem-overclock",
+    "分体水VS一体水": "doc-1",
+    "分区助手硬盘分区管理分区调整": "partassist",
+    "卡吧工具箱卡硬工具箱集合": "kbtool",
+    "图吧工具箱集合图拉丁硬件检测": "tbtool",
+    "官方驱动下载": "drv",
+    "屏库Panelook": "data-panelook",
+    "微PEU盘启动PE": "wepe",
+    "快科技天梯图": "rank-kkj",
+    "显示器带宽计算器": "monitor-bdw",
+    "显示器检测坏点": "monitor-test",
+    "显示器色域检测": "monitorgamut",
+    "极客湾天梯图（手机SoC）socpk": "rank-socpk",
+    "极速空间笔记本天梯图": "rank-p-laptop",
+    "测速网网络测速": "speedtest-cn",
+    "白眼CPU硬盘跑分扩容盘山寨机": "baiyan",
+    "磁盘哨兵": "hdsentinel",
+    "网页版鼠标回报率测试工具拖拽灵敏": "mouse-rate-checker",
+    "网页版鼠标检测工具拖拽灵敏": "mouse-test-web",
+    "英特尔驱动支持助理intel驱动": "intel-dsa",
+    "表情包下载bqb": "memes",
+    "超能网天梯图": "rank-expreview",
+    "键盘触发测试": "keyboard-trigger",
+    "鼠标检测工具拖拽灵敏按键滚轮": "mouse-test"
+  },
+  "sides": {
+    "ldtools-about": {
+      "title": "说明",
+      "text": "<p>  LDTools是LDTstore下的非盈利性工具索引网站。  <br>本站<b>仅接受赞助支持，不接广告，无下载捆绑等阴间操作</b>。<a target=\"_blank\" class=\"link\" href=\"//r.ldt.pc.wiki/r/afdian\"><b>赞助请点击这里</b></a>，感谢您的支持。  <br>如有希望收录的工具、bug反馈或改进建议，  请联系ldtstore@126.com<a class=\"link copy\" onclick=\"copy('ldtstore@126.com')\">📋</a>，或在B站私信<a target=\"_blank\" class=\"link\" href=\"//r.ldt.pc.wiki/r/poweredby-1\">@进栈检票</a>。</p> <p>  本网站仅提供软件索引，列出的所有软件均来自互联网。如非特殊说明，本站的软件链接均为软件官网或首发地，详见链接文字。  <b>请前往本站列出的软件官网以了解软件的许可信息及收费方式（如有）等事项。</b>如在使用许可方面发生纠纷，本站不负任何责任。  <br>部分官网途径下载较慢的软件由检票提供镜像下载方式，并且负担全部产生的存储及通信费用。  镜像下载提供的文件可能来自官方渠道、图吧工具箱或网络收集。  <br>对于收费软件，本站提倡支持正版，拒绝传播盗版。<b>提供的镜像下载的收费软件均不包含破解手段，请使用者监督。</b>  如发现镜像下载到的收费软件被使用过破解手段，请尽快通过站点说明中提到的联系方式联系我们。  <br>部分工具如使用不当，<b>可能对您的设备或者造成不可逆的损坏，请谨慎操作。</b>本站不对因使用这些工具造成的损失负任何责任。</p>"
+    },
+    "about": {
+      "title": "关于本站",
+      "text": "<p>  GitHub:  <br>  <a target=\"_blank\" class=\"link\" href=\"//r.ldt.pc.wiki/r/website-github\">stackinspector/LDTstore</a>  <br>  <a target=\"_blank\" class=\"link\" href=\"//r.ldt.pc.wiki/r/homepage-github\">stackinspector/ldtstore-homepage</a></p> <p>  对于Changelog及技术细节说明，详见<a target=\"_blank\" class=\"link\" href=\"//r.ldt.pc.wiki/r/poweredby-1\">@进栈检票</a>的动态。请善用PC Web端搜索动态功能查找你想知道的内容。  <br>如果想进行任何技术交流或者想加入帮忙，欢迎私信检票或者联系ldtstore@126.com<a class=\"link copy\" onclick=\"copy('ldtstore@126.com')\">📋</a>，都会回复的。  <br>（就是说各位有能man不用自己摸着黑到处瞎试探了</p>"
+    }
+  },
   "hero": [
     {
       "id": "PCWiki Beta",

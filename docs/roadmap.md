@@ -19,6 +19,9 @@
 
 ## 待办（按依赖顺序）
 
+- [ ] **已知小问题**：flex 布局让部分行内元素之间缺少空格（如磁贴标签与图标），暂不修；
+      plain 页在无 CSS 时目录退化为嵌套列表，可接受。
+
 - [ ] **R1 富文本链接语法** ⚠️ **必须在 data-processor 定稿 IR 之前完成**
       内容里现在直接写 `<b>`/`<br>`/`<a target="_blank">`，这带来三个问题：
       排版信息泄漏进数据、构建期字符串 hack（旧的 `<a n`）、无法校验。
@@ -67,5 +70,14 @@
 | 磁贴内容 | 白色线稿图标**居中**（不加衬底），文字在磁贴**右下角** |
 | 工具图标 | 每个工具用 `//s0.ldt.pc.wiki/image/icon-tool/{id}.webp`（彩色 128²），加**方形衬底**；只出现在工具列表里 |
 | 工具详情 | 在列表**当前层级就地展开**（旧版行为），不再新开一层 |
+| `no_icon` | 遵循 handlist 的 `no_icon`：无图标的工具行不渲染 `<img>`（避免破图） |
+| `websites_tile` | 工具详情里渲染 3 列磁贴矩阵：灰底、彩色图标、名字右下角；与等价文本链接去重 |
+| 搜索 | 沿用旧版逻辑：索引键是「标题 + keywords」，命中后列出工具行并就地展开 |
+| 侧栏文本 | `data/tool/sides.handlist`（说明）与 `data/public/sides.handlist`（关于本站）渲染为侧栏 |
+| 页脚 | 版权（@CarrotGeball / Berylsoft）+ 关于本站 / 站点说明 + ICP（按 hostname 运行时填充，同旧 `icpreg.ts`） |
+| 首页按钮 | 顶栏右上角，旧 `icon-home` 图形，新标签页打开 `//ldt.pc.wiki/` |
+| 构建 | CSS 在构建期压缩（自研保守压缩器：保护引号内容、保留 calc 中 `+`/`-` 两侧空格）；favicon 使用 CDN 的 64/512 png |
+| 预览 | `deno task serve` 起 HTTP；**`file://` 打开构建产物不会执行 ES module island** |
+| plain 页降级 | 三个开关的 `<input>` 与 `<label>` 成对出现在 `<body>` 开头，去掉 CSS 仍是可读文档 |
 | 内部名称 | 图形页默认隐藏，设置菜单里开启（`html[data-internal]`）；plain 页保留开关且默认显示（供手工拼链接） |
 | plain 开关 | 纯 CSS，用兄弟选择器 + 自绘复选框，不依赖 `:has()`，也不受系统配色影响 |
