@@ -7,6 +7,7 @@
  */
 import type { ToolPageContent } from "../types.ts";
 import { ToolApp } from "../app/tool-app.tsx";
+import { Sprite } from "../components/Sprite.tsx";
 
 export function ToolPage(props: { content: ToolPageContent; css: string }) {
   return (
@@ -35,6 +36,7 @@ export function ToolPage(props: { content: ToolPageContent; css: string }) {
         <script type="module" src="/assets/tool.js" />
       </head>
       <body>
+        <Sprite />
         <div id="app">
           <ToolApp content={props.content} />
         </div>

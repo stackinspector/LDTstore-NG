@@ -71,6 +71,21 @@ a {
   color: inherit;
 }
 
+/* icons: one sprite, many references */
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
 /* top bar */
 
 .topbar {
@@ -122,34 +137,11 @@ a {
   color: var(--fg);
 }
 
-.search {
+.actions {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 2px;
   margin-left: auto;
-  padding: 6px 12px;
-  border: 1px solid var(--line);
-  background: rgba(0, 0, 0, 0.35);
-  color: var(--muted);
-}
-
-.search svg {
-  width: 15px;
-  height: 15px;
-}
-
-.search input {
-  width: 150px;
-  border: 0;
-  outline: none;
-  background: transparent;
-  color: var(--fg);
-  font: inherit;
-  font-size: 13px;
-}
-
-.search input::placeholder {
-  color: var(--muted);
 }
 
 .icon-btn {
@@ -532,8 +524,8 @@ a {
 }
 
 .chev {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   margin-left: 4px;
   color: var(--muted);
   transition: transform 0.15s ease;
@@ -573,20 +565,17 @@ a {
 
 .tool-links a {
   color: var(--link);
+  transition: opacity 0.35s ease;
 }
 
-.tool-links a:hover .link-label {
-  filter: brightness(1.12);
+.tool-links a:hover {
+  opacity: 0.75;
 }
 
-.link-label::before {
-  content: "🔗";
-  margin-right: 0.4em;
-  font-size: 0.9em;
-}
-
-a.dl .link-label::before {
-  content: "💾";
+.link-icon {
+  flex: none;
+  margin-right: 0.45em;
+  font-size: 0.95em;
 }
 
 .link-route {
@@ -638,14 +627,17 @@ a.dl .link-label::before {
 }
 
 .footer a,
-.linklike {
-  color: inherit;
+.linklike,
+.side-body a {
+  color: var(--link);
   text-decoration: none;
+  transition: opacity 0.35s ease;
 }
 
 .footer a:hover,
-.linklike:hover {
-  text-decoration: underline;
+.linklike:hover,
+.side-body a:hover {
+  opacity: 0.75;
 }
 
 .linklike {
@@ -760,15 +752,6 @@ a.dl .link-label::before {
     flex-wrap: wrap;
     gap: 10px;
     padding: 10px 14px;
-  }
-
-  .search {
-    order: 4;
-    width: 100%;
-  }
-
-  .search input {
-    width: 100%;
   }
 
   .board {

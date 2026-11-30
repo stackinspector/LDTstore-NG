@@ -12,6 +12,7 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { CategoryTab, Side, Tile, TileLike, Tool, ToolPageContent } from "../types.ts";
 import { RichText } from "../components/RichText.tsx";
+import { Icon } from "../components/Sprite.tsx";
 import { hue, layoutBoard } from "../lib/board.ts";
 
 type View = "tiles" | "all";
@@ -255,6 +256,7 @@ function ToolDetail(props: { tool: Tool }) {
                   rel="noopener"
                   class={link.icon === "download" ? "dl" : undefined}
                 >
+                  <Icon name={link.icon === "download" ? "download" : "link"} class="link-icon" />
                   <span class="link-label">
                     <RichText html={link.label} />
                   </span>
@@ -286,9 +288,7 @@ function ToolRow(props: { tool: Tool; open: boolean; onToggle: () => void }) {
         {tool.noIcon ? <span class="tool-plate empty" /> : <ToolPlate tool={tool} />}
         <span class="tool-name">{tool.title}</span>
         <span class="tool-id">{tool.id}</span>
-        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true">
-          <path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" />
-        </svg>
+        <Icon name="expand-right" class="chev" />
       </button>
       {open ? <ToolDetail tool={tool} /> : null}
     </li>
@@ -412,63 +412,56 @@ export function ToolApp(props: { content: ToolPageContent }) {
             分类
           </button>
         </div>
-        <button
-          class="icon-btn"
-          type="button"
-          aria-label="搜索"
-          title="搜索"
-          onClick={() => {
-            setQuery("");
-            setSheet({ kind: "search" });
-          }}
-        >
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <path
-              d="M31.008 27.231l-7.58-6.447c-0.784-0.705-1.622-1.029-2.299-0.998 1.789-2.096 2.87-4.815 2.87-7.787 0-6.627-5.373-12-12-12s-12 5.373-12 12 5.373 12 12 12c2.972 0 5.691-1.081 7.787-2.87-0.031 0.677 0.293 1.515 0.998 2.299l6.447 7.58c1.104 1.226 2.907 1.33 4.007 0.23s0.997-2.903-0.23-4.007zM12 20c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z"
-              fill="currentColor"
-            />
-          </svg>
-        </button>
-        <div class="menu">
+        <div class="actions">
           <button
             class="icon-btn"
             type="button"
-            aria-label="设置"
-            aria-expanded={menu}
-            aria-pressed={internal}
-            onClick={() => setMenu((open) => !open)}
+            aria-label="搜索"
+            title="搜索"
+            onClick={() => {
+              setQuery("");
+              setSheet({ kind: "search" });
+            }}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d={GEAR_PATH} fill="currentColor" />
-            </svg>
+            <Icon name="search" />
           </button>
-          {menu
-            ? (
-              <div class="popover">
-                <label class="check">
-                  <input
-                    type="checkbox"
-                    checked={internal}
-                    onChange={(event) => setInternal((event.target as HTMLInputElement).checked)}
-                  />
-                  显示内部名称
-                </label>
-              </div>
-            )
-            : null}
+          <div class="menu">
+            <button
+              class="icon-btn"
+              type="button"
+              aria-label="设置"
+              aria-expanded={menu}
+              aria-pressed={internal}
+              onClick={() => setMenu((open) => !open)}
+            >
+              <Icon name="settings" />
+            </button>
+            {menu
+              ? (
+                <div class="popover">
+                  <label class="check">
+                    <input
+                      type="checkbox"
+                      checked={internal}
+                      onChange={(event) => setInternal((event.target as HTMLInputElement).checked)}
+                    />
+                    显示内部名称
+                  </label>
+                </div>
+              )
+              : null}
+          </div>
+          <a
+            class="icon-btn"
+            href="//ldt.pc.wiki/"
+            target="_blank"
+            rel="noopener"
+            aria-label="返回首页"
+            title="返回首页"
+          >
+            <Icon name="home" />
+          </a>
         </div>
-        <a
-          class="icon-btn"
-          href="//ldt.pc.wiki/"
-          target="_blank"
-          rel="noopener"
-          aria-label="返回首页"
-          title="返回首页"
-        >
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <path d={HOME_PATH} fill="currentColor" />
-          </svg>
-        </a>
       </header>
 
       <main>
