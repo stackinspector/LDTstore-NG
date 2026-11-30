@@ -10,8 +10,8 @@
  * place* inside the list, as in the legacy page.
  */
 import { useEffect, useRef, useState } from "preact/hooks";
-import type { CategoryTab, Side, Tile, TileLike, Tool, ToolPageContent } from "../types.ts";
-import { RichText } from "../components/RichText.tsx";
+import type { CategoryTab, Side, Tile, TileLike, Tool, ToolRuntime } from "../types.ts";
+import { Markdown, MarkdownInline } from "../components/Markdown.tsx";
 import { Icon } from "../components/Sprite.tsx";
 import { hue, layoutBoard } from "../lib/board.ts";
 
@@ -69,7 +69,7 @@ function TileCard(
   );
 }
 
-function Board(props: { content: ToolPageContent; onOpen: (item: TileLike) => void }) {
+function Board(props: { content: ToolRuntime; onOpen: (item: TileLike) => void }) {
   const columns = layoutBoard(props.content.board);
 
   return (
@@ -167,18 +167,18 @@ function AllApps(props: {
 /** The legacy search: match the "title + keywords" index, list tool rows. */
 function SearchResults(props: {
   query: string;
-  content: ToolPageContent;
+  content: ToolRuntime;
   expanded: string | null;
   onToggle: (id: string) => void;
 }) {
   const needle = props.query.trim().toLowerCase();
   const seen = new Set<string>();
   const ids: string[] = [];
-  for (const [key, id] of Object.entries(props.content.all)) {
-    if (seen.has(id)) continue;
-    if (key.toLowerCase().includes(needle)) {
-      seen.add(id);
-      ids.push(id);
+  for (const entry of props.content.search) {
+    if (seen.has(entry.tool)) continue;
+    if (entry.text.toLowerCase().includes(needle)) {
+      seen.add(entry.tool);
+      ids.push(entry.tool);
     }
   }
 
@@ -212,13 +212,7 @@ function ToolDetail(props: { tool: Tool }) {
   const { tool } = props;
   return (
     <div class="tool-detail">
-      {tool.description
-        ? (
-          <p>
-            <RichText html={tool.description} />
-          </p>
-        )
-        : null}
+      {tool.description_md ? <Markdown md={tool.description_md} interactive /> : null}
       {tool.tiles
         ? (
           <div class="link-tiles">
@@ -244,7 +238,7 @@ function ToolDetail(props: { tool: Tool }) {
                 >
                   <Icon name={link.icon === "download" ? "download" : "link"} class="link-icon" />
                   <span class="link-label">
-                    <RichText html={link.label} />
+                    <MarkdownInline md={link.label_md} interactive />
                   </span>
                   <span class="link-route">[{link.route}] {link.target}</span>
                 </a>
@@ -253,13 +247,12 @@ function ToolDetail(props: { tool: Tool }) {
           </ul>
         )
         : null}
-      {tool.notice
+      {tool.notice_md
         ? (
-          <p class="tool-notice">
+          <div class="tool-notice">
             <strong>注意事项</strong>
-            <br />
-            <RichText html={tool.notice} />
-          </p>
+            <Markdown md={tool.notice_md} interactive />
+          </div>
         )
         : null}
     </div>
@@ -271,7 +264,7 @@ function ToolRow(props: { tool: Tool; open: boolean; onToggle: () => void }) {
   return (
     <li class={`tool-row${open ? " open" : ""}`}>
       <button class="tool-head" type="button" aria-expanded={open} onClick={onToggle}>
-        {tool.noIcon ? <span class="tool-plate empty" /> : <ToolPlate tool={tool} />}
+        {tool.no_icon ? <span class="tool-plate empty" /> : <ToolPlate tool={tool} />}
         <span class="tool-name">{tool.title}</span>
         <span class="tool-id">{tool.id}</span>
         <Icon name="expand-right" class="chev" />
@@ -281,7 +274,7 @@ function ToolRow(props: { tool: Tool; open: boolean; onToggle: () => void }) {
   );
 }
 
-export function ToolApp(props: { content: ToolPageContent }) {
+export function ToolApp(props: { content: ToolRuntime }) {
   const { content } = props;
   const [view, setView] = useState<View>("tiles");
   const [tab, setTab] = useState<Tab>("tool");
@@ -321,10 +314,15 @@ export function ToolApp(props: { content: ToolPageContent }) {
     }
   }, []);
 
-  // The legacy rich text contains `onclick="copy('…')"` links; keep them working.
+  // Markdown renders copy buttons as `[data-copy]`; one delegated listener
+  // replaces the legacy `onclick="copy('…')"` handlers.
   useEffect(() => {
-    (globalThis as Record<string, unknown>).copy = (text: string) =>
-      navigator.clipboard?.writeText(text);
+    const onClick = (event: MouseEvent) => {
+      const target = (event.target as HTMLElement | null)?.closest?.("[data-copy]");
+      if (target) navigator.clipboard?.writeText(target.getAttribute("data-copy") ?? "");
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
   }, []);
 
   const openSheet = (title: string, ids: string[]) => {
@@ -334,24 +332,17 @@ export function ToolApp(props: { content: ToolPageContent }) {
 
   const openSide = (id: string) => {
     const side: Side | undefined = content.sides[id];
-    if (side) setSheet({ kind: "side", title: side.title, text: side.text });
+    if (side) setSheet({ kind: "side", title: side.title, text: side.text_md });
   };
 
   const open = (item: TileLike) => {
     const { kind, target } = item.action;
     if (!target) return;
 
-    if (kind === "tool") {
-      const group = content.toolGroups[target];
-      if (group) openSheet(group.title, [...group.crossTop, ...group.list, ...group.cross]);
-      return;
-    }
-
-    if (kind === "category") {
-      openSheet(
-        content.categoryTitles[target] ?? item.title,
-        content.categoryMembers[target] ?? [],
-      );
+    if (kind === "tool" || kind === "category") {
+      const list = content.lists[`${kind === "tool" ? "group" : "category"}:${target}`];
+      if (!list) return;
+      openSheet(list.title, [...(list.cross_top ?? []), ...list.ids, ...(list.cross ?? [])]);
       return;
     }
 
@@ -511,7 +502,7 @@ export function ToolApp(props: { content: ToolPageContent }) {
           ? (
             <div class="sheet-body side-body">
               <h2 class="sheet-title">{sheet.title}</h2>
-              <RichText html={sheet.text} block />
+              <Markdown md={sheet.text} interactive />
             </div>
           )
           : null}

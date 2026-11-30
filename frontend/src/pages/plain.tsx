@@ -2,20 +2,22 @@
  * The plain ("简洁版") page: every piece of content is prerendered, no
  * JavaScript is shipped, and the view switches are CSS-only.
  *
+ * It renders *every* group in `group_order`, including hidden ones — a hidden
+ * group has no tile-board entry, but its tools still belong on the plain page
+ * (that is the whole point of `non-index`).
+ *
  * The three switches are real checkboxes placed as the first children of
- * `<body>`, so the content rules use plain sibling combinators
- * (`#id:checked ~ .page ...`) instead of `:has()`. Their box is drawn by CSS,
- * which also stops the native control from following the *system* colour scheme
- * and rendering black on a light page.
+ * `<body>`, each next to its own label, so the document stays readable with no
+ * stylesheet at all.
  */
-import type { Link, PlainContent, Section, SectionItem, Tool } from "../types.ts";
-import { RichText } from "../components/RichText.tsx";
+import type { Content, Link, PagePlain, Tool, ToolList } from "../types.ts";
+import { Markdown, MarkdownInline } from "../components/Markdown.tsx";
 
-const ROLE_HINT: Record<SectionItem["role"], string | null> = {
+const ROLE_HINT = {
   primary: null,
   cross: "[cross]",
   "cross-top": "[cross-top]",
-};
+} as const;
 
 const SWITCHES = [
   { id: "show-internal", label: "显示内部名称", checked: true },
@@ -29,12 +31,9 @@ function ToolLinks(props: { links: Link[] }) {
     <ul class="links">
       {props.links.map((link) => (
         <li>
-          <a
-            href={link.href}
-            target="_blank"
-            class={link.icon === "download" ? "dl" : undefined}
-            dangerouslySetInnerHTML={{ __html: link.label }}
-          />
+          <a href={link.href} target="_blank" class={link.icon === "download" ? "dl" : undefined}>
+            <MarkdownInline md={link.label_md} />
+          </a>
           <code>[{link.route}] {link.target}</code>
         </li>
       ))}
@@ -42,68 +41,70 @@ function ToolLinks(props: { links: Link[] }) {
   );
 }
 
-function ToolBody(props: { tool: Tool; note: string | null }) {
+function ToolBody(props: { tool: Tool; note?: string }) {
   const { tool, note } = props;
   return (
     <>
-      {tool.description
-        ? (
-          <p>
-            <RichText html={tool.description} />
-          </p>
-        )
-        : null}
+      {tool.description_md ? <Markdown md={tool.description_md} /> : null}
       <ToolLinks links={tool.links} />
-      {tool.notice
+      {tool.notice_md
         ? (
-          <p class="tool-notice">
+          <div class="tool-notice">
             <strong>注意事项</strong>
-            <br />
-            <RichText html={tool.notice} />
-          </p>
+            <Markdown md={tool.notice_md} />
+          </div>
         )
         : null}
       {note
         ? (
-          <p class="cross-note">
-            <RichText html={note} />
-          </p>
+          <div class="cross-note">
+            <Markdown md={note} />
+          </div>
         )
         : null}
     </>
   );
 }
 
-function SectionView(
-  props: { section: Section; tools: Record<string, Tool>; usedIds: Set<string> },
+const groupId = (key: string) => key.replace(/^group:/, "");
+
+function Section(
+  props: { id: string; list: ToolList; tools: Record<string, Tool>; usedIds: Set<string> },
 ) {
-  const { section, tools, usedIds } = props;
-  usedIds.add(section.id);
+  const { id, list, tools, usedIds } = props;
+  usedIds.add(id);
+
+  const entries = [
+    ...(list.cross_top ?? []).map((tool) => ({ tool, role: "cross-top" as const })),
+    ...list.ids.map((tool) => ({ tool, role: "primary" as const })),
+    ...(list.cross ?? []).map((tool) => ({ tool, role: "cross" as const })),
+  ];
+
   return (
-    <section id={section.id} class="section">
+    <section id={id} class="section">
       <h2>
-        {section.title} <i class="internal-name">{section.id}</i>
-        {section.kind === "single" ? <span class="hint">[single]</span> : null}
+        {list.title} <i class="internal-name">{id}</i>
+        {list.single ? <span class="hint">[single]</span> : null}
         <a class="to-toc" href="#toc">[目录]</a>
       </h2>
-      {section.items.map((item) => {
-        const tool = tools[item.tool];
-        if (!tool) throw new Error(`unknown tool: ${item.tool}`);
-        // The section already owns the id for single-tool sections.
-        const id = section.kind === "section" && item.role === "primary" && !usedIds.has(tool.id)
+      {entries.map(({ tool: toolId, role }) => {
+        const tool = tools[toolId];
+        if (!tool) throw new Error(`unknown tool: ${toolId}`);
+        // single sections already own the id on the <section>
+        const anchor = !list.single && role === "primary" && !usedIds.has(tool.id)
           ? tool.id
           : undefined;
-        if (id) usedIds.add(id);
-        const hint = ROLE_HINT[item.role];
+        if (anchor) usedIds.add(anchor);
+        const hint = ROLE_HINT[role];
         return (
-          <article id={id}>
-            {section.kind === "single" ? null : (
+          <article id={anchor}>
+            {list.single ? null : (
               <h3>
                 {tool.title} <i class="internal-name">{tool.id}</i>
                 {hint ? <span class="hint">{hint}</span> : null}
               </h3>
             )}
-            <ToolBody tool={tool} note={item.note} />
+            <ToolBody tool={tool} note={list.cross_notes?.[toolId]} />
           </article>
         );
       })}
@@ -111,9 +112,8 @@ function SectionView(
   );
 }
 
-export function PlainPage(props: { content: PlainContent; css: string }) {
-  const { content, css } = props;
-  const { page, toc, sections, tools } = content;
+export function PlainPage(props: { content: Content; page: PagePlain; css: string }) {
+  const { content, page } = props;
   const usedIds = new Set<string>(["toc"]);
 
   return (
@@ -126,14 +126,9 @@ export function PlainPage(props: { content: PlainContent; css: string }) {
         <link rel="icon" type="image/png" href="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" />
         <link rel="shortcut icon" href="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" />
         <link rel="apple-touch-icon" href="//s0.ldt.pc.wiki/image/shared/laodi-512px.png" />
-        <style dangerouslySetInnerHTML={{ __html: css }} />
+        <style dangerouslySetInnerHTML={{ __html: props.css }} />
       </head>
       <body>
-        {
-          /* Each checkbox stays a sibling of `.page` (the CSS depends on it) and
-            sits next to its own label, so the document still reads sensibly with
-            no stylesheet at all. */
-        }
         {SWITCHES.map((item) => (
           <>
             <input class="switch" type="checkbox" id={item.id} checked={item.checked} />
@@ -151,22 +146,28 @@ export function PlainPage(props: { content: PlainContent; css: string }) {
 
           <section class="page-intro">
             <h2>{page.intro.title}</h2>
-            <RichText html={page.intro.body} block />
+            <Markdown md={page.intro.text_md} />
           </section>
 
           <nav class="toc" id="toc">
             <h2>目录</h2>
             <ul>
-              {toc.map((entry) => (
+              {content.group_order.map((key) => (
                 <li>
-                  <a href={`#${entry.id}`}>{entry.title}</a> <i class="internal-name">{entry.id}</i>
+                  <a href={`#${groupId(key)}`}>{content.lists[key].title}</a>{" "}
+                  <i class="internal-name">{groupId(key)}</i>
                 </li>
               ))}
             </ul>
           </nav>
 
-          {sections.map((section) => (
-            <SectionView section={section} tools={tools} usedIds={usedIds} />
+          {content.group_order.map((key) => (
+            <Section
+              id={groupId(key)}
+              list={content.lists[key]}
+              tools={content.tools}
+              usedIds={usedIds}
+            />
           ))}
         </div>
       </body>

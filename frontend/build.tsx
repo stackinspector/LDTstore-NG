@@ -8,7 +8,7 @@
 import { renderToString } from "preact-render-to-string";
 import { PlainPage } from "./src/pages/plain.tsx";
 import { ToolPage } from "./src/pages/tool.tsx";
-import type { PlainContent, ToolPageContent } from "./src/types.ts";
+import type { Content, PagePlain, PageTool, ToolRuntime } from "./src/types.ts";
 
 const root = new URL("./", import.meta.url);
 const encoder = new TextEncoder();
@@ -82,23 +82,27 @@ export type Bytes = Uint8Array<ArrayBuffer>;
 export async function build(): Promise<Map<string, Bytes>> {
   const files = new Map<string, Bytes>();
 
-  const plain: PlainContent = JSON.parse(await text("mock/plain.json"));
+  const content: Content = JSON.parse(await text("mock/content.json"));
+  const pagePlain: PagePlain = JSON.parse(await text("mock/page.plain.json"));
   const plainCss = minifyCss(await text("src/styles/plain.css"));
   files.set(
     "plain.html",
-    encoder.encode(doc(renderToString(<PlainPage content={plain} css={plainCss} />))),
+    encoder.encode(
+      doc(renderToString(<PlainPage content={content} page={pagePlain} css={plainCss} />)),
+    ),
   );
 
-  const content: ToolPageContent = JSON.parse(await text("mock/tool.json"));
+  const pageTool: PageTool = JSON.parse(await text("mock/page.tool.json"));
+  const runtime: ToolRuntime = { ...content, ...pageTool };
   const toolCss = minifyCss(await text("src/styles/tool.css"));
   files.set(
     "tool/index.html",
-    encoder.encode(doc(renderToString(<ToolPage content={content} css={toolCss} />))),
+    encoder.encode(doc(renderToString(<ToolPage content={runtime} css={toolCss} />))),
   );
 
   // The island fetches this at runtime instead of parsing an inlined <script>
   // blob, which also removes any need for `</script>`-safe escaping.
-  files.set("data/page.json", encoder.encode(JSON.stringify(content)));
+  files.set("data/tool.json", encoder.encode(JSON.stringify(runtime)));
   files.set("assets/tool.js", await bundleIsland("src/pages/island-tool.tsx"));
 
   return files;

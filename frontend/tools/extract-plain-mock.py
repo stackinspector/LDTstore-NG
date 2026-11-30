@@ -25,7 +25,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 FRONTEND = HERE.parent
 DEFAULT_INPUT = FRONTEND.parents[1] / "snapshot/prod/tool/plain.html"
-DEFAULT_OUTPUT = FRONTEND / "mock/plain.json"
+DEFAULT_OUTPUT = FRONTEND / "../build/raw/plain.json"
 
 H2 = re.compile(r'<h2 id="([^"]+)">(.*?)</h2>', re.S)
 H3 = re.compile(r'<h3 id="([^"]+)">(.*?)</h3>', re.S)

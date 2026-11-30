@@ -1,0 +1,101 @@
+# mock — 前端消费的内容 IR（v1）
+
+这三个文件是**前端唯一的数据来源**，也是 Rust `data-processor` 将来必须产出的形状。
+现在由三步生成（`deno task mock`）：
+
+```
+snapshot/…/tool/{plain,index}.html     旧站产物（黄金快照）
+        │  tools/extract-plain-mock.py ─┐
+        │  tools/extract-tool-mock.py   ├─→ build/raw/*.json      （中间产物，gitignore）
+        │                               │
+        └──────── tools/shape.py ───────┴─→ mock/*.json           （本目录，提交入库）
+```
+
+## 文件职责
+
+| 文件 | 内容 | 消费者 |
+|---|---|---|
+| `content.json` | 共享内容：列表、工具、搜索索引、侧栏文本 | 两个页面 + 岛 |
+| `page.plain.json` | 简洁版版式（标题、说明块） | `src/pages/plain.tsx`（0 JS） |
+| `page.tool.json` | 图形页版式：磁贴板、分类页 tab | `src/app/tool-app.tsx` + 岛 |
+
+## content.json
+
+```jsonc
+{
+  "lists": {
+    "group:cpu":      { "kind": "group", "title": "CPU工具", "single": false, "hidden": false,
+                        "ids": ["cpuz", …],            // 主要归属，有序
+                        "cross": ["aida64", …],        // 跨类别挂进本组
+                        "cross_top": ["tbtool", …],    // 置顶的跨类别
+                        "cross_notes": { "aida64": "**烤机相关说明**\n…" } },
+    "group:non-index":{ "kind": "group", "title": "[隐藏的项目]（并没有）", "hidden": true, "ids": [], … },
+    "category:hardware": { "kind": "category", "title": "综合工具", "ids": [ … ] }
+  },
+
+  "group_order": ["group:tbtool", …, "group:non-index"],   // 简洁版文档顺序，含 hidden
+
+  "tools": {
+    "cpuz": { "id": "cpuz", "title": "CPU-Z",
+              "description_md": "…", "notice_md": null,
+              "links": [ { "href": "//r.ldt.pc.wiki/r2/cpuz", "label_md": "官方网站",
+                           "icon": "link", "route": "r2", "target": "cpuz" } ],
+              "icon": "…/icon-tool/cpuz.webp",        // 可选，icon 覆盖
+              "no_icon": true,                        // 可选，no_icon
+              "tiles": [ { "href": "…", "icon": "…", "title": "英特尔" } ] }   // 可选，websites_tile
+  },
+
+  "search": [ { "text": "CPU-Z", "tool": "cpuz" }, … ],    // 旧版「标题+关键词」索引
+  "sides":  { "about": { "title": "关于本站", "text_md": "…" } }
+}
+```
+
+约定：
+
+1. **list 的键带类型前缀**（`group:` / `category:`），因为源数据里分组 id 与分类 id 共用一个命名空间
+   （`info`、`benchmark`、`os-pe` 等都是两边都有）。
+2. **`hidden` 是数据，不是名字**。隐藏组仍在 `group_order` 里：简洁版要为它渲染一节，
+   图形页把它从磁贴板/抽屉里过滤掉，但它的工具仍进 `search`。
+3. **`cross` / `cross_top` 是"边"**：挂在组上，`cross_notes` 也是按 (组, 工具) 存的。
+4. 富文本一律 Markdown，字段名以 `_md` 结尾（见下）。
+
+## Markdown 子集
+
+| 语法 | 含义 |
+|---|---|
+| 空行 | 段落 |
+| 换行 | 换行（对应旧版的 `<br>`） |
+| `**粗体**` | 粗体 |
+| `` `代码` `` | 行内代码 |
+| `[文字](//r.ldt.pc.wiki/…)` | 外链（渲染时统一 `target="_blank"`） |
+| `[📋](copy:ldtstore@126.com)` | **复制按钮**：渲染成 `<button data-copy>`，由岛上的委托监听复制；没有 JS 时退化成纯文本 |
+
+用 `copy:` 这个自定义 scheme 是为了让复制按钮**本身就是合法 Markdown**，不需要 HTML 注入，
+编辑器里也看得懂。
+
+## page.plain.json
+
+```jsonc
+{ "title": "LDTools", "intro": { "title": "说明", "text_md": "…" } }
+```
+
+## page.tool.json
+
+```jsonc
+{
+  "board": [ { "title": "关于", "tiles": [
+      { "id": "…", "title": "…", "icon": "…", "size": "small|wide|large",
+        "href": null, "action": { "kind": "tool", "target": "doc" } } ] } ],
+  "views": { "tool": { "title": "工具部分", "groups": [ { "title": "硬件类", "items": [ … ] } ] },
+             "link": { "title": "站内菜单", "groups": [ … ] } }
+}
+```
+
+`action.kind`：`tool` → `lists["group:<target>"]`；`category` → `lists["category:<target>"]`；
+`side` → `sides[target]`；`none` → 置灰；有 `href` 时直接跳转、忽略 action。
+
+## 与 IR 的差距（下一步要补的）
+
+- `search` 现在允许重复文本（数组），但还没有"同一工具多条关键词"的去重规则；
+- `cross` 指向 `hidden` 组目前**没有校验**（旧版直接 panic），新处理器应报错；
+- `page.*.json` 还没有覆盖 LDTstore 首页与 classic 页。

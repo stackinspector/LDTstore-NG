@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Shape the raw extraction into the IR the frontend consumes.
+
+Input (intermediate, gitignored):   build/raw/{plain,tool}.json
+Output (committed):                 mock/{content,page.plain,page.tool}.json
+
+Rules encoded here
+------------------
+* one shared `content.json`; per-page files only carry layout and reference ids;
+* `lists` unifies tool groups and categories (same shape, `kind` discriminates);
+* `group_order` holds every group, including hidden ones, so the plain page can
+  render a section for them while the graphical page filters them out;
+* rich text is Markdown (`*_md`); the legacy copy button becomes `[📋](copy:…)`;
+* every key is snake_case.
+"""
+
+from __future__ import annotations
+
+import html as htmllib
+import json
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+FRONTEND = HERE.parent
+RAW = FRONTEND / "../build/raw"
+OUT = FRONTEND / "mock"
+
+
+def md(source: str | None) -> str:
+    """Convert the legacy inline HTML into the Markdown subset we render.
+
+    Paragraph breaks become blank lines, `<br>` becomes a newline, and the copy
+    buttons become `[📋](copy:…)` links. Source indentation is collapsed first so
+    block-scalar whitespace does not leak into the text.
+    """
+    if not source:
+        return ""
+
+    PARA, BR = "\x00", "\x01"
+    text = source.strip()
+    # paragraph boundaries, then squeeze the source indentation
+    text = re.sub(r"</p>\s*<p[^>]*>", PARA, text)
+    text = re.sub(r"^\s*<p[^>]*>", "", text)
+    text = re.sub(r"</p>\s*$", "", text)
+
+    # inline markup first, so link labels may contain it
+    text = re.sub(r"<b>(.*?)</b>", r"**\1**", text, flags=re.S)
+    text = re.sub(r"<code>(.*?)</code>", r"`\1`", text, flags=re.S)
+    text = re.sub(r"<br\s*/?>", BR, text)
+
+    def link(match: re.Match[str]) -> str:
+        attrs, label = match.group(1), match.group(2)
+        copy = re.search(r"onclick=\"copy\('([^']*)'\)\"", attrs)
+        href = re.search(r'href="([^"]*)"', attrs)
+        if copy:
+            return f"[{label}](copy:{copy.group(1)})"
+        if href:
+            return f"[{label}]({href.group(1)})"
+        return label
+
+    text = re.sub(r"<a\b([^>]*)>(.*?)</a>", link, text, flags=re.S)
+    text = re.sub(r"<[^>]+>", "", text)
+    text = htmllib.unescape(text)
+    text = re.sub(r"[ \t\r\n]+", " ", text)
+    text = text.replace(f" {BR} ", BR).replace(f" {BR}", BR).replace(f"{BR} ", BR)
+    text = text.replace(f" {PARA} ", PARA).replace(f" {PARA}", PARA).replace(f"{PARA} ", PARA)
+    text = text.replace(BR, "\n").replace(PARA, "\n\n")
+    return text.strip()
+
+
+def shape(plain: dict, tool: dict) -> tuple[dict, dict, dict]:
+    sections = {section["id"]: section for section in plain["sections"]}
+    lists: dict[str, dict] = {}
+    order: list[str] = []
+
+    for entry in plain["toc"]:
+        gid = entry["id"]
+        key = f"group:{gid}"
+        order.append(key)
+        section = sections.get(gid)
+        if section is None:
+            # present in the table of contents but not rendered by the legacy
+            # build: this is the `non-index` group (hidden by design)
+            lists[key] = {
+                "kind": "group",
+                "title": entry["title"],
+                "single": False,
+                "hidden": True,
+                "ids": [],
+                "cross": [],
+                "cross_top": [],
+                "cross_notes": {},
+            }
+            continue
+
+        items = section["items"]
+        lists[key] = {
+            "kind": "group",
+            "title": section["title"],
+            "single": section["kind"] == "single",
+            "hidden": False,
+            "ids": [item["tool"] for item in items if item["role"] == "primary"],
+            "cross": [item["tool"] for item in items if item["role"] == "cross"],
+            "cross_top": [item["tool"] for item in items if item["role"] == "cross-top"],
+            "cross_notes": {
+                item["tool"]: md(item["note"])
+                for item in items
+                if item["role"] != "primary" and item.get("note")
+            },
+        }
+
+    # group ids and category ids share one namespace in the source data (e.g.
+    # `info` is both a group and a category), so keys are prefixed by kind
+    for cid, title in tool["categoryTitles"].items():
+        lists[f"category:{cid}"] = {
+            "kind": "category",
+            "title": title,
+            "ids": tool["categoryMembers"].get(cid, []),
+        }
+
+    tools: dict[str, dict] = {}
+    for tid, entry in plain["tools"].items():
+        extra = tool["tools"].get(tid, {})
+        record = {
+            "id": tid,
+            "title": entry["title"],
+            "description_md": md(entry["description"]),
+            "notice_md": md(entry["notice"]) or None,
+            "links": [
+                {
+                    "href": link["href"],
+                    "label_md": md(link["label"]),
+                    "icon": link["icon"],
+                    "route": link["route"],
+                    "target": link["target"],
+                }
+                for link in entry["links"]
+            ],
+        }
+        if extra.get("icon"):
+            record["icon"] = extra["icon"]
+        if extra.get("noIcon"):
+            record["no_icon"] = True
+        if extra.get("tiles"):
+            record["tiles"] = [
+                {"href": tile["href"], "icon": tile["icon"], "title": tile["title"]}
+                for tile in extra["tiles"]
+            ]
+        tools[tid] = record
+
+    content = {
+        "lists": lists,
+        "group_order": order,
+        "tools": tools,
+        "search": [{"text": text, "tool": tid} for text, tid in tool["all"].items()],
+        "sides": {
+            sid: {"title": side["title"], "text_md": md(side["text"])}
+            for sid, side in tool["sides"].items()
+        },
+    }
+
+    page_plain = {
+        "title": plain["page"]["title"],
+        "intro": {
+            "title": plain["page"]["intro"]["title"],
+            "text_md": md(plain["page"]["intro"]["body"]),
+        },
+    }
+
+    page_tool = {"board": tool["board"], "views": tool["views"]}
+
+    return content, page_plain, page_tool
+
+
+def main() -> None:
+    plain = json.loads((RAW / "plain.json").read_text(encoding="utf-8"))
+    tool = json.loads((RAW / "tool.json").read_text(encoding="utf-8"))
+    content, page_plain, page_tool = shape(plain, tool)
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, data in (
+        ("content.json", content),
+        ("page.plain.json", page_plain),
+        ("page.tool.json", page_tool),
+    ):
+        path = OUT / name
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"  {name:18} {path.stat().st_size / 1024:6.1f} KiB")
+
+    hidden = [gid for gid in content["group_order"] if content["lists"][gid].get("hidden")]
+    print(
+        f"  lists={len(content['lists'])} groups={len(content['group_order'])} "
+        f"hidden={hidden} tools={len(content['tools'])} "
+        f"search={len(content['search'])} sides={len(content['sides'])}"
+    )
+
+
+if __name__ == "__main__":
+    main()

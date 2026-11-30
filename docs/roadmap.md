@@ -73,6 +73,8 @@
 | `no_icon` | 遵循 handlist 的 `no_icon`：无图标的工具行不渲染 `<img>`（避免破图） |
 | `websites_tile` | 工具详情里渲染 3 列磁贴矩阵：灰底、彩色图标、名字右下角；与等价文本链接去重 |
 | 搜索 | 顶栏只留搜索图标；输入与结果都在侧栏（同旧版）。索引键是「标题 + keywords」，命中后列工具行并就地展开 |
+| 数据形状 v1 | 共享 `content.json`（lists/group_order/tools/search/sides）+ 每页 `page.*.json`；list 键带 `group:`/`category:` 前缀；`hidden` 是数据；富文本改 Markdown（`*_md`）；全 snake_case。详见 `frontend/mock/README.md` |
+| 富文本 | Markdown 子集；复制按钮写成 `[📋](copy:…)`，渲染成 `<button data-copy>`，无 JS 时降级为文本 |
 | 内部名称 | 统一由开关控制：工具行 id、分类行 id、**链接的 `[r2] xxx` 路由标签**、plain 页的链接标签 |
 | 链接样式 | 全站链接（工具链接、页脚、侧栏正文）统一旧版暖色 `#ffe5be`，hover 0.35s 渐暗（`opacity: .75`），不再用下划线 |
 | 图标 | 全部集中在 `src/components/Sprite.tsx`（路径取自旧 `fragment/icon.svg.html`，新增 settings）；页面只渲染一次 `<Sprite/>`，其余 `<Icon name=…/>` 通过 `<use>` 引用 |

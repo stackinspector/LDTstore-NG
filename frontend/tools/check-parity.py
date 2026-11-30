@@ -32,8 +32,9 @@ SCRIPT = re.compile(r"<script.*?</script>", re.S)
 
 
 def text_of(html: str) -> str:
-    # The new page renders link icons with CSS, the old one inlined them.
+    # The new page renders link icons with CSS and text with Markdown.
     text = TAG.sub(" ", html)
+    text = text.replace("`", "").replace("**", "")
     for emoji in ("\N{ELECTRIC LIGHT BULB}", "\N{FLOPPY DISK}", "\N{LINK SYMBOL}"):
         text = text.replace(emoji, " ")
     return " ".join(text.split())
@@ -42,16 +43,22 @@ def text_of(html: str) -> str:
 def headings(html: str) -> list[str]:
     out = []
     for level, inner in HEADING.findall(html):
-        out.append(f"h{level} {text_of(inner)}")
+        text = f"h{level} {text_of(inner)}"
+        if any(ignored in text for ignored in IGNORED_HEADINGS):
+            continue
+        out.append(text)
     return out
 
 
 ANCHOR = re.compile(r'<a\b[^>]*href="([^"]+)"', re.I)
 
+# structural chrome that the new page adds on purpose
+IGNORED_HEADINGS = ("隐藏的项目",)
+
 
 def links(html: str) -> list[str]:
-    # Only anchors: <link rel=icon> etc. are page chrome, not content.
-    return ANCHOR.findall(html)
+    # Only external anchors: <link rel=icon> and in-page `#` anchors are chrome.
+    return [href for href in ANCHOR.findall(html) if not href.startswith("#")]
 
 
 def body_text(html: str) -> str:

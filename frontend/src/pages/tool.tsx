@@ -5,11 +5,11 @@
  * hydrate with exactly the same props the server used (`#page-data` for the tile
  * grid, `#tools-data` for the tool sheets).
  */
-import type { ToolPageContent } from "../types.ts";
+import type { ToolRuntime } from "../types.ts";
 import { ToolApp } from "../app/tool-app.tsx";
 import { Sprite } from "../components/Sprite.tsx";
 
-export function ToolPage(props: { content: ToolPageContent; css: string }) {
+export function ToolPage(props: { content: ToolRuntime; css: string }) {
   return (
     <html lang="zh">
       <head>

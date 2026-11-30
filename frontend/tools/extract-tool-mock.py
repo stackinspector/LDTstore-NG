@@ -19,7 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 FRONTEND = HERE.parent
 DEFAULT_INPUT = FRONTEND.parents[1] / "snapshot/prod/tool/index.html"
-DEFAULT_OUTPUT = FRONTEND / "mock/tool.json"
+DEFAULT_OUTPUT = FRONTEND / "../build/raw/tool.json"
 
 VOID = {"br", "hr", "img", "input", "link", "meta", "use", "source", "col"}
 
