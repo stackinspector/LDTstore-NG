@@ -218,6 +218,24 @@ def main(argv: list[str]) -> int:
     parser.feed(template("major-category"))
     root = parser.root
 
+    cat_parents: dict[int, Node] = {}
+
+    def index_cat_parents(node: Node) -> None:
+        for child in node.children:
+            if isinstance(child, Node):
+                cat_parents[id(child)] = node
+                index_cat_parents(child)
+
+    index_cat_parents(root)
+
+    def wrapping_href(node: Node) -> str | None:
+        current = cat_parents.get(id(node))
+        while current is not None:
+            if current.tag == "a" and current.attrs.get("href"):
+                return current.attrs["href"]
+            current = cat_parents.get(id(current))
+        return None
+
     def parse_tab(container_id: str) -> list[dict]:
         container = find_class(root, container_id) if container_id.startswith("tool") else None
         if container is None:
@@ -237,6 +255,7 @@ def main(argv: list[str]) -> int:
                     {
                         "title": item.text(),
                         "icon": img.attrs.get("src") if img else None,
+                        "href": wrapping_href(item),
                         "action": action_of(item),
                     }
                 )
@@ -317,12 +336,16 @@ def main(argv: list[str]) -> int:
 
     # per-tool extras: whether it has an icon, and its websites_tile matrix
     no_icon: set[str] = set()
+    tool_icons: dict[str, str] = {}
     tile_links: dict[str, list[dict]] = {}
     for m in re.finditer(r'<template id="tool-([^"]+)">(.*?)</template>', html, re.S):
         tid, body = m.group(1), m.group(2)
         title_m = re.search(r'<div class="item-title">(.*?)</div>', body, re.S)
         if title_m and "<img" not in title_m.group(1):
             no_icon.add(tid)
+        icon_m = re.search(r'<div class="item-title">.*?<img src="([^"]+)"', body, re.S)
+        if icon_m:
+            tool_icons[tid] = icon_m.group(1)
         tiles = [
             {"href": t.group(1), "icon": t.group(2)}
             for t in re.finditer(
@@ -346,6 +369,8 @@ def main(argv: list[str]) -> int:
     for tid, tool in tools_payload.items():
         if tid in no_icon:
             tool["noIcon"] = True
+        if tid in tool_icons:
+            tool["icon"] = tool_icons[tid]
         if tid in tile_links:
             tiles = [
                 {"href": t["href"], "icon": t["icon"], "title": t.get("title", "")}

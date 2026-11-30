@@ -8,9 +8,6 @@
 import type { ToolPageContent } from "../types.ts";
 import { ToolApp } from "../app/tool-app.tsx";
 
-/** JSON safe to embed inside a <script> element. */
-const embed = (value: unknown) => JSON.stringify(value).replaceAll("<", "\\u003c");
-
 export function ToolPage(props: { content: ToolPageContent; css: string }) {
   return (
     <html lang="zh">
@@ -33,11 +30,6 @@ export function ToolPage(props: { content: ToolPageContent; css: string }) {
             __html:
               "(()=>{var d=new Date().getDay();document.documentElement.style.setProperty('--wallpaper','url(//s0.ldt.pc.wiki/image/bg/'+d+'.webp)')})()",
           }}
-        />
-        <script
-          type="application/json"
-          id="page-data"
-          dangerouslySetInnerHTML={{ __html: embed(props.content) }}
         />
         {/* TODO(builder): hashed filename from the content digest. */}
         <script type="module" src="/assets/tool.js" />

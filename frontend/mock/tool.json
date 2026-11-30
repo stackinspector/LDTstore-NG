@@ -265,7 +265,8 @@
           "target": "tbtool"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/tbtool.webp"
     },
     "kbtool": {
       "id": "kbtool",
@@ -281,7 +282,8 @@
           "target": "kbtool"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/kbtool.webp"
     },
     "dismxx": {
       "id": "dismxx",
@@ -311,7 +313,8 @@
           "target": "dismxx"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/dismxx.webp"
     },
     "techpowerup": {
       "id": "techpowerup",
@@ -327,7 +330,8 @@
           "target": "techpowerup"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/techpowerup.webp"
     },
     "geeks3d": {
       "id": "geeks3d",
@@ -343,7 +347,8 @@
           "target": "geeks3d"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/geeks3d.webp"
     },
     "guru3d": {
       "id": "guru3d",
@@ -359,7 +364,8 @@
           "target": "guru3d"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/guru3d.webp"
     },
     "itellyou": {
       "id": "itellyou",
@@ -382,7 +388,8 @@
           "target": "itellyou-old"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/itellyou.webp"
     },
     "techbench": {
       "id": "techbench",
@@ -405,7 +412,8 @@
           "target": "techbench-store"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/techbench.webp"
     },
     "rank-cpu-qdy": {
       "id": "rank-cpu-qdy",
@@ -421,7 +429,8 @@
           "target": "rank-cpu-qdy"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-cpu-qdy.webp"
     },
     "rank-gpu-qdy": {
       "id": "rank-gpu-qdy",
@@ -437,7 +446,8 @@
           "target": "rank-gpu-qdy"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-gpu-qdy.webp"
     },
     "rank-expreview": {
       "id": "rank-expreview",
@@ -453,7 +463,8 @@
           "target": "rank-expreview"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-expreview.webp"
     },
     "rank-passmark": {
       "id": "rank-passmark",
@@ -483,7 +494,8 @@
           "target": "rank-passmark-ssd"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-passmark.webp"
     },
     "rank-techpowerup": {
       "id": "rank-techpowerup",
@@ -499,7 +511,8 @@
           "target": "rank-techpowerup"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/techpowerup.webp"
     },
     "rank-toms": {
       "id": "rank-toms",
@@ -522,7 +535,8 @@
           "target": "rank-toms-gpu"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-toms.webp"
     },
     "rank-socpk": {
       "id": "rank-socpk",
@@ -538,7 +552,8 @@
           "target": "rank-socpk"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-socpk.webp"
     },
     "rank-p-laptop": {
       "id": "rank-p-laptop",
@@ -561,7 +576,8 @@
           "target": "rank-p-laptop-gpu"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-p-laptop.webp"
     },
     "rank-p-supergsg": {
       "id": "rank-p-supergsg",
@@ -577,7 +593,8 @@
           "target": "rank-p-supergsg-v2"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-p-supergsg.webp"
     },
     "rank-fcp": {
       "id": "rank-fcp",
@@ -593,7 +610,8 @@
           "target": "rank-fcp"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-fcp.webp"
     },
     "data-cw": {
       "id": "data-cw",
@@ -609,7 +627,8 @@
           "target": "data-cw"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/data-cw.webp"
     },
     "rank-versus": {
       "id": "rank-versus",
@@ -625,7 +644,8 @@
           "target": "rank-versus"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-versus.webp"
     },
     "data-cpumonkey": {
       "id": "data-cpumonkey",
@@ -641,7 +661,8 @@
           "target": "data-cpumonkey"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/data-cpumonkey.webp"
     },
     "data-panelook": {
       "id": "data-panelook",
@@ -657,7 +678,8 @@
           "target": "data-panelook"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/data-panelook.webp"
     },
     "rank-p-mem": {
       "id": "rank-p-mem",
@@ -673,7 +695,8 @@
           "target": "rank-p-mem"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-p-mem.webp"
     },
     "rank-p-pccomp": {
       "id": "rank-p-pccomp",
@@ -689,7 +712,8 @@
           "target": "rank-p-pccomp"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-p-pccomp.webp"
     },
     "rank-kkj": {
       "id": "rank-kkj",
@@ -705,7 +729,8 @@
           "target": "rank-kkj"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-kkj.webp"
     },
     "rank-zol": {
       "id": "rank-zol",
@@ -721,7 +746,8 @@
           "target": "rank-zol"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-zol.webp"
     },
     "data-ark": {
       "id": "data-ark",
@@ -737,7 +763,8 @@
           "target": "data-ark"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/data-ark.webp"
     },
     "rank-octanebench": {
       "id": "rank-octanebench",
@@ -753,7 +780,8 @@
           "target": "rank-octanebench"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-octanebench.webp"
     },
     "rank-keyshot": {
       "id": "rank-keyshot",
@@ -769,7 +797,8 @@
           "target": "rank-keyshot"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-keyshot.webp"
     },
     "aida64": {
       "id": "aida64",
@@ -792,7 +821,8 @@
           "target": "aida64"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/aida64.webp"
     },
     "hwinfo": {
       "id": "hwinfo",
@@ -808,7 +838,8 @@
           "target": "hwinfo"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/hwinfo.webp"
     },
     "logviewer": {
       "id": "logviewer",
@@ -831,7 +862,8 @@
           "target": "logviewer"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/logviewer.webp"
     },
     "speccy": {
       "id": "speccy",
@@ -847,7 +879,8 @@
           "target": "speccy"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/speccy.webp"
     },
     "hwmon": {
       "id": "hwmon",
@@ -870,7 +903,8 @@
           "target": "hwmon"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/hwmon.webp"
     },
     "coretemp": {
       "id": "coretemp",
@@ -886,7 +920,8 @@
           "target": "coretemp"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/coretemp.webp"
     },
     "traffic-monitor": {
       "id": "traffic-monitor",
@@ -909,7 +944,8 @@
           "target": "traffic-monitor"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/traffic-monitor.webp"
     },
     "cpuz": {
       "id": "cpuz",
@@ -932,7 +968,8 @@
           "target": "cpuz"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/cpuz.webp"
     },
     "cinebench": {
       "id": "cinebench",
@@ -983,7 +1020,8 @@
           "target": "cinebench-r115"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/cinebench.webp"
     },
     "fritz-chess": {
       "id": "fritz-chess",
@@ -1006,7 +1044,8 @@
           "target": "fritz-chess"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/fritz-chess.webp"
     },
     "superpi": {
       "id": "superpi",
@@ -1029,7 +1068,8 @@
           "target": "superpi"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/superpi.webp"
     },
     "wprime": {
       "id": "wprime",
@@ -1045,7 +1085,8 @@
           "target": "wprime"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/wprime.webp"
     },
     "geekbench": {
       "id": "geekbench",
@@ -1061,7 +1102,8 @@
           "target": "geekbench"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/geekbench.webp"
     },
     "baiyan": {
       "id": "baiyan",
@@ -1077,7 +1119,8 @@
           "target": "baiyan"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/baiyan.webp"
     },
     "blender-test": {
       "id": "blender-test",
@@ -1093,7 +1136,8 @@
           "target": "blender-test"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/blender-test.webp"
     },
     "vray": {
       "id": "vray",
@@ -1109,7 +1153,8 @@
           "target": "vray"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/vray.webp"
     },
     "intel-xtu": {
       "id": "intel-xtu",
@@ -1125,7 +1170,8 @@
           "target": "intel-xtu"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/intel-xtu.webp"
     },
     "amd-ryzen-master": {
       "id": "amd-ryzen-master",
@@ -1141,7 +1187,8 @@
           "target": "amd-ryzen-master"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/amd-ryzen-master.webp"
     },
     "throttle-stop": {
       "id": "throttle-stop",
@@ -1157,7 +1204,8 @@
           "target": "throttle-stop"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/throttle-stop.webp"
     },
     "ryzen-controller": {
       "id": "ryzen-controller",
@@ -1180,7 +1228,8 @@
           "target": "ryzen-controller"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/ryzen-controller.webp"
     },
     "ctr": {
       "id": "ctr",
@@ -1203,7 +1252,8 @@
           "target": "ctr"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/ctr.webp"
     },
     "intel-burntest": {
       "id": "intel-burntest",
@@ -1219,7 +1269,8 @@
           "target": "intel-burntest"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/intel-burntest.webp"
     },
     "hydra": {
       "id": "hydra",
@@ -1235,7 +1286,8 @@
           "target": "hydra"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/hydra.webp"
     },
     "rmtp": {
       "id": "rmtp",
@@ -1258,7 +1310,8 @@
           "target": "rmtp"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rmtp.webp"
     },
     "memtest": {
       "id": "memtest",
@@ -1281,7 +1334,8 @@
           "target": "memtest"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/memtest.webp"
     },
     "tm5": {
       "id": "tm5",
@@ -1318,7 +1372,8 @@
           "target": "tm5-config"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/tm5.webp"
     },
     "zentimings": {
       "id": "zentimings",
@@ -1341,7 +1396,8 @@
           "target": "zentimings"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/zentimings.webp"
     },
     "thaiphoon": {
       "id": "thaiphoon",
@@ -1357,7 +1413,8 @@
           "target": "thaiphoon"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/thaiphoon.webp"
     },
     "intel-mlc": {
       "id": "intel-mlc",
@@ -1380,7 +1437,8 @@
           "target": "intel-mlc"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/intel-mlc.webp"
     },
     "gpuz": {
       "id": "gpuz",
@@ -1403,7 +1461,8 @@
           "target": "gpuz"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/gpuz.webp"
     },
     "ddu": {
       "id": "ddu",
@@ -1426,7 +1485,8 @@
           "target": "ddu"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/ddu.webp"
     },
     "msi-afterburner": {
       "id": "msi-afterburner",
@@ -1442,7 +1502,8 @@
           "target": "msi-afterburner"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/msi-afterburner.webp"
     },
     "gpucaps": {
       "id": "gpucaps",
@@ -1465,7 +1526,8 @@
           "target": "gpucaps"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/gpucaps.webp"
     },
     "nvidia-inspector": {
       "id": "nvidia-inspector",
@@ -1488,7 +1550,8 @@
           "target": "nvidia-inspector-profile"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/nvidia-inspector.webp"
     },
     "vgabios": {
       "id": "vgabios",
@@ -1504,7 +1567,8 @@
           "target": "vgabios"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/vgabios.webp"
     },
     "gpuinfo": {
       "id": "gpuinfo",
@@ -1527,7 +1591,8 @@
           "target": "gpuinfo"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/gpuinfo.webp"
     },
     "easymats": {
       "id": "easymats",
@@ -1543,7 +1608,8 @@
           "target": "easymats"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/easymats.webp"
     },
     "diskgen": {
       "id": "diskgen",
@@ -1559,7 +1625,8 @@
           "target": "diskgen"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/diskgen.webp"
     },
     "asssd": {
       "id": "asssd",
@@ -1582,7 +1649,8 @@
           "target": "asssd"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/asssd.webp"
     },
     "cdm": {
       "id": "cdm",
@@ -1605,7 +1673,8 @@
           "target": "cdm"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/cdm.webp"
     },
     "atto": {
       "id": "atto",
@@ -1628,7 +1697,8 @@
           "target": "atto"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/atto.webp"
     },
     "cdi": {
       "id": "cdi",
@@ -1651,7 +1721,8 @@
           "target": "cdi"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/cdi.webp"
     },
     "hdtune": {
       "id": "hdtune",
@@ -1667,7 +1738,8 @@
           "target": "hdtune"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/hdtune.webp"
     },
     "partassist": {
       "id": "partassist",
@@ -1683,7 +1755,8 @@
           "target": "partassist"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/partassist.webp"
     },
     "txbench": {
       "id": "txbench",
@@ -1706,7 +1779,8 @@
           "target": "txbench"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/txbench.webp"
     },
     "anvil": {
       "id": "anvil",
@@ -1722,7 +1796,8 @@
           "target": "anvil"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/anvil.webp"
     },
     "urwtest": {
       "id": "urwtest",
@@ -1745,7 +1820,8 @@
           "target": "urwtest"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/urwtest.webp"
     },
     "mydisktest": {
       "id": "mydisktest",
@@ -1768,7 +1844,8 @@
           "target": "mydisktest"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/mydisktest.webp"
     },
     "h2testw": {
       "id": "h2testw",
@@ -1791,7 +1868,8 @@
           "target": "h2testw"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/h2testw.webp"
     },
     "ssdz": {
       "id": "ssdz",
@@ -1807,7 +1885,8 @@
           "target": "ssdz"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/ssdz.webp"
     },
     "victoria": {
       "id": "victoria",
@@ -1830,7 +1909,8 @@
           "target": "victoria"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/victoria.webp"
     },
     "llf": {
       "id": "llf",
@@ -1846,7 +1926,8 @@
           "target": "llf"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/llf.webp"
     },
     "iometer": {
       "id": "iometer",
@@ -1862,7 +1943,8 @@
           "target": "iometer"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/iometer.webp"
     },
     "hdsentinel": {
       "id": "hdsentinel",
@@ -1885,7 +1967,8 @@
           "target": "hdsentinel-zh"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/hdsentinel.webp"
     },
     "rstudio": {
       "id": "rstudio",
@@ -1901,7 +1984,8 @@
           "target": "rstudio"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rstudio.webp"
     },
     "recuva": {
       "id": "recuva",
@@ -1917,7 +2001,8 @@
           "target": "recuva"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/recuva.webp"
     },
     "ssd-fresh": {
       "id": "ssd-fresh",
@@ -1933,7 +2018,8 @@
           "target": "ssd-fresh"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/ssd-fresh.webp"
     },
     "rufus": {
       "id": "rufus",
@@ -1956,7 +2042,8 @@
           "target": "rufus"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/rufus.webp"
     },
     "ventoy": {
       "id": "ventoy",
@@ -1979,7 +2066,8 @@
           "target": "ventoy-bfsu"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/ventoy.webp"
     },
     "winnt-setup": {
       "id": "winnt-setup",
@@ -1995,7 +2083,8 @@
           "target": "winnt-setup"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/winnt-setup.webp"
     },
     "wmct": {
       "id": "wmct",
@@ -2018,7 +2107,8 @@
           "target": "wmct-11"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/wmct.webp"
     },
     "bootice": {
       "id": "bootice",
@@ -2034,7 +2124,8 @@
           "target": "bootice"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/bootice.webp"
     },
     "cmwtat": {
       "id": "cmwtat",
@@ -2057,7 +2148,8 @@
           "target": "cmwtat"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/cmwtat.webp"
     },
     "vcrt-latest": {
       "id": "vcrt-latest",
@@ -2087,7 +2179,8 @@
           "target": "vcrt-latest-d-ARM64"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/vcrt-latest.webp"
     },
     "vcrtpack": {
       "id": "vcrtpack",
@@ -2110,7 +2203,8 @@
           "target": "vcrtpack"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/vcrtpack.webp"
     },
     "vcrtpack-ya": {
       "id": "vcrtpack-ya",
@@ -2126,7 +2220,8 @@
           "target": "vcrtpack-ya"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/vcrtpack-ya.webp"
     },
     "dx-repair": {
       "id": "dx-repair",
@@ -2142,7 +2237,8 @@
           "target": "dx-repair"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/dx-repair.webp"
     },
     "wtga": {
       "id": "wtga",
@@ -2158,7 +2254,8 @@
           "target": "wtga"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/wtga.webp"
     },
     "uui": {
       "id": "uui",
@@ -2174,7 +2271,8 @@
           "target": "uui"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/uui.webp"
     },
     "easyu": {
       "id": "easyu",
@@ -2190,7 +2288,8 @@
           "target": "easyu"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/easyu.webp"
     },
     "wepe": {
       "id": "wepe",
@@ -2206,7 +2305,8 @@
           "target": "wepe"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/wepe.webp"
     },
     "edgeless": {
       "id": "edgeless",
@@ -2222,7 +2322,8 @@
           "target": "edgeless"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/edgeless.webp"
     },
     "firpe": {
       "id": "firpe",
@@ -2238,7 +2339,8 @@
           "target": "firpe"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/firpe.webp"
     },
     "hotpe": {
       "id": "hotpe",
@@ -2254,7 +2356,8 @@
           "target": "hotpe"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/hotpe.webp"
     },
     "intel-dsa": {
       "id": "intel-dsa",
@@ -2277,7 +2380,8 @@
           "target": "intel-dsa-access"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/intel-dsa.webp"
     },
     "p95": {
       "id": "p95",
@@ -2300,7 +2404,8 @@
           "target": "p95"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/p95.webp"
     },
     "furmark": {
       "id": "furmark",
@@ -2316,7 +2421,8 @@
           "target": "furmark"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/furmark.webp"
     },
     "cru": {
       "id": "cru",
@@ -2339,7 +2445,8 @@
           "target": "cru"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/cru.webp"
     },
     "ufotest": {
       "id": "ufotest",
@@ -2355,7 +2462,8 @@
           "target": "ufotest"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/ufotest.webp"
     },
     "monitorgamut": {
       "id": "monitorgamut",
@@ -2371,7 +2479,8 @@
           "target": "monitorgamut"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/monitorgamut.webp"
     },
     "monitor-test": {
       "id": "monitor-test",
@@ -2387,7 +2496,8 @@
           "target": "monitor-test"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/monitor-test.webp"
     },
     "displayx": {
       "id": "displayx",
@@ -2403,7 +2513,8 @@
           "target": "displayx"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/displayx.webp"
     },
     "monitor-bdw": {
       "id": "monitor-bdw",
@@ -2419,7 +2530,8 @@
           "target": "monitor-bdw"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/monitor-bdw.webp"
     },
     "keyboard-trigger": {
       "id": "keyboard-trigger",
@@ -2435,7 +2547,8 @@
           "target": "keyboard-trigger"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/keyboard-trigger.webp"
     },
     "keyboard-test": {
       "id": "keyboard-test",
@@ -2451,7 +2564,8 @@
           "target": "keyboard-test"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/keyboard-test.webp"
     },
     "passmark-keytest": {
       "id": "passmark-keytest",
@@ -2474,7 +2588,8 @@
           "target": "passmark-keytest"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/passmark-keytest.webp"
     },
     "mouse-test-web": {
       "id": "mouse-test-web",
@@ -2490,7 +2605,8 @@
           "target": "mouse-test-web"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/mouse-test-web.webp"
     },
     "mouse-test": {
       "id": "mouse-test",
@@ -2506,7 +2622,8 @@
           "target": "mouse-test"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/mouse-test.webp"
     },
     "mouse-rate-checker": {
       "id": "mouse-rate-checker",
@@ -2522,7 +2639,8 @@
           "target": "mouse-rate-checker"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/mouse-rate-checker.webp"
     },
     "memes": {
       "id": "memes",
@@ -2538,7 +2656,8 @@
           "target": "memes-d-noncdn"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/memes.webp"
     },
     "fancontrol": {
       "id": "fancontrol",
@@ -2561,7 +2680,8 @@
           "target": "fancontrol"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/fancontrol.webp"
     },
     "chipgenius": {
       "id": "chipgenius",
@@ -2584,7 +2704,8 @@
           "target": "chipgenius"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/chipgenius.webp"
     },
     "geekuninstaller": {
       "id": "geekuninstaller",
@@ -2600,7 +2721,8 @@
           "target": "geekuninstaller"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/geekuninstaller.webp"
     },
     "windbg": {
       "id": "windbg",
@@ -2616,7 +2738,8 @@
           "target": "windbg"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/windbg.webp"
     },
     "everything": {
       "id": "everything",
@@ -2632,7 +2755,8 @@
           "target": "everything"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/everything.webp"
     },
     "windirstat": {
       "id": "windirstat",
@@ -2655,7 +2779,8 @@
           "target": "windirstat"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/windirstat.webp"
     },
     "wiztree": {
       "id": "wiztree",
@@ -2678,7 +2803,8 @@
           "target": "wiztree"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/wiztree.webp"
     },
     "spacesniffer": {
       "id": "spacesniffer",
@@ -2701,7 +2827,8 @@
           "target": "spacesniffer"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/spacesniffer.webp"
     },
     "desktopok": {
       "id": "desktopok",
@@ -2724,7 +2851,8 @@
           "target": "desktopok"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/desktopok.webp"
     },
     "ccleaner": {
       "id": "ccleaner",
@@ -2740,7 +2868,8 @@
           "target": "ccleaner"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/ccleaner.webp"
     },
     "7zip": {
       "id": "7zip",
@@ -2763,7 +2892,8 @@
           "target": "7zip"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/7zip.webp"
     },
     "nanazip": {
       "id": "nanazip",
@@ -2793,7 +2923,8 @@
           "target": "nanazip-bfsu"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/nanazip.webp"
     },
     "bandizip": {
       "id": "bandizip",
@@ -2837,7 +2968,8 @@
           "target": "bandizip-d-v6-portable"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/bandizip.webp"
     },
     "fastcopy": {
       "id": "fastcopy",
@@ -2860,7 +2992,8 @@
           "target": "fastcopy"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/fastcopy.webp"
     },
     "choeazycopy": {
       "id": "choeazycopy",
@@ -2883,7 +3016,8 @@
           "target": "choeazycopy"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/choeazycopy.webp"
     },
     "freefilesync": {
       "id": "freefilesync",
@@ -2899,7 +3033,8 @@
           "target": "freefilesync"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/freefilesync.webp"
     },
     "softcnkiller": {
       "id": "softcnkiller",
@@ -2915,7 +3050,8 @@
           "target": "softcnkiller"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/softcnkiller.webp"
     },
     "speedtest": {
       "id": "speedtest",
@@ -2931,7 +3067,8 @@
           "target": "speedtest"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/speedtest.webp"
     },
     "speedtest-cn": {
       "id": "speedtest-cn",
@@ -2947,7 +3084,8 @@
           "target": "speedtest-cn"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/speedtest.webp"
     },
     "powertoys": {
       "id": "powertoys",
@@ -2970,7 +3108,8 @@
           "target": "powertoys-bfsu"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/powertoys.webp"
     },
     "autoruns": {
       "id": "autoruns",
@@ -2986,7 +3125,8 @@
           "target": "autoruns"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/autoruns.webp"
     },
     "eartrumpet": {
       "id": "eartrumpet",
@@ -3009,7 +3149,8 @@
           "target": "eartrumpet-msstore"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/eartrumpet.webp"
     },
     "quicklook": {
       "id": "quicklook",
@@ -3025,7 +3166,8 @@
           "target": "quicklook-msstore"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/quicklook.webp"
     },
     "winaero-tweaker": {
       "id": "winaero-tweaker",
@@ -3041,7 +3183,8 @@
           "target": "winaero-tweaker"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/winaero-tweaker.webp"
     },
     "utools": {
       "id": "utools",
@@ -3057,7 +3200,8 @@
           "target": "utools"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/utools.webp"
     },
     "autosizer": {
       "id": "autosizer",
@@ -3073,7 +3217,8 @@
           "target": "autosizer"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/autosizer.webp"
     },
     "guide-xtu": {
       "id": "guide-xtu",
@@ -3089,7 +3234,8 @@
           "target": "guide-xtu-1"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/intel-xtu.webp"
     },
     "guide-amd-ryzen-master": {
       "id": "guide-amd-ryzen-master",
@@ -3105,7 +3251,8 @@
           "target": "guide-amd-ryzen-master-1"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/amd-ryzen-master.webp"
     },
     "guide-ctr": {
       "id": "guide-ctr",
@@ -3135,7 +3282,8 @@
           "target": "guide-ctr-3"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/ctr.webp"
     },
     "guide-ryzen-controller": {
       "id": "guide-ryzen-controller",
@@ -3151,7 +3299,8 @@
           "target": "guide-ryzen-controller-1"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/ryzen-controller.webp"
     },
     "guide-cpu-burning": {
       "id": "guide-cpu-burning",
@@ -3167,7 +3316,8 @@
           "target": "guide-cpu-burning-1"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/p95.webp"
     },
     "guide-mem-overclock": {
       "id": "guide-mem-overclock",
@@ -3190,7 +3340,8 @@
           "target": "guide-mem-overclock-2"
         }
       ],
-      "note": null
+      "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/tm5.webp"
     },
     "drv": {
       "id": "drv",
@@ -3199,6 +3350,7 @@
       "notice": null,
       "links": [],
       "note": null,
+      "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv.webp",
       "tiles": [
         {
           "href": "//r.ldt.pc.wiki/r2/drv-intel/",
@@ -3727,6 +3879,7 @@
             {
               "title": "CPU工具",
               "icon": "//s0.ldt.pc.wiki/image/icon/cpu.webp",
+              "href": null,
               "action": {
                 "kind": "tool",
                 "target": "cpu"
@@ -3735,6 +3888,7 @@
             {
               "title": "显卡工具",
               "icon": "//s0.ldt.pc.wiki/image/icon/gpu.webp",
+              "href": null,
               "action": {
                 "kind": "tool",
                 "target": "gpu"
@@ -3743,6 +3897,7 @@
             {
               "title": "内存工具",
               "icon": "//s0.ldt.pc.wiki/image/icon/memory.webp",
+              "href": null,
               "action": {
                 "kind": "tool",
                 "target": "memory"
@@ -3751,6 +3906,7 @@
             {
               "title": "硬盘工具",
               "icon": "//s0.ldt.pc.wiki/image/icon/disk.webp",
+              "href": null,
               "action": {
                 "kind": "tool",
                 "target": "disk"
@@ -3759,6 +3915,7 @@
             {
               "title": "外设工具",
               "icon": "//s0.ldt.pc.wiki/image/icon/peripheral.webp",
+              "href": null,
               "action": {
                 "kind": "tool",
                 "target": "peripheral"
@@ -3767,6 +3924,7 @@
             {
               "title": "综合工具",
               "icon": "//s0.ldt.pc.wiki/image/icon/hardware.webp",
+              "href": null,
               "action": {
                 "kind": "category",
                 "target": "hardware"
@@ -3780,6 +3938,7 @@
             {
               "title": "检测工具",
               "icon": "//s0.ldt.pc.wiki/image/icon/info.webp",
+              "href": null,
               "action": {
                 "kind": "category",
                 "target": "info"
@@ -3788,6 +3947,7 @@
             {
               "title": "跑分工具",
               "icon": "//s0.ldt.pc.wiki/image/icon/benchmark.webp",
+              "href": null,
               "action": {
                 "kind": "category",
                 "target": "benchmark"
@@ -3796,6 +3956,7 @@
             {
               "title": "稳定性测试",
               "icon": "//s0.ldt.pc.wiki/image/icon/burning.webp",
+              "href": null,
               "action": {
                 "kind": "tool",
                 "target": "burning"
@@ -3804,6 +3965,7 @@
             {
               "title": "超频工具",
               "icon": "//s0.ldt.pc.wiki/image/icon/overclocking.webp",
+              "href": null,
               "action": {
                 "kind": "category",
                 "target": "overclocking"
@@ -3817,6 +3979,7 @@
             {
               "title": "文件工具",
               "icon": "//s0.ldt.pc.wiki/image/icon/other-file.webp",
+              "href": null,
               "action": {
                 "kind": "category",
                 "target": "other-file"
@@ -3825,6 +3988,7 @@
             {
               "title": "系统工具",
               "icon": "//s0.ldt.pc.wiki/image/icon/other-os.webp",
+              "href": null,
               "action": {
                 "kind": "category",
                 "target": "other-os"
@@ -3833,6 +3997,7 @@
             {
               "title": "工具箱",
               "icon": "//s0.ldt.pc.wiki/image/icon/other-toolbox.webp",
+              "href": null,
               "action": {
                 "kind": "category",
                 "target": "other-toolbox"
@@ -3841,6 +4006,7 @@
             {
               "title": "便利性工具",
               "icon": "//s0.ldt.pc.wiki/image/icon/other-convenience.webp",
+              "href": null,
               "action": {
                 "kind": "category",
                 "target": "other-convenience"
@@ -3854,6 +4020,7 @@
             {
               "title": "系统镜像",
               "icon": "//s0.ldt.pc.wiki/image/icon/os-images.webp",
+              "href": null,
               "action": {
                 "kind": "tool",
                 "target": "os-images"
@@ -3862,6 +4029,7 @@
             {
               "title": "系统维护工具",
               "icon": "//s0.ldt.pc.wiki/image/icon/os-install.webp",
+              "href": null,
               "action": {
                 "kind": "category",
                 "target": "os-install"
@@ -3870,6 +4038,7 @@
             {
               "title": "PE环境",
               "icon": "//s0.ldt.pc.wiki/image/icon/os-pe.webp",
+              "href": null,
               "action": {
                 "kind": "category",
                 "target": "os-pe"
@@ -3888,6 +4057,7 @@
             {
               "title": "返回主站",
               "icon": "//s0.ldt.pc.wiki/image/icon/back.webp",
+              "href": "//ldt.pc.wiki/",
               "action": {
                 "kind": "none"
               }
@@ -3895,6 +4065,7 @@
             {
               "title": "关于本站",
               "icon": "//s0.ldt.pc.wiki/image/icon/guide.webp",
+              "href": null,
               "action": {
                 "kind": "side",
                 "target": "about"
@@ -3903,6 +4074,7 @@
             {
               "title": "说明与赞助",
               "icon": "//s0.ldt.pc.wiki/image/icon/about.webp",
+              "href": null,
               "action": {
                 "kind": "side",
                 "target": "ldtools-about"
@@ -3916,6 +4088,7 @@
             {
               "title": "天梯图",
               "icon": "//s0.ldt.pc.wiki/image/icon/rank.webp",
+              "href": null,
               "action": {
                 "kind": "tool",
                 "target": "rank"
@@ -3924,6 +4097,7 @@
             {
               "title": "教程集合",
               "icon": "//s0.ldt.pc.wiki/image/icon/guide.webp",
+              "href": null,
               "action": {
                 "kind": "tool",
                 "target": "guide"
@@ -3932,6 +4106,7 @@
             {
               "title": "敬请期待",
               "icon": "//s0.ldt.pc.wiki/image/icon/commingsoon.webp",
+              "href": null,
               "action": {
                 "kind": "none"
               }
@@ -3944,6 +4119,7 @@
             {
               "title": "板厂下载链接",
               "icon": "//s0.ldt.pc.wiki/image/icon/drv.webp",
+              "href": null,
               "action": {
                 "kind": "side",
                 "target": "drv"
@@ -3952,6 +4128,7 @@
             {
               "title": "工具站推荐",
               "icon": "//s0.ldt.pc.wiki/image/icon/other.webp",
+              "href": null,
               "action": {
                 "kind": "tool",
                 "target": "other-collection"
@@ -3960,6 +4137,7 @@
             {
               "title": "敬请期待",
               "icon": "//s0.ldt.pc.wiki/image/icon/commingsoon.webp",
+              "href": null,
               "action": {
                 "kind": "none"
               }

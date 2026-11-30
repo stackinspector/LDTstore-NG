@@ -16,7 +16,14 @@ const encoder = new TextEncoder();
 const doc = (html: string) => "<!DOCTYPE html>\n" + html + "\n";
 
 /**
- * Conservative CSS minifier.
+ * Conservative CSS minifier — a stopgap.
+ *
+ * It only removes comments and collapses whitespace; real optimisation
+ * (colour shortening, rule merging, calc folding) needs a real tool. The Rust
+ * builder should use lightningcss and delete this function.
+ *
+ * Written by hand because the frontend build deliberately has no bundler or
+ * npm dependencies, and `deno bundle` only handles JavaScript.
  *
  * Comments are dropped and whitespace is collapsed, but quoted strings are put
  * aside first (they hold data URIs) and whitespace around `+ - * /` is left
@@ -89,6 +96,9 @@ export async function build(): Promise<Map<string, Bytes>> {
     encoder.encode(doc(renderToString(<ToolPage content={content} css={toolCss} />))),
   );
 
+  // The island fetches this at runtime instead of parsing an inlined <script>
+  // blob, which also removes any need for `</script>`-safe escaping.
+  files.set("data/page.json", encoder.encode(JSON.stringify(content)));
   files.set("assets/tool.js", await bundleIsland("src/pages/island-tool.tsx"));
 
   return files;

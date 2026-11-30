@@ -17,6 +17,7 @@
   --fg: #ffffff;
   --muted: rgba(255, 255, 255, 0.66);
   --line: rgba(255, 255, 255, 0.16);
+  --link: #ffe5be;
   --surface: rgba(14, 14, 18, 0.8);
 }
 
@@ -55,12 +56,14 @@ body {
 /* internal names: off unless enabled from the settings menu */
 
 .all-name,
-.tool-id {
+.tool-id,
+.link-route {
   display: none;
 }
 
 html[data-internal] .all-name,
-html[data-internal] .tool-id {
+html[data-internal] .tool-id,
+html[data-internal] .link-route {
   display: inline;
 }
 
@@ -222,7 +225,7 @@ a {
   align-items: flex-start;
   gap: var(--col-gap);
   margin: 0 auto;
-  padding: 26px 20px 96px;
+  padding: 26px 20px 120px;
 }
 
 .column {
@@ -370,6 +373,7 @@ a {
 
 .all-item {
   display: flex;
+  text-decoration: none;
   align-items: center;
   gap: 12px;
   width: 100%;
@@ -567,14 +571,22 @@ a {
   text-decoration: none;
 }
 
+.tool-links a {
+  color: var(--link);
+}
+
 .tool-links a:hover .link-label {
-  text-decoration: underline;
+  filter: brightness(1.12);
 }
 
 .link-label::before {
   content: "🔗";
   margin-right: 0.4em;
   font-size: 0.9em;
+}
+
+a.dl .link-label::before {
+  content: "💾";
 }
 
 .link-route {
@@ -602,16 +614,27 @@ a {
 /* footer */
 
 .footer {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 8px 20px 36px;
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 8;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  padding: 9px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  backdrop-filter: blur(24px) saturate(150%);
   color: rgba(255, 255, 255, 0.72);
   font-size: 12.5px;
   text-align: center;
 }
 
-.footer p {
-  margin: 4px 0;
+.footer-sep {
+  opacity: 0.5;
 }
 
 .footer a,
@@ -680,6 +703,22 @@ a {
 
 /* search */
 
+.sheet-search {
+  width: 100%;
+  margin: 10px 0 14px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.sheet-search:focus {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
 .search-summary {
   margin: 0 0 12px;
   color: var(--muted);
@@ -713,8 +752,8 @@ a {
 
 @media (max-width: 760px) {
   :root {
-    --u: calc((100vw - 32px - 3 * var(--gap)) / 4);
-    --col-gap: 0px;
+    --u: calc((100vw - 56px - 3 * var(--gap)) / 4);
+    --col-gap: 30px;
   }
 
   .topbar {
@@ -735,11 +774,13 @@ a {
   .board {
     flex-direction: column;
     align-items: stretch;
-    padding: 16px 16px 80px;
+    gap: 34px;
+    padding: 18px 28px 96px;
   }
 
   .column {
     width: 100%;
+    gap: 30px;
   }
 
   .view {

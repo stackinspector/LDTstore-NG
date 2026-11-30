@@ -9,7 +9,7 @@
  * (说明 / 关于本站), and a **tool** is the leaf. A tool's detail expands *in
  * place* inside the list, as in the legacy page.
  */
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import type { CategoryTab, Side, Tile, TileLike, Tool, ToolPageContent } from "../types.ts";
 import { RichText } from "../components/RichText.tsx";
 import { hue, layoutBoard } from "../lib/board.ts";
@@ -19,6 +19,7 @@ type Tab = "tool" | "link";
 type Sheet =
   | { kind: "tools"; title: string; ids: string[] }
   | { kind: "side"; title: string; text: string }
+  | { kind: "search" }
   | null;
 
 const TABS: Tab[] = ["tool", "link"];
@@ -40,10 +41,11 @@ const GEAR_PATH =
   "l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65z" +
   "M12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z";
 
-function ToolPlate(props: { id: string }) {
+function ToolPlate(props: { tool: Tool }) {
+  const src = props.tool.icon ?? toolIcon(props.tool.id);
   return (
     <span class="tool-plate">
-      <img src={toolIcon(props.id)} alt="" loading="lazy" width={1} height={1} />
+      <img src={src} alt="" loading="lazy" width={1} height={1} />
     </span>
   );
 }
@@ -140,18 +142,31 @@ function AllApps(props: {
             <ul>
               {group.items.map((item) => (
                 <li>
-                  <button
-                    type="button"
-                    class="all-item"
-                    disabled={item.action.kind === "none"}
-                    onClick={() => onOpen(item)}
-                  >
-                    {item.icon
-                      ? <img class="row-icon" src={item.icon} alt="" loading="lazy" />
-                      : null}
-                    <span class="all-title">{item.title}</span>
-                    {item.action.target ? <span class="all-name">{item.action.target}</span> : null}
-                  </button>
+                  {item.href
+                    ? (
+                      <a class="all-item" href={item.href} target="_blank" rel="noopener">
+                        {item.icon
+                          ? <img class="row-icon" src={item.icon} alt="" loading="lazy" />
+                          : null}
+                        <span class="all-title">{item.title}</span>
+                      </a>
+                    )
+                    : (
+                      <button
+                        type="button"
+                        class="all-item"
+                        disabled={item.action.kind === "none"}
+                        onClick={() => onOpen(item)}
+                      >
+                        {item.icon
+                          ? <img class="row-icon" src={item.icon} alt="" loading="lazy" />
+                          : null}
+                        <span class="all-title">{item.title}</span>
+                        {item.action.target
+                          ? <span class="all-name">{item.action.target}</span>
+                          : null}
+                      </button>
+                    )}
                 </li>
               ))}
             </ul>
@@ -180,8 +195,10 @@ function SearchResults(props: {
     }
   }
 
+  if (!needle) return <p class="search-empty">输入关键字搜索工具名称与关键词。</p>;
+
   return (
-    <div class="view">
+    <div>
       <p class="search-summary">
         搜索「{props.query}」：{ids.length} 项
       </p>
@@ -232,7 +249,12 @@ function ToolDetail(props: { tool: Tool }) {
           <ul class="tool-links">
             {tool.links.map((link) => (
               <li>
-                <a href={link.href} target="_blank" rel="noopener">
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener"
+                  class={link.icon === "download" ? "dl" : undefined}
+                >
                   <span class="link-label">
                     <RichText html={link.label} />
                   </span>
@@ -261,7 +283,7 @@ function ToolRow(props: { tool: Tool; open: boolean; onToggle: () => void }) {
   return (
     <li class={`tool-row${open ? " open" : ""}`}>
       <button class="tool-head" type="button" aria-expanded={open} onClick={onToggle}>
-        {tool.noIcon ? <span class="tool-plate empty" /> : <ToolPlate id={tool.id} />}
+        {tool.noIcon ? <span class="tool-plate empty" /> : <ToolPlate tool={tool} />}
         <span class="tool-name">{tool.title}</span>
         <span class="tool-id">{tool.id}</span>
         <svg class="chev" viewBox="0 0 12 12" aria-hidden="true">
@@ -282,6 +304,11 @@ export function ToolApp(props: { content: ToolPageContent }) {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [internal, setInternal] = useState(false);
   const [menu, setMenu] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (sheet?.kind === "search") searchRef.current?.focus();
+  }, [sheet]);
 
   // Internal names are a maintenance aid, not content: off by default, and
   // toggled through a root attribute so the prerendered markup stays identical.
@@ -299,10 +326,12 @@ export function ToolApp(props: { content: ToolPageContent }) {
       ? "鲁ICP备2023022036号"
       : null;
     const mount = document.getElementById("icpreg");
+    const dot = document.getElementById("icp-dot");
     if (mount && record) {
       mount.textContent = record;
       mount.setAttribute("href", "https://beian.miit.gov.cn/");
       mount.removeAttribute("hidden");
+      dot?.removeAttribute("hidden");
     }
   }, []);
 
@@ -343,6 +372,12 @@ export function ToolApp(props: { content: ToolPageContent }) {
     if (kind === "side") openSide(target);
   };
 
+  const sheetLabel = sheet?.kind === "tools" || sheet?.kind === "side"
+    ? sheet.title
+    : sheet?.kind === "search"
+    ? "搜索"
+    : "";
+
   useEffect(() => {
     if (!sheet) return;
     const onKey = (event: KeyboardEvent) => {
@@ -351,8 +386,6 @@ export function ToolApp(props: { content: ToolPageContent }) {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [sheet]);
-
-  const searching = query.trim().length > 0;
 
   return (
     <>
@@ -365,41 +398,37 @@ export function ToolApp(props: { content: ToolPageContent }) {
           <button
             type="button"
             role="tab"
-            aria-selected={view === "tiles" && !searching}
-            onClick={() => {
-              setQuery("");
-              setView("tiles");
-            }}
+            aria-selected={view === "tiles"}
+            onClick={() => setView("tiles")}
           >
-            磁贴
+            主页
           </button>
           <button
             type="button"
             role="tab"
-            aria-selected={view === "all" && !searching}
-            onClick={() => {
-              setQuery("");
-              setView("all");
-            }}
+            aria-selected={view === "all"}
+            onClick={() => setView("all")}
           >
-            所有应用
+            分类
           </button>
         </div>
-        <label class="search">
+        <button
+          class="icon-btn"
+          type="button"
+          aria-label="搜索"
+          title="搜索"
+          onClick={() => {
+            setQuery("");
+            setSheet({ kind: "search" });
+          }}
+        >
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <path
               d="M31.008 27.231l-7.58-6.447c-0.784-0.705-1.622-1.029-2.299-0.998 1.789-2.096 2.87-4.815 2.87-7.787 0-6.627-5.373-12-12-12s-12 5.373-12 12 5.373 12 12 12c2.972 0 5.691-1.081 7.787-2.87-0.031 0.677 0.293 1.515 0.998 2.299l6.447 7.58c1.104 1.226 2.907 1.33 4.007 0.23s0.997-2.903-0.23-4.007zM12 20c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z"
               fill="currentColor"
             />
           </svg>
-          <input
-            id="q"
-            type="search"
-            placeholder="搜索工具"
-            value={query}
-            onInput={(event) => setQuery((event.target as HTMLInputElement).value)}
-          />
-        </label>
+        </button>
         <div class="menu">
           <button
             class="icon-btn"
@@ -443,36 +472,26 @@ export function ToolApp(props: { content: ToolPageContent }) {
       </header>
 
       <main>
-        {searching
-          ? (
-            <SearchResults
-              query={query}
-              content={content}
-              expanded={expanded}
-              onToggle={(id) => setExpanded(expanded === id ? null : id)}
-            />
-          )
-          : view === "tiles"
+        {view === "tiles"
           ? <Board content={content} onOpen={open} />
           : <AllApps views={content.views} tab={tab} onTab={setTab} onOpen={open} />}
       </main>
 
       <footer class="footer">
-        <p>
+        <span>
           © 老弟一号工作室{" "}
           <a href="//r.ldt.pc.wiki/r/poweredby-3" target="_blank" rel="noopener">@CarrotGeball</a>
           {" × "}
           <a href="//r.ldt.pc.wiki/r/poweredby-1" target="_blank" rel="noopener">Berylsoft</a>
-        </p>
-        <p>
-          <button class="linklike" type="button" onClick={() => openSide("about")}>关于本站</button>
-          <span class="dot">·</span>
-          <button class="linklike" type="button" onClick={() => openSide("ldtools-about")}>
-            站点说明
-          </button>
-          <span class="dot">·</span>
-          <a id="icpreg" hidden target="_blank" rel="noopener"></a>
-        </p>
+        </span>
+        <span class="footer-sep">·</span>
+        <button class="linklike" type="button" onClick={() => openSide("about")}>关于本站</button>
+        <span class="footer-sep">·</span>
+        <button class="linklike" type="button" onClick={() => openSide("ldtools-about")}>
+          LDTools站点说明
+        </button>
+        <span class="footer-sep" id="icp-dot" hidden>·</span>
+        <a id="icpreg" hidden target="_blank" rel="noopener"></a>
       </footer>
 
       <div class="scrim" data-open={sheet ? "" : undefined} onClick={() => setSheet(null)} />
@@ -481,13 +500,34 @@ export function ToolApp(props: { content: ToolPageContent }) {
         data-open={sheet ? "" : undefined}
         role="dialog"
         aria-modal="true"
-        aria-label={sheet?.title ?? ""}
+        aria-label={sheetLabel}
       >
         <div class="sheet-head">
           <button class="icon-btn" type="button" aria-label="关闭" onClick={() => setSheet(null)}>
             ✕
           </button>
         </div>
+        {sheet?.kind === "search"
+          ? (
+            <div class="sheet-body">
+              <h2 class="sheet-title">搜索</h2>
+              <input
+                class="sheet-search"
+                type="search"
+                placeholder="搜索工具名称或关键词"
+                value={query}
+                ref={searchRef}
+                onInput={(event) => setQuery((event.currentTarget as HTMLInputElement).value)}
+              />
+              <SearchResults
+                query={query}
+                content={content}
+                expanded={expanded}
+                onToggle={(id) => setExpanded(expanded === id ? null : id)}
+              />
+            </div>
+          )
+          : null}
         {sheet?.kind === "side"
           ? (
             <div class="sheet-body side-body">

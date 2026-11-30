@@ -200,6 +200,10 @@ code {
   display: none;
 }
 
+#show-internal:not(:checked) ~ .page .links code {
+  display: none;
+}
+
 /* intro */
 
 .page-intro {

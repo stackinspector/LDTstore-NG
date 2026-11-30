@@ -50,6 +50,8 @@ export interface Tool {
   links: Link[];
   /** `no_icon` in the source data: render the row without an icon plate. */
   noIcon?: boolean;
+  /** `icon` in the source data: overrides the icon file name. */
+  icon?: string;
   /** `websites_tile` in the source data: a 3-column tile matrix in the detail. */
   tiles?: ToolTile[];
 }
@@ -117,6 +119,8 @@ export interface TileAction {
 export interface TileLike {
   title: string;
   icon: string | null;
+  /** Set when the entry navigates (e.g. 返回主站 → //ldt.pc.wiki/). */
+  href?: string | null;
   action: TileAction;
 }
 

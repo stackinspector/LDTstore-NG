@@ -72,11 +72,19 @@
 | 工具详情 | 在列表**当前层级就地展开**（旧版行为），不再新开一层 |
 | `no_icon` | 遵循 handlist 的 `no_icon`：无图标的工具行不渲染 `<img>`（避免破图） |
 | `websites_tile` | 工具详情里渲染 3 列磁贴矩阵：灰底、彩色图标、名字右下角；与等价文本链接去重 |
-| 搜索 | 沿用旧版逻辑：索引键是「标题 + keywords」，命中后列出工具行并就地展开 |
+| 搜索 | 顶栏只留搜索图标；输入与结果都在侧栏（同旧版）。索引键是「标题 + keywords」，命中后列工具行并就地展开 |
+| 内部名称 | 统一由开关控制：工具行 id、分类行 id、**链接的 `[r2] xxx` 路由标签**、plain 页的链接标签 |
+| 链接样式 | 工具详情里的链接用旧版的暖色高亮（`#ffe5be`），不再用下划线；下载链接用 💾，普通链接用 🔗 |
+| 页脚 | 固定在视口底部（不是内容之后）；「LDTools站点说明」；没有备案号时最后一个分隔点隐藏 |
+| 数据投递 | 页面数据改为运行时 `fetch('/data/page.json')`，不再内联 `<script>`（省掉转义，HTML 从 101 KiB 降到 19 KiB） |
+| 图标覆盖 | 遵循 handlist 的 `icon` 字段（如 `guide-*` 复用 `pctool` 的图标），修掉教程组图片 404 |
+| 分类外链 | `返回主站` 等条目按 `<a href>` 渲染，新标签页打开 `//ldt.pc.wiki/` |
+| 竖屏 | 侧边留白 28px、列间距 34px，分组之间不再贴在一起 |
+| 顶栏 | 「主页 / 分类」，搜索图标、设置齿轮、返回首页（旧 `icon-home`） |
 | 侧栏文本 | `data/tool/sides.handlist`（说明）与 `data/public/sides.handlist`（关于本站）渲染为侧栏 |
 | 页脚 | 版权（@CarrotGeball / Berylsoft）+ 关于本站 / 站点说明 + ICP（按 hostname 运行时填充，同旧 `icpreg.ts`） |
 | 首页按钮 | 顶栏右上角，旧 `icon-home` 图形，新标签页打开 `//ldt.pc.wiki/` |
-| 构建 | CSS 在构建期压缩（自研保守压缩器：保护引号内容、保留 calc 中 `+`/`-` 两侧空格）；favicon 使用 CDN 的 64/512 png |
+| 构建 | CSS 在构建期压缩（**临时**自研保守压缩器：只去注释与空白；正式方案交给 Rust builder 用 lightningcss）；favicon 使用 CDN 的 64/512 png |
 | 预览 | `deno task serve` 起 HTTP；**`file://` 打开构建产物不会执行 ES module island** |
 | plain 页降级 | 三个开关的 `<input>` 与 `<label>` 成对出现在 `<body>` 开头，去掉 CSS 仍是可读文档 |
 | 内部名称 | 图形页默认隐藏，设置菜单里开启（`html[data-internal]`）；plain 页保留开关且默认显示（供手工拼链接） |
