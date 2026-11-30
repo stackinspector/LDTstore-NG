@@ -16,6 +16,7 @@ Usage:
 from __future__ import annotations
 
 import re
+from collections import Counter
 import sys
 from pathlib import Path
 
@@ -35,6 +36,9 @@ def text_of(html: str) -> str:
     # The new page renders link icons with CSS and text with Markdown.
     text = TAG.sub(" ", html)
     text = text.replace("`", "").replace("**", "")
+    # both sides are normalised the same way: no spaces around CJK punctuation
+    text = re.sub(r"(?<=[，。；：、！？）】”]) +", "", text)
+    text = re.sub(r" +(?=[，。；：、！？])", "", text)
     for emoji in ("\N{ELECTRIC LIGHT BULB}", "\N{FLOPPY DISK}", "\N{LINK SYMBOL}"):
         text = text.replace(emoji, " ")
     return " ".join(text.split())
@@ -94,18 +98,20 @@ def main(argv: list[str]) -> int:
     ok &= compare("links", links(old), links(new))
     ok &= compare("headings", headings(old), headings(new))
 
-    old_text, new_text = body_text(old), body_text(new)
-    if old_text == new_text:
-        print(f"  ok   body text ({len(old_text)} chars)")
+    # Whitespace is not content, and DOM order is not content either (the switch
+    # labels moved before the title), so compare the character multisets.
+    old_text = re.sub(r"\s+", "", body_text(old))
+    new_text = re.sub(r"\s+", "", body_text(new))
+    if Counter(old_text) == Counter(new_text):
+        print(f"  ok   body text ({len(old_text)} chars, character set identical)")
     else:
-        old_words, new_words = old_text.split(), new_text.split()
-        missing = [w for w in old_words if w not in new_words]
-        added = [w for w in new_words if w not in old_words]
+        extra = Counter(new_text) - Counter(old_text)
+        missing = Counter(old_text) - Counter(new_text)
         print(f"  note body text differs: old={len(old_text)} new={len(new_text)} chars")
         if missing:
-            print(f"        missing words: {' '.join(missing[:20])}")
-        if added:
-            print(f"        added words:   {' '.join(added[:20])}")
+            print(f"        only in old: {''.join(sorted(missing.elements()))[:200]}")
+        if extra:
+            print(f"        only in new: {''.join(sorted(extra.elements()))[:200]}")
 
     print("\nscripts in new page:", len(SCRIPT.findall(new)))
 

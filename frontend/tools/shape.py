@@ -63,6 +63,11 @@ def md(source: str | None) -> str:
     text = re.sub(r"<[^>]+>", "", text)
     text = htmllib.unescape(text)
     text = re.sub(r"[ \t\r\n]+", " ", text)
+    # legacy line wraps leave spaces around CJK punctuation / bold markers
+    text = re.sub(r"(?<=[，。；：、！？）】”]) +", "", text)
+    text = re.sub(r" +(?=[，。；：、！？])", "", text)
+    text = re.sub(r"(?<=[^\x00-\x7F]) +(?=\*\*)", "", text)
+    text = re.sub(r"(?<=\*\*) +(?=[^\x00-\x7F])", "", text)
     text = text.replace(f" {BR} ", BR).replace(f" {BR}", BR).replace(f"{BR} ", BR)
     text = text.replace(f" {PARA} ", PARA).replace(f" {PARA}", PARA).replace(f"{PARA} ", PARA)
     text = text.replace(BR, "\n").replace(PARA, "\n\n")
