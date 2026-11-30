@@ -46,9 +46,12 @@ def headings(html: str) -> list[str]:
     return out
 
 
+ANCHOR = re.compile(r'<a\b[^>]*href="([^"]+)"', re.I)
+
+
 def links(html: str) -> list[str]:
-    # Only content links: skip the favicon data URI and the "标准版" switcher.
-    return [h for h in HREF.findall(html) if h.startswith(("//", "#"))]
+    # Only anchors: <link rel=icon> etc. are page chrome, not content.
+    return ANCHOR.findall(html)
 
 
 def body_text(html: str) -> str:

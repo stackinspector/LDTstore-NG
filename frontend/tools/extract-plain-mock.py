@@ -140,7 +140,13 @@ def main(argv: list[str]) -> int:
 
         if hint == "single":
             content = parse_body(body)
-            tools[section_id] = {"id": section_id, "title": title, **content}
+            tools[section_id] = {
+                "id": section_id,
+                "title": title,
+                "description": content["description"],
+                "notice": content["notice"],
+                "links": content["links"],
+            }
             sections.append(
                 {
                     "id": section_id,
@@ -164,7 +170,13 @@ def main(argv: list[str]) -> int:
             if tool_id in tools:
                 assert tools[tool_id]["description"] == content["description"], tool_id
             else:
-                tools[tool_id] = {"id": tool_id, "title": tool_title, **content}
+                tools[tool_id] = {
+                    "id": tool_id,
+                    "title": tool_title,
+                    "description": content["description"],
+                    "notice": content["notice"],
+                    "links": content["links"],
+                }
 
             items.append({"tool": tool_id, "role": role, "note": content["note"]})
 

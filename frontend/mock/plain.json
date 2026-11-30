@@ -1066,8 +1066,7 @@
           "route": "r2",
           "target": "tbtool"
         }
-      ],
-      "note": null
+      ]
     },
     "kbtool": {
       "id": "kbtool",
@@ -1082,8 +1081,7 @@
           "route": "r2",
           "target": "kbtool"
         }
-      ],
-      "note": null
+      ]
     },
     "dismxx": {
       "id": "dismxx",
@@ -1112,8 +1110,7 @@
           "route": "mirror",
           "target": "dismxx"
         }
-      ],
-      "note": null
+      ]
     },
     "techpowerup": {
       "id": "techpowerup",
@@ -1128,8 +1125,7 @@
           "route": "r2",
           "target": "techpowerup"
         }
-      ],
-      "note": null
+      ]
     },
     "geeks3d": {
       "id": "geeks3d",
@@ -1144,8 +1140,7 @@
           "route": "r2",
           "target": "geeks3d"
         }
-      ],
-      "note": null
+      ]
     },
     "guru3d": {
       "id": "guru3d",
@@ -1160,8 +1155,7 @@
           "route": "r2",
           "target": "guru3d"
         }
-      ],
-      "note": null
+      ]
     },
     "itellyou": {
       "id": "itellyou",
@@ -1183,8 +1177,7 @@
           "route": "r2",
           "target": "itellyou-old"
         }
-      ],
-      "note": null
+      ]
     },
     "techbench": {
       "id": "techbench",
@@ -1206,8 +1199,7 @@
           "route": "r2",
           "target": "techbench-store"
         }
-      ],
-      "note": null
+      ]
     },
     "rank-cpu-qdy": {
       "id": "rank-cpu-qdy",
@@ -1222,8 +1214,7 @@
           "route": "r2",
           "target": "rank-cpu-qdy"
         }
-      ],
-      "note": null
+      ]
     },
     "rank-gpu-qdy": {
       "id": "rank-gpu-qdy",
@@ -1238,8 +1229,7 @@
           "route": "r2",
           "target": "rank-gpu-qdy"
         }
-      ],
-      "note": null
+      ]
     },
     "rank-expreview": {
       "id": "rank-expreview",
@@ -1254,8 +1244,7 @@
           "route": "r2",
           "target": "rank-expreview"
         }
-      ],
-      "note": null
+      ]
     },
     "rank-passmark": {
       "id": "rank-passmark",
@@ -1284,8 +1273,7 @@
           "route": "r2",
           "target": "rank-passmark-ssd"
         }
-      ],
-      "note": null
+      ]
     },
     "rank-techpowerup": {
       "id": "rank-techpowerup",
@@ -1300,8 +1288,7 @@
           "route": "r2",
           "target": "rank-techpowerup"
         }
-      ],
-      "note": null
+      ]
     },
     "rank-toms": {
       "id": "rank-toms",
@@ -1323,8 +1310,7 @@
           "route": "r2",
           "target": "rank-toms-gpu"
         }
-      ],
-      "note": null
+      ]
     },
     "rank-socpk": {
       "id": "rank-socpk",
@@ -1339,8 +1325,7 @@
           "route": "r2",
           "target": "rank-socpk"
         }
-      ],
-      "note": null
+      ]
     },
     "rank-p-laptop": {
       "id": "rank-p-laptop",
@@ -1362,8 +1347,7 @@
           "route": "r2",
           "target": "rank-p-laptop-gpu"
         }
-      ],
-      "note": null
+      ]
     },
     "rank-p-supergsg": {
       "id": "rank-p-supergsg",
@@ -1378,8 +1362,7 @@
           "route": "r2",
           "target": "rank-p-supergsg-v2"
         }
-      ],
-      "note": null
+      ]
     },
     "rank-fcp": {
       "id": "rank-fcp",
@@ -1394,8 +1377,7 @@
           "route": "r2",
           "target": "rank-fcp"
         }
-      ],
-      "note": null
+      ]
     },
     "data-cw": {
       "id": "data-cw",
@@ -1410,8 +1392,7 @@
           "route": "r2",
           "target": "data-cw"
         }
-      ],
-      "note": null
+      ]
     },
     "rank-versus": {
       "id": "rank-versus",
@@ -1426,8 +1407,7 @@
           "route": "r2",
           "target": "rank-versus"
         }
-      ],
-      "note": null
+      ]
     },
     "data-cpumonkey": {
       "id": "data-cpumonkey",
@@ -1442,8 +1422,7 @@
           "route": "r2",
           "target": "data-cpumonkey"
         }
-      ],
-      "note": null
+      ]
     },
     "data-panelook": {
       "id": "data-panelook",
@@ -1458,8 +1437,7 @@
           "route": "r2",
           "target": "data-panelook"
         }
-      ],
-      "note": null
+      ]
     },
     "rank-p-mem": {
       "id": "rank-p-mem",
@@ -1474,8 +1452,7 @@
           "route": "r2",
           "target": "rank-p-mem"
         }
-      ],
-      "note": null
+      ]
     },
     "rank-p-pccomp": {
       "id": "rank-p-pccomp",
@@ -1490,8 +1467,7 @@
           "route": "r2",
           "target": "rank-p-pccomp"
         }
-      ],
-      "note": null
+      ]
     },
     "rank-kkj": {
       "id": "rank-kkj",
@@ -1506,8 +1482,7 @@
           "route": "r2",
           "target": "rank-kkj"
         }
-      ],
-      "note": null
+      ]
     },
     "rank-zol": {
       "id": "rank-zol",
@@ -1522,8 +1497,7 @@
           "route": "r2",
           "target": "rank-zol"
         }
-      ],
-      "note": null
+      ]
     },
     "data-ark": {
       "id": "data-ark",
@@ -1538,8 +1512,7 @@
           "route": "r2",
           "target": "data-ark"
         }
-      ],
-      "note": null
+      ]
     },
     "rank-octanebench": {
       "id": "rank-octanebench",
@@ -1554,8 +1527,7 @@
           "route": "r2",
           "target": "rank-octanebench"
         }
-      ],
-      "note": null
+      ]
     },
     "rank-keyshot": {
       "id": "rank-keyshot",
@@ -1570,8 +1542,7 @@
           "route": "r2",
           "target": "rank-keyshot"
         }
-      ],
-      "note": null
+      ]
     },
     "aida64": {
       "id": "aida64",
@@ -1593,8 +1564,7 @@
           "route": "mirror",
           "target": "aida64"
         }
-      ],
-      "note": null
+      ]
     },
     "hwinfo": {
       "id": "hwinfo",
@@ -1609,8 +1579,7 @@
           "route": "r2",
           "target": "hwinfo"
         }
-      ],
-      "note": null
+      ]
     },
     "logviewer": {
       "id": "logviewer",
@@ -1632,8 +1601,7 @@
           "route": "mirror",
           "target": "logviewer"
         }
-      ],
-      "note": null
+      ]
     },
     "speccy": {
       "id": "speccy",
@@ -1648,8 +1616,7 @@
           "route": "r2",
           "target": "speccy"
         }
-      ],
-      "note": null
+      ]
     },
     "hwmon": {
       "id": "hwmon",
@@ -1671,8 +1638,7 @@
           "route": "mirror",
           "target": "hwmon"
         }
-      ],
-      "note": null
+      ]
     },
     "coretemp": {
       "id": "coretemp",
@@ -1687,8 +1653,7 @@
           "route": "r2",
           "target": "coretemp"
         }
-      ],
-      "note": null
+      ]
     },
     "traffic-monitor": {
       "id": "traffic-monitor",
@@ -1710,8 +1675,7 @@
           "route": "mirror",
           "target": "traffic-monitor"
         }
-      ],
-      "note": null
+      ]
     },
     "cpuz": {
       "id": "cpuz",
@@ -1733,8 +1697,7 @@
           "route": "mirror",
           "target": "cpuz"
         }
-      ],
-      "note": null
+      ]
     },
     "cinebench": {
       "id": "cinebench",
@@ -1784,8 +1747,7 @@
           "route": "mirror",
           "target": "cinebench-r115"
         }
-      ],
-      "note": null
+      ]
     },
     "fritz-chess": {
       "id": "fritz-chess",
@@ -1807,8 +1769,7 @@
           "route": "mirror",
           "target": "fritz-chess"
         }
-      ],
-      "note": null
+      ]
     },
     "superpi": {
       "id": "superpi",
@@ -1830,8 +1791,7 @@
           "route": "mirror",
           "target": "superpi"
         }
-      ],
-      "note": null
+      ]
     },
     "wprime": {
       "id": "wprime",
@@ -1846,8 +1806,7 @@
           "route": "mirror",
           "target": "wprime"
         }
-      ],
-      "note": null
+      ]
     },
     "geekbench": {
       "id": "geekbench",
@@ -1862,8 +1821,7 @@
           "route": "r2",
           "target": "geekbench"
         }
-      ],
-      "note": null
+      ]
     },
     "baiyan": {
       "id": "baiyan",
@@ -1878,8 +1836,7 @@
           "route": "r2",
           "target": "baiyan"
         }
-      ],
-      "note": null
+      ]
     },
     "blender-test": {
       "id": "blender-test",
@@ -1894,8 +1851,7 @@
           "route": "r2",
           "target": "blender-test"
         }
-      ],
-      "note": null
+      ]
     },
     "vray": {
       "id": "vray",
@@ -1910,8 +1866,7 @@
           "route": "r2",
           "target": "vray"
         }
-      ],
-      "note": null
+      ]
     },
     "intel-xtu": {
       "id": "intel-xtu",
@@ -1926,8 +1881,7 @@
           "route": "r2",
           "target": "intel-xtu"
         }
-      ],
-      "note": null
+      ]
     },
     "amd-ryzen-master": {
       "id": "amd-ryzen-master",
@@ -1942,8 +1896,7 @@
           "route": "r2",
           "target": "amd-ryzen-master"
         }
-      ],
-      "note": null
+      ]
     },
     "throttle-stop": {
       "id": "throttle-stop",
@@ -1958,8 +1911,7 @@
           "route": "r2",
           "target": "throttle-stop"
         }
-      ],
-      "note": null
+      ]
     },
     "ryzen-controller": {
       "id": "ryzen-controller",
@@ -1981,8 +1933,7 @@
           "route": "mirror",
           "target": "ryzen-controller"
         }
-      ],
-      "note": null
+      ]
     },
     "ctr": {
       "id": "ctr",
@@ -2004,8 +1955,7 @@
           "route": "mirror",
           "target": "ctr"
         }
-      ],
-      "note": null
+      ]
     },
     "intel-burntest": {
       "id": "intel-burntest",
@@ -2020,8 +1970,7 @@
           "route": "r2",
           "target": "intel-burntest"
         }
-      ],
-      "note": null
+      ]
     },
     "hydra": {
       "id": "hydra",
@@ -2036,8 +1985,7 @@
           "route": "r2",
           "target": "hydra"
         }
-      ],
-      "note": null
+      ]
     },
     "rmtp": {
       "id": "rmtp",
@@ -2059,8 +2007,7 @@
           "route": "mirror",
           "target": "rmtp"
         }
-      ],
-      "note": null
+      ]
     },
     "memtest": {
       "id": "memtest",
@@ -2082,8 +2029,7 @@
           "route": "mirror",
           "target": "memtest"
         }
-      ],
-      "note": null
+      ]
     },
     "tm5": {
       "id": "tm5",
@@ -2119,8 +2065,7 @@
           "route": "mirror",
           "target": "tm5-config"
         }
-      ],
-      "note": null
+      ]
     },
     "zentimings": {
       "id": "zentimings",
@@ -2142,8 +2087,7 @@
           "route": "mirror",
           "target": "zentimings"
         }
-      ],
-      "note": null
+      ]
     },
     "thaiphoon": {
       "id": "thaiphoon",
@@ -2158,8 +2102,7 @@
           "route": "mirror",
           "target": "thaiphoon"
         }
-      ],
-      "note": null
+      ]
     },
     "intel-mlc": {
       "id": "intel-mlc",
@@ -2181,8 +2124,7 @@
           "route": "mirror",
           "target": "intel-mlc"
         }
-      ],
-      "note": null
+      ]
     },
     "gpuz": {
       "id": "gpuz",
@@ -2204,8 +2146,7 @@
           "route": "mirror",
           "target": "gpuz"
         }
-      ],
-      "note": null
+      ]
     },
     "ddu": {
       "id": "ddu",
@@ -2227,8 +2168,7 @@
           "route": "mirror",
           "target": "ddu"
         }
-      ],
-      "note": null
+      ]
     },
     "msi-afterburner": {
       "id": "msi-afterburner",
@@ -2243,8 +2183,7 @@
           "route": "r2",
           "target": "msi-afterburner"
         }
-      ],
-      "note": null
+      ]
     },
     "gpucaps": {
       "id": "gpucaps",
@@ -2266,8 +2205,7 @@
           "route": "mirror",
           "target": "gpucaps"
         }
-      ],
-      "note": null
+      ]
     },
     "nvidia-inspector": {
       "id": "nvidia-inspector",
@@ -2289,8 +2227,7 @@
           "route": "r2",
           "target": "nvidia-inspector-profile"
         }
-      ],
-      "note": null
+      ]
     },
     "vgabios": {
       "id": "vgabios",
@@ -2305,8 +2242,7 @@
           "route": "r2",
           "target": "vgabios"
         }
-      ],
-      "note": null
+      ]
     },
     "gpuinfo": {
       "id": "gpuinfo",
@@ -2328,8 +2264,7 @@
           "route": "mirror",
           "target": "gpuinfo"
         }
-      ],
-      "note": null
+      ]
     },
     "easymats": {
       "id": "easymats",
@@ -2344,8 +2279,7 @@
           "route": "r2",
           "target": "easymats"
         }
-      ],
-      "note": null
+      ]
     },
     "diskgen": {
       "id": "diskgen",
@@ -2360,8 +2294,7 @@
           "route": "r2",
           "target": "diskgen"
         }
-      ],
-      "note": null
+      ]
     },
     "asssd": {
       "id": "asssd",
@@ -2383,8 +2316,7 @@
           "route": "mirror",
           "target": "asssd"
         }
-      ],
-      "note": null
+      ]
     },
     "cdm": {
       "id": "cdm",
@@ -2406,8 +2338,7 @@
           "route": "mirror",
           "target": "cdm"
         }
-      ],
-      "note": null
+      ]
     },
     "atto": {
       "id": "atto",
@@ -2429,8 +2360,7 @@
           "route": "mirror",
           "target": "atto"
         }
-      ],
-      "note": null
+      ]
     },
     "cdi": {
       "id": "cdi",
@@ -2452,8 +2382,7 @@
           "route": "mirror",
           "target": "cdi"
         }
-      ],
-      "note": null
+      ]
     },
     "hdtune": {
       "id": "hdtune",
@@ -2468,8 +2397,7 @@
           "route": "r2",
           "target": "hdtune"
         }
-      ],
-      "note": null
+      ]
     },
     "partassist": {
       "id": "partassist",
@@ -2484,8 +2412,7 @@
           "route": "r2",
           "target": "partassist"
         }
-      ],
-      "note": null
+      ]
     },
     "txbench": {
       "id": "txbench",
@@ -2507,8 +2434,7 @@
           "route": "mirror",
           "target": "txbench"
         }
-      ],
-      "note": null
+      ]
     },
     "anvil": {
       "id": "anvil",
@@ -2523,8 +2449,7 @@
           "route": "r2",
           "target": "anvil"
         }
-      ],
-      "note": null
+      ]
     },
     "urwtest": {
       "id": "urwtest",
@@ -2546,8 +2471,7 @@
           "route": "mirror",
           "target": "urwtest"
         }
-      ],
-      "note": null
+      ]
     },
     "mydisktest": {
       "id": "mydisktest",
@@ -2569,8 +2493,7 @@
           "route": "mirror",
           "target": "mydisktest"
         }
-      ],
-      "note": null
+      ]
     },
     "h2testw": {
       "id": "h2testw",
@@ -2592,8 +2515,7 @@
           "route": "mirror",
           "target": "h2testw"
         }
-      ],
-      "note": null
+      ]
     },
     "ssdz": {
       "id": "ssdz",
@@ -2608,8 +2530,7 @@
           "route": "r2",
           "target": "ssdz"
         }
-      ],
-      "note": null
+      ]
     },
     "victoria": {
       "id": "victoria",
@@ -2631,8 +2552,7 @@
           "route": "mirror",
           "target": "victoria"
         }
-      ],
-      "note": null
+      ]
     },
     "llf": {
       "id": "llf",
@@ -2647,8 +2567,7 @@
           "route": "r2",
           "target": "llf"
         }
-      ],
-      "note": null
+      ]
     },
     "iometer": {
       "id": "iometer",
@@ -2663,8 +2582,7 @@
           "route": "r2",
           "target": "iometer"
         }
-      ],
-      "note": null
+      ]
     },
     "hdsentinel": {
       "id": "hdsentinel",
@@ -2686,8 +2604,7 @@
           "route": "r2",
           "target": "hdsentinel-zh"
         }
-      ],
-      "note": null
+      ]
     },
     "rstudio": {
       "id": "rstudio",
@@ -2702,8 +2619,7 @@
           "route": "r2",
           "target": "rstudio"
         }
-      ],
-      "note": null
+      ]
     },
     "recuva": {
       "id": "recuva",
@@ -2718,8 +2634,7 @@
           "route": "r2",
           "target": "recuva"
         }
-      ],
-      "note": null
+      ]
     },
     "ssd-fresh": {
       "id": "ssd-fresh",
@@ -2734,8 +2649,7 @@
           "route": "r2",
           "target": "ssd-fresh"
         }
-      ],
-      "note": null
+      ]
     },
     "rufus": {
       "id": "rufus",
@@ -2757,8 +2671,7 @@
           "route": "mirror",
           "target": "rufus"
         }
-      ],
-      "note": null
+      ]
     },
     "ventoy": {
       "id": "ventoy",
@@ -2780,8 +2693,7 @@
           "route": "r2",
           "target": "ventoy-bfsu"
         }
-      ],
-      "note": null
+      ]
     },
     "winnt-setup": {
       "id": "winnt-setup",
@@ -2796,8 +2708,7 @@
           "route": "mirror",
           "target": "winnt-setup"
         }
-      ],
-      "note": null
+      ]
     },
     "wmct": {
       "id": "wmct",
@@ -2819,8 +2730,7 @@
           "route": "r2",
           "target": "wmct-11"
         }
-      ],
-      "note": null
+      ]
     },
     "bootice": {
       "id": "bootice",
@@ -2835,8 +2745,7 @@
           "route": "mirror",
           "target": "bootice"
         }
-      ],
-      "note": null
+      ]
     },
     "cmwtat": {
       "id": "cmwtat",
@@ -2858,8 +2767,7 @@
           "route": "mirror",
           "target": "cmwtat"
         }
-      ],
-      "note": null
+      ]
     },
     "vcrt-latest": {
       "id": "vcrt-latest",
@@ -2888,8 +2796,7 @@
           "route": "r2",
           "target": "vcrt-latest-d-ARM64"
         }
-      ],
-      "note": null
+      ]
     },
     "vcrtpack": {
       "id": "vcrtpack",
@@ -2911,8 +2818,7 @@
           "route": "mirror",
           "target": "vcrtpack"
         }
-      ],
-      "note": null
+      ]
     },
     "vcrtpack-ya": {
       "id": "vcrtpack-ya",
@@ -2927,8 +2833,7 @@
           "route": "r2",
           "target": "vcrtpack-ya"
         }
-      ],
-      "note": null
+      ]
     },
     "dx-repair": {
       "id": "dx-repair",
@@ -2943,8 +2848,7 @@
           "route": "r2",
           "target": "dx-repair"
         }
-      ],
-      "note": null
+      ]
     },
     "wtga": {
       "id": "wtga",
@@ -2959,8 +2863,7 @@
           "route": "r2",
           "target": "wtga"
         }
-      ],
-      "note": null
+      ]
     },
     "uui": {
       "id": "uui",
@@ -2975,8 +2878,7 @@
           "route": "r2",
           "target": "uui"
         }
-      ],
-      "note": null
+      ]
     },
     "easyu": {
       "id": "easyu",
@@ -2991,8 +2893,7 @@
           "route": "r2",
           "target": "easyu"
         }
-      ],
-      "note": null
+      ]
     },
     "wepe": {
       "id": "wepe",
@@ -3007,8 +2908,7 @@
           "route": "r2",
           "target": "wepe"
         }
-      ],
-      "note": null
+      ]
     },
     "edgeless": {
       "id": "edgeless",
@@ -3023,8 +2923,7 @@
           "route": "r2",
           "target": "edgeless"
         }
-      ],
-      "note": null
+      ]
     },
     "firpe": {
       "id": "firpe",
@@ -3039,8 +2938,7 @@
           "route": "r2",
           "target": "firpe"
         }
-      ],
-      "note": null
+      ]
     },
     "hotpe": {
       "id": "hotpe",
@@ -3055,8 +2953,7 @@
           "route": "r2",
           "target": "hotpe"
         }
-      ],
-      "note": null
+      ]
     },
     "intel-dsa": {
       "id": "intel-dsa",
@@ -3078,8 +2975,7 @@
           "route": "r2",
           "target": "intel-dsa-access"
         }
-      ],
-      "note": null
+      ]
     },
     "p95": {
       "id": "p95",
@@ -3101,8 +2997,7 @@
           "route": "mirror",
           "target": "p95"
         }
-      ],
-      "note": null
+      ]
     },
     "furmark": {
       "id": "furmark",
@@ -3117,8 +3012,7 @@
           "route": "r2",
           "target": "furmark"
         }
-      ],
-      "note": null
+      ]
     },
     "cru": {
       "id": "cru",
@@ -3140,8 +3034,7 @@
           "route": "mirror",
           "target": "cru"
         }
-      ],
-      "note": null
+      ]
     },
     "ufotest": {
       "id": "ufotest",
@@ -3156,8 +3049,7 @@
           "route": "r2",
           "target": "ufotest"
         }
-      ],
-      "note": null
+      ]
     },
     "monitorgamut": {
       "id": "monitorgamut",
@@ -3172,8 +3064,7 @@
           "route": "mirror",
           "target": "monitorgamut"
         }
-      ],
-      "note": null
+      ]
     },
     "monitor-test": {
       "id": "monitor-test",
@@ -3188,8 +3079,7 @@
           "route": "r2",
           "target": "monitor-test"
         }
-      ],
-      "note": null
+      ]
     },
     "displayx": {
       "id": "displayx",
@@ -3204,8 +3094,7 @@
           "route": "mirror",
           "target": "displayx"
         }
-      ],
-      "note": null
+      ]
     },
     "monitor-bdw": {
       "id": "monitor-bdw",
@@ -3220,8 +3109,7 @@
           "route": "r2",
           "target": "monitor-bdw"
         }
-      ],
-      "note": null
+      ]
     },
     "keyboard-trigger": {
       "id": "keyboard-trigger",
@@ -3236,8 +3124,7 @@
           "route": "r2",
           "target": "keyboard-trigger"
         }
-      ],
-      "note": null
+      ]
     },
     "keyboard-test": {
       "id": "keyboard-test",
@@ -3252,8 +3139,7 @@
           "route": "mirror",
           "target": "keyboard-test"
         }
-      ],
-      "note": null
+      ]
     },
     "passmark-keytest": {
       "id": "passmark-keytest",
@@ -3275,8 +3161,7 @@
           "route": "mirror",
           "target": "passmark-keytest"
         }
-      ],
-      "note": null
+      ]
     },
     "mouse-test-web": {
       "id": "mouse-test-web",
@@ -3291,8 +3176,7 @@
           "route": "r2",
           "target": "mouse-test-web"
         }
-      ],
-      "note": null
+      ]
     },
     "mouse-test": {
       "id": "mouse-test",
@@ -3307,8 +3191,7 @@
           "route": "mirror",
           "target": "mouse-test"
         }
-      ],
-      "note": null
+      ]
     },
     "mouse-rate-checker": {
       "id": "mouse-rate-checker",
@@ -3323,8 +3206,7 @@
           "route": "r2",
           "target": "mouse-rate-checker"
         }
-      ],
-      "note": null
+      ]
     },
     "memes": {
       "id": "memes",
@@ -3339,8 +3221,7 @@
           "route": "r2",
           "target": "memes-d-noncdn"
         }
-      ],
-      "note": null
+      ]
     },
     "fancontrol": {
       "id": "fancontrol",
@@ -3362,8 +3243,7 @@
           "route": "mirror",
           "target": "fancontrol"
         }
-      ],
-      "note": null
+      ]
     },
     "chipgenius": {
       "id": "chipgenius",
@@ -3385,8 +3265,7 @@
           "route": "mirror",
           "target": "chipgenius"
         }
-      ],
-      "note": null
+      ]
     },
     "geekuninstaller": {
       "id": "geekuninstaller",
@@ -3401,8 +3280,7 @@
           "route": "r2",
           "target": "geekuninstaller"
         }
-      ],
-      "note": null
+      ]
     },
     "windbg": {
       "id": "windbg",
@@ -3417,8 +3295,7 @@
           "route": "r2",
           "target": "windbg"
         }
-      ],
-      "note": null
+      ]
     },
     "everything": {
       "id": "everything",
@@ -3433,8 +3310,7 @@
           "route": "r2",
           "target": "everything"
         }
-      ],
-      "note": null
+      ]
     },
     "windirstat": {
       "id": "windirstat",
@@ -3456,8 +3332,7 @@
           "route": "mirror",
           "target": "windirstat"
         }
-      ],
-      "note": null
+      ]
     },
     "wiztree": {
       "id": "wiztree",
@@ -3479,8 +3354,7 @@
           "route": "mirror",
           "target": "wiztree"
         }
-      ],
-      "note": null
+      ]
     },
     "spacesniffer": {
       "id": "spacesniffer",
@@ -3502,8 +3376,7 @@
           "route": "mirror",
           "target": "spacesniffer"
         }
-      ],
-      "note": null
+      ]
     },
     "desktopok": {
       "id": "desktopok",
@@ -3525,8 +3398,7 @@
           "route": "mirror",
           "target": "desktopok"
         }
-      ],
-      "note": null
+      ]
     },
     "ccleaner": {
       "id": "ccleaner",
@@ -3541,8 +3413,7 @@
           "route": "r2",
           "target": "ccleaner"
         }
-      ],
-      "note": null
+      ]
     },
     "7zip": {
       "id": "7zip",
@@ -3564,8 +3435,7 @@
           "route": "mirror",
           "target": "7zip"
         }
-      ],
-      "note": null
+      ]
     },
     "nanazip": {
       "id": "nanazip",
@@ -3594,8 +3464,7 @@
           "route": "r2",
           "target": "nanazip-bfsu"
         }
-      ],
-      "note": null
+      ]
     },
     "bandizip": {
       "id": "bandizip",
@@ -3638,8 +3507,7 @@
           "route": "r2",
           "target": "bandizip-d-v6-portable"
         }
-      ],
-      "note": null
+      ]
     },
     "fastcopy": {
       "id": "fastcopy",
@@ -3661,8 +3529,7 @@
           "route": "mirror",
           "target": "fastcopy"
         }
-      ],
-      "note": null
+      ]
     },
     "choeazycopy": {
       "id": "choeazycopy",
@@ -3684,8 +3551,7 @@
           "route": "mirror",
           "target": "choeazycopy"
         }
-      ],
-      "note": null
+      ]
     },
     "freefilesync": {
       "id": "freefilesync",
@@ -3700,8 +3566,7 @@
           "route": "r2",
           "target": "freefilesync"
         }
-      ],
-      "note": null
+      ]
     },
     "softcnkiller": {
       "id": "softcnkiller",
@@ -3716,8 +3581,7 @@
           "route": "r2",
           "target": "softcnkiller"
         }
-      ],
-      "note": null
+      ]
     },
     "speedtest": {
       "id": "speedtest",
@@ -3732,8 +3596,7 @@
           "route": "r2",
           "target": "speedtest"
         }
-      ],
-      "note": null
+      ]
     },
     "speedtest-cn": {
       "id": "speedtest-cn",
@@ -3748,8 +3611,7 @@
           "route": "r2",
           "target": "speedtest-cn"
         }
-      ],
-      "note": null
+      ]
     },
     "powertoys": {
       "id": "powertoys",
@@ -3771,8 +3633,7 @@
           "route": "r2",
           "target": "powertoys-bfsu"
         }
-      ],
-      "note": null
+      ]
     },
     "autoruns": {
       "id": "autoruns",
@@ -3787,8 +3648,7 @@
           "route": "r2",
           "target": "autoruns"
         }
-      ],
-      "note": null
+      ]
     },
     "eartrumpet": {
       "id": "eartrumpet",
@@ -3810,8 +3670,7 @@
           "route": "r2",
           "target": "eartrumpet-msstore"
         }
-      ],
-      "note": null
+      ]
     },
     "quicklook": {
       "id": "quicklook",
@@ -3826,8 +3685,7 @@
           "route": "r2",
           "target": "quicklook-msstore"
         }
-      ],
-      "note": null
+      ]
     },
     "winaero-tweaker": {
       "id": "winaero-tweaker",
@@ -3842,8 +3700,7 @@
           "route": "r2",
           "target": "winaero-tweaker"
         }
-      ],
-      "note": null
+      ]
     },
     "utools": {
       "id": "utools",
@@ -3858,8 +3715,7 @@
           "route": "r2",
           "target": "utools"
         }
-      ],
-      "note": null
+      ]
     },
     "autosizer": {
       "id": "autosizer",
@@ -3874,8 +3730,7 @@
           "route": "r2",
           "target": "autosizer"
         }
-      ],
-      "note": null
+      ]
     },
     "guide-xtu": {
       "id": "guide-xtu",
@@ -3890,8 +3745,7 @@
           "route": "r2",
           "target": "guide-xtu-1"
         }
-      ],
-      "note": null
+      ]
     },
     "guide-amd-ryzen-master": {
       "id": "guide-amd-ryzen-master",
@@ -3906,8 +3760,7 @@
           "route": "r2",
           "target": "guide-amd-ryzen-master-1"
         }
-      ],
-      "note": null
+      ]
     },
     "guide-ctr": {
       "id": "guide-ctr",
@@ -3936,8 +3789,7 @@
           "route": "r2",
           "target": "guide-ctr-3"
         }
-      ],
-      "note": null
+      ]
     },
     "guide-ryzen-controller": {
       "id": "guide-ryzen-controller",
@@ -3952,8 +3804,7 @@
           "route": "r2",
           "target": "guide-ryzen-controller-1"
         }
-      ],
-      "note": null
+      ]
     },
     "guide-cpu-burning": {
       "id": "guide-cpu-burning",
@@ -3968,8 +3819,7 @@
           "route": "r2",
           "target": "guide-cpu-burning-1"
         }
-      ],
-      "note": null
+      ]
     },
     "guide-mem-overclock": {
       "id": "guide-mem-overclock",
@@ -3991,8 +3841,7 @@
           "route": "r2",
           "target": "guide-mem-overclock-2"
         }
-      ],
-      "note": null
+      ]
     },
     "drv": {
       "id": "drv",
@@ -4105,8 +3954,7 @@
           "route": "r2",
           "target": "drv-onda"
         }
-      ],
-      "note": null
+      ]
     },
     "doc-1": {
       "id": "doc-1",
@@ -4128,8 +3976,7 @@
           "route": "r2",
           "target": "doc-1-2"
         }
-      ],
-      "note": "</body>\n</html>"
+      ]
     }
   }
 }

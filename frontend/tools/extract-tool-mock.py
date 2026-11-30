@@ -367,6 +367,7 @@ def main(argv: list[str]) -> int:
 
     tools_payload = json.loads((FRONTEND / "mock/plain.json").read_text(encoding="utf-8"))["tools"]
     for tid, tool in tools_payload.items():
+        tool.pop("note", None)
         if tid in no_icon:
             tool["noIcon"] = True
         if tid in tool_icons:
@@ -384,14 +385,13 @@ def main(argv: list[str]) -> int:
 
     payload = {
         "board": board,
+        "views": views,
         "tools": tools_payload,
+        "toolGroups": tool_groups,
+        "categoryMembers": category_members,
+        "categoryTitles": category_titles,
         "all": all_map,
         "sides": sides,
-        "hero": left,
-        "rows": groups,
-        "categories": categories,
-        "views": views,
-        "toolGroups": tool_groups,
         "categoryMembers": category_members,
         "categoryTitles": category_titles,
     }
