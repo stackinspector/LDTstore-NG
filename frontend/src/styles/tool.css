@@ -9,7 +9,9 @@
 :root {
   color-scheme: dark;
 
-  --u: clamp(56px, calc(10vw - 9px), 128px);
+  /* tile unit: bounded by width AND by height, so a board that fits a screen
+     never produces a scrollbar (4 rows + titles + footer + paddings ≈ 300px) */
+  --u: clamp(56px, min(calc(10vw - 9px), calc((100vh - 300px) / 4)), 128px);
   --gap: 8px;
   --col-gap: 16px;
   --wallpaper: none;

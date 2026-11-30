@@ -1,7 +1,7 @@
 {
   "nodeModulesDir": "none",
   "tasks": {
-    "build": "deno run --allow-read --allow-write --allow-env --allow-run build.tsx",
+    "build": "deno check src build.tsx && deno run --allow-read --allow-write --allow-env --allow-run build.tsx",
     "dev": "deno run --allow-read --allow-write --allow-env --allow-run --allow-net --watch=src,mock,build.tsx,dev.tsx dev.tsx",
     "check": "deno check src build.tsx dev.tsx serve.tsx",
     "lint": "deno lint src build.tsx dev.tsx",
@@ -19,7 +19,9 @@
       "dom.asynciterable",
       "deno.ns"
     ],
-    "strict": true
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
   },
   "imports": {
     "preact": "npm:preact@11.2.0",

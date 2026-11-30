@@ -28,20 +28,6 @@ const TABS: Tab[] = ["tool", "link"];
 /** Coloured 128×128 icons live under a separate path from the white tile icons. */
 const toolIcon = (id: string) => `//s0.ldt.pc.wiki/image/icon-tool/${id}.webp`;
 
-/** Home glyph from the legacy sprite (`fragment/icon.svg.html`). */
-const HOME_PATH =
-  "M32 18.451l-16-12.42-16 12.42v-5.064l16-12.42 16 12.42zM28 18v12h-8v-8h-8v8h-8v-12l12-9z";
-
-/** Gear, drawn to match the weight of the legacy top-right icons. */
-const GEAR_PATH =
-  "M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46" +
-  "c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4" +
-  "c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46" +
-  "c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64" +
-  "l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42" +
-  "l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65z" +
-  "M12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z";
-
 function ToolPlate(props: { tool: Tool }) {
   const src = props.tool.icon ?? toolIcon(props.tool.id);
   return (

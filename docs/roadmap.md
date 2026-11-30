@@ -83,6 +83,8 @@
 | 图标覆盖 | 遵循 handlist 的 `icon` 字段（如 `guide-*` 复用 `pctool` 的图标），修掉教程组图片 404 |
 | 分类外链 | `返回主站` 等条目按 `<a href>` 渲染，新标签页打开 `//ldt.pc.wiki/` |
 | 竖屏 | 侧边留白 28px、列间距 34px，分组之间不再贴在一起 |
+| 磁贴基准尺寸 | `--u` 同时受宽高约束（`min(10vw-9px, (100vh-300px)/4)`，上限 128px），保证"一屏放得下就不出滚动条" |
+| 类型检查 | `deno.json` 打开 `noUnusedLocals` / `noUnusedParameters`；`deno task build` 先跑 `deno check` 再构建（`deno run`/`deno bundle` 本身不做类型检查） |
 | 顶栏 | 「主页 / 分类」，搜索图标、设置齿轮、返回首页（旧 `icon-home`） |
 | 侧栏文本 | `data/tool/sides.handlist`（说明）与 `data/public/sides.handlist`（关于本站）渲染为侧栏 |
 | 页脚 | 版权（@CarrotGeball / Berylsoft）+ 关于本站 / 站点说明 + ICP（按 hostname 运行时填充，同旧 `icpreg.ts`） |
