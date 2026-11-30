@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import type { CategoryTab, Side, Tile, TileLike, Tool, ToolRuntime } from "../types.ts";
 import { Markdown, MarkdownInline } from "../components/Markdown.tsx";
 import { Icon } from "../components/Sprite.tsx";
+import type { Icp } from "../pages/tool.tsx";
 import { hue, layoutBoard } from "../lib/board.ts";
 
 type View = "tiles" | "all";
@@ -274,8 +275,8 @@ function ToolRow(props: { tool: Tool; open: boolean; onToggle: () => void }) {
   );
 }
 
-export function ToolApp(props: { content: ToolRuntime }) {
-  const { content } = props;
+export function ToolApp(props: { content: ToolRuntime; icp: Icp | null }) {
+  const { content, icp } = props;
   const [view, setView] = useState<View>("tiles");
   const [tab, setTab] = useState<Tab>("tool");
   const [query, setQuery] = useState("");
@@ -294,25 +295,6 @@ export function ToolApp(props: { content: ToolRuntime }) {
   useEffect(() => {
     document.documentElement.toggleAttribute("data-internal", internal);
   }, [internal]);
-
-  // The ICP record depends on the domain, so it is filled in at runtime, exactly
-  // like the legacy `icpreg.ts` fragment did.
-  useEffect(() => {
-    const host = location.hostname;
-    const record = host.endsWith("ldtstore.com.cn")
-      ? "鲁ICP备2021014114号"
-      : host.endsWith("pc.wiki")
-      ? "鲁ICP备2023022036号"
-      : null;
-    const mount = document.getElementById("icpreg");
-    const dot = document.getElementById("icp-dot");
-    if (mount && record) {
-      mount.textContent = record;
-      mount.setAttribute("href", "https://beian.miit.gov.cn/");
-      mount.removeAttribute("hidden");
-      dot?.removeAttribute("hidden");
-    }
-  }, []);
 
   // Markdown renders copy buttons as `[data-copy]`; one delegated listener
   // replaces the legacy `onclick="copy('…')"` handlers.
@@ -460,8 +442,14 @@ export function ToolApp(props: { content: ToolRuntime }) {
         <button class="linklike" type="button" onClick={() => openSide("ldtools-about")}>
           LDTools站点说明
         </button>
-        <span class="footer-sep" id="icp-dot" hidden>·</span>
-        <a id="icpreg" hidden target="_blank" rel="noopener"></a>
+        {icp
+          ? (
+            <>
+              <span class="footer-sep">·</span>
+              <a href={icp.href} target="_blank" rel="noopener">{icp.text}</a>
+            </>
+          )
+          : null}
       </footer>
 
       <div class="scrim" data-open={sheet ? "" : undefined} onClick={() => setSheet(null)} />

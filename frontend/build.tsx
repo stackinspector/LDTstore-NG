@@ -8,12 +8,25 @@
 import { renderToString } from "preact-render-to-string";
 import { PlainPage } from "./src/pages/plain.tsx";
 import { ToolPage } from "./src/pages/tool.tsx";
+import type { Icp } from "./src/pages/tool.tsx";
 import type { Content, PagePlain, PageTool, ToolRuntime } from "./src/types.ts";
 
 const root = new URL("./", import.meta.url);
 const encoder = new TextEncoder();
 
 const doc = (html: string) => "<!DOCTYPE html>\n" + html + "\n";
+
+/**
+ * Registration records. The 备案号 must be present in the served HTML — a
+ * regulator's scanner does not run JavaScript, and on the legacy domain an
+ * ICP injected by JS nearly cost the registration. So each page is emitted twice:
+ * with the record baked in, and without it (for hosts that need none).
+ */
+const ICP: Record<string, Icp> = {
+  "pc.wiki": { text: "鲁ICP备2023022036号", href: "https://beian.miit.gov.cn/" },
+  "ldtstore.com.cn": { text: "鲁ICP备2021014114号", href: "https://beian.miit.gov.cn/" },
+};
+const REGISTRY = "pc.wiki";
 
 /**
  * Conservative CSS minifier — a stopgap.
@@ -95,10 +108,26 @@ export async function build(): Promise<Map<string, Bytes>> {
   const pageTool: PageTool = JSON.parse(await text("mock/page.tool.json"));
   const runtime: ToolRuntime = { ...content, ...pageTool };
   const toolCss = minifyCss(await text("src/styles/tool.css"));
-  files.set(
-    "tool/index.html",
-    encoder.encode(doc(renderToString(<ToolPage content={runtime} css={toolCss} />))),
-  );
+
+  // CSS is a shared, cacheable file (the builder will hash the name later).
+  files.set("assets/tool.css", encoder.encode(toolCss));
+
+  const variants: { suffix: string; icp: Icp | null }[] = [
+    { suffix: "", icp: ICP[REGISTRY] ?? null },
+    { suffix: "-noreg", icp: null },
+  ];
+  for (const variant of variants) {
+    files.set(
+      `tool/index${variant.suffix}.html`,
+      encoder.encode(
+        doc(
+          renderToString(
+            <ToolPage content={runtime} icp={variant.icp} cssHref="/assets/tool.css" />,
+          ),
+        ),
+      ),
+    );
+  }
 
   // The island fetches this at runtime instead of parsing an inlined <script>
   // blob, which also removes any need for `</script>`-safe escaping.
