@@ -172,18 +172,26 @@ export async function build(): Promise<Map<string, Bytes>> {
   return files;
 }
 
-if (import.meta.main) {
-  const outDir = new URL("../build/dist/", root);
+/** Where `buildToDisk` writes; also what the dev server serves. */
+export const DIST = new URL("../build/dist/", root);
+
+/** Build once and write the result to `build/dist/`. */
+export async function buildToDisk(): Promise<Map<string, Bytes>> {
   console.log(`  ir ${irDir()}`);
-  await Deno.remove(outDir, { recursive: true }).catch(() => {});
+  await Deno.remove(DIST, { recursive: true }).catch(() => {});
   const files = await build();
   let total = 0;
   for (const [path, bytes] of [...files].sort(([a], [b]) => a.localeCompare(b))) {
-    const dest = new URL(path, outDir);
+    const dest = new URL(path, DIST);
     await Deno.mkdir(new URL(".", dest), { recursive: true });
     await Deno.writeFile(dest, bytes);
     total += bytes.byteLength;
     console.log(`  ${path.padEnd(18)} ${(bytes.byteLength / 1024).toFixed(0)} KiB`);
   }
   console.log(`${files.size} files, ${(total / 1024).toFixed(0)} KiB -> build/dist/`);
+  return files;
+}
+
+if (import.meta.main) {
+  await buildToDisk();
 }

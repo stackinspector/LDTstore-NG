@@ -99,7 +99,7 @@
 | 页脚 | 版权（@CarrotGeball / Berylsoft）+ 关于本站 / 站点说明 + ICP（按 hostname 运行时填充，同旧 `icpreg.ts`） |
 | 首页按钮 | 顶栏右上角，旧 `icon-home` 图形，新标签页打开 `//ldt.pc.wiki/` |
 | 构建 | CSS 在构建期压缩（**临时**自研保守压缩器：只去注释与空白；正式方案交给 Rust builder 用 lightningcss）；favicon 使用 CDN 的 64/512 png |
-| 预览 | `deno task serve` 起 HTTP；**`file://` 打开构建产物不会执行 ES module island** |
+| 预览 | 只有 `deno task dev`：构建到 `build/dist/` 并起 HTTP（`--watch` 自动重建），`/` 是全部页面的索引；**`file://` 打开构建产物不会执行 island** |
 | plain 页降级 | 三个开关的 `<input>` 与 `<label>` 成对出现在 `<body>` 开头，去掉 CSS 仍是可读文档 |
 | 内部名称 | 图形页默认隐藏，设置菜单里开启（`html[data-internal]`）；plain 页保留开关且默认显示（供手工拼链接） |
 | plain 开关 | 纯 CSS，用兄弟选择器 + 自绘复选框，不依赖 `:has()`，也不受系统配色影响 |
