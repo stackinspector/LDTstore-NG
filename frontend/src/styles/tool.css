@@ -231,10 +231,6 @@ a {
   width: calc(var(--u) * var(--col-units) + var(--gap) * (var(--col-units) - 1));
 }
 
-.group-title.ghost {
-  visibility: hidden;
-}
-
 .group-title {
   margin: 0 0 8px;
   font-size: 12px;

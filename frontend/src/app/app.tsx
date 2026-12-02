@@ -131,16 +131,7 @@ function Board(props: { content: AppRuntime; onOpen: (item: TileLike) => void })
         <div class="column">
           {column.groups.map((group) => (
             <section class="group">
-              {group.title
-                ? (
-                  <h2
-                    class={group.continued ? "group-title ghost" : "group-title"}
-                    aria-hidden={group.continued}
-                  >
-                    {group.title}
-                  </h2>
-                )
-                : null}
+              {group.title ? <h2 class="group-title">{group.title}</h2> : null}
               <div class="grid">
                 {group.cells.map((cell) => (
                   <TileCard

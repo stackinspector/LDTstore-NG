@@ -27,7 +27,7 @@ export function AppPage(props: AppPageProps) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="dark" />
         <meta name="referrer" content="never" />
-        <title>{props.content.page.title} - LaodiTeachTips</title>
+        <title>{props.content.page.title}</title>
         <link rel="icon" type="image/png" href="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" />
         <link rel="shortcut icon" href="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" />
         <link rel="apple-touch-icon" href="//s0.ldt.pc.wiki/image/shared/laodi-512px.png" />

@@ -77,7 +77,7 @@
 | 富文本 | Markdown 子集；复制按钮写成 `[📋](copy:…)`，渲染成 `<button data-copy>`，无 JS 时降级为文本 |
 | 多页面共用一套 JS | `assets/app.js` 同时服务 LDTools 与 LDTstore 首页，只有 `data/{tool,home}.json` 不同；`content.kind` 决定外壳（顶栏/分类/搜索只在 tool 出现） |
 | LDTstore 首页 | 与 LDTools 完全同一套布局规则：**一个分组「首页」**、11 块磁贴（large 4 / wide 5 / small 2）、4 格宽一列（横屏两列，竖屏顺次）；页头只有图标 + `LaodiTeachTips`，没有分类/搜索 |
-| 磁贴板对齐 | 严格向上对齐（设计稿如此），不做竖直居中；两列内容顶端齐平，放不下时自然滚动 |
+| 磁贴板对齐 | 严格向上对齐（设计稿如此），不做竖直居中；跨列分组的后续段不带标题，与上一列标题齐平 |
 | 分组跨列 | 组从新行开始；一列装不下时折到下一列，标题只跟随第一段（首页只有一个分组，因此标题只出现一次） |
 | 侧栏磁贴 | 灰色 3 格宽矩阵，磁贴保留 `small/wide` 尺寸并按首次适配堆叠（与旧版侧栏一致） |
 | 首页数据 | `data/home/major.handlist` 改为"每项一列、`tile` 即尺寸"的新格式；`sides.handlist` 的尺寸同步为 small/wide |

@@ -107,7 +107,7 @@ def main() -> int:
 
     payload = {
         "kind": "home",
-        "page": {"title": "LDTstore", "brand": "LaodiTeachTips"},
+        "page": {"title": "LaodiTeachTips", "brand": "LaodiTeachTips"},
         "layout": {"column_width": 4},
         "board": board,
         "sides": sides,
