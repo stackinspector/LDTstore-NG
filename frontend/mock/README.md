@@ -97,6 +97,9 @@ snapshot/…/tool/{plain,index}.html     旧站产物（黄金快照）
 }
 ```
 
+`board` 的组顺序、磁贴顺序和尺寸来自 `data/tool/major.handlist`（`tile:` 取 `small|wide|large`），
+分列由前端 `src/lib/board.ts` 计算。
+
 `action.kind`：`tool` → `lists["group:<target>"]`；`category` → `lists["category:<target>"]`；
 `side` → `sides[target]`；`none` → 置灰；有 `href` 时直接跳转、忽略 action。
 

@@ -87,6 +87,7 @@
 | 图标覆盖 | 遵循 handlist 的 `icon` 字段（如 `guide-*` 复用 `pctool` 的图标），修掉教程组图片 404 |
 | 分类外链 | `返回主站` 等条目按 `<a href>` 渲染，新标签页打开 `//ldt.pc.wiki/` |
 | 竖屏 | 侧边留白 28px、列间距 34px，分组之间不再贴在一起 |
+| 磁贴板 | 顺序、分组、每块尺寸（`tile: small\|wide\|large`）只写在 `data/tool/major.handlist`；构建按"一列 4 行、组不跨列"自动分列，mock 生成器不再有硬编码表 |
 | 磁贴基准尺寸 | `--u` 同时受宽高约束（`min(10vw-9px, (100vh-300px)/4)`，上限 128px），保证"一屏放得下就不出滚动条" |
 | 类型检查 | `deno.json` 打开 `noUnusedLocals` / `noUnusedParameters`；`deno task build` 先跑 `deno check` 再构建（`deno run`/`deno bundle` 本身不做类型检查） |
 | 顶栏 | 「主页 / 分类」，搜索图标、设置齿轮、返回首页（旧 `icon-home`） |

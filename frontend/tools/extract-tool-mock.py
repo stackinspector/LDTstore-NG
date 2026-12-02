@@ -13,11 +13,13 @@ from __future__ import annotations
 import json
 import re
 import sys
+import handlist_min
 from html.parser import HTMLParser
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FRONTEND = HERE.parent
+BASE = FRONTEND.parent
 DEFAULT_INPUT = FRONTEND.parents[1] / "snapshot/prod/tool/index.html"
 RAW = FRONTEND / "../build/raw"
 DEFAULT_OUTPUT = RAW / "tool.json"
@@ -90,22 +92,6 @@ def action_of(node: Node) -> dict:
     return {"kind": "none"}
 
 
-def tile_of(node: Node) -> dict:
-    classes = node.classes
-    size = classes[1] if len(classes) > 1 else "s2"
-    img = node.find("img")
-    heading = next((node.find(t) for t in ("h1", "h2", "h3", "h4", "h5") if node.find(t)), None)
-    parent_link = node.attrs.get("href")
-    return {
-        "id": (img.attrs.get("alt") if img else None) or (heading.text() if heading else ""),
-        "title": heading.text() if heading else "",
-        "icon": img.attrs.get("src") if img else None,
-        "size": size,
-        "href": parent_link,
-        "action": action_of(node),
-    }
-
-
 def main(argv: list[str]) -> int:
     source = Path(argv[0]) if argv else DEFAULT_INPUT
     output = Path(argv[1]) if len(argv) > 1 else DEFAULT_OUTPUT
@@ -130,69 +116,6 @@ def main(argv: list[str]) -> int:
                     return found
         return None
 
-    def tiles_of(container: Node) -> list[dict]:
-        return [tile_of(n) for n in container.find_all("div") if "tile" in n.classes]
-
-    def link_href(node: Node) -> str | None:
-        parent = None
-        for candidate in root.find_all("a"):
-            if node in candidate.children:
-                parent = candidate
-                break
-        return parent.attrs.get("href") if parent else None
-
-    vertical = find_class(root, "tile-grid-vertical")
-    middle = find_class(root, "tile-grid-middle")
-    assert vertical and middle
-
-    parents: dict[int, Node] = {}
-
-    def index_parents(node: Node) -> None:
-        for child in node.children:
-            if isinstance(child, Node):
-                parents[id(child)] = node
-                index_parents(child)
-
-    index_parents(root)
-
-    def inside(node: Node, ancestor: Node) -> bool:
-        current = parents.get(id(node))
-        while current is not None:
-            if current is ancestor:
-                return True
-            current = parents.get(id(current))
-        return False
-
-    left = []
-    for node in vertical.find_all("div"):
-        if "tile" in node.classes:
-            tile = tile_of(node)
-            tile["href"] = link_href(node)
-            left.append(tile)
-
-    groups = []
-    current = None
-    for child in middle.children:
-        if not isinstance(child, Node):
-            continue
-        if "title" in child.classes:
-            current = {"title": child.text(), "tiles": []}
-            groups.append(current)
-        elif "tile" in child.classes and current is not None:
-            tile = tile_of(child)
-            tile["href"] = link_href(child)
-            current["tiles"].append(tile)
-
-    # the remaining tiles are direct children of the <template>
-    loose = []
-    for node in root.find_all("div"):
-        if "tile" not in node.classes:
-            continue
-        if inside(node, vertical) or inside(node, middle):
-            continue
-        tile = tile_of(node)
-        tile["href"] = link_href(node)
-        loose.append(tile)
 
     # category membership, so a `category` tile can open the right list
     data = re.search(r"window\.__DATA__=(\{.*?\})</script>", html, re.S)
@@ -268,52 +191,37 @@ def main(argv: list[str]) -> int:
         "link": {"title": "站内菜单", "groups": parse_tab("link-list")},
     }
 
-    # The legacy grid let nine tiles flow after the middle column.  Eight of them
-    # are category shortcuts; `other-tool` actually belongs to the "工具下载"
-    # group whose title was emitted without any tile of its own.
-    download = [t for t in loose if t["action"].get("target") == "other-tool"]
-    categories = [t for t in loose if t["action"].get("target") != "other-tool"]
-    for group in groups:
-        if group["title"] == "工具下载":
-            group["tiles"].extend(download)
-    groups = [g for g in groups if g["tiles"]]
-
-
-    # The board is specified by the design slide (演示文稿1.pptx): four groups of
-    # tiles with an explicit size per tile. Coordinates in that slide (1.16in
-    # unit, 0.16in gutter) map 1:1 onto "small" (1x1), "wide" (2x1), "large" (2x2).
-    board_spec = [
-        ("关于", [
-            ("PCWiki Beta", "large"),
-            ("测试文档", "wide"),
-            ("简洁版", "large"),
-            ("站点说明、赞助", "wide"),
-        ]),
-        ("工具集合", [
-            ("图吧工具箱", "small"), ("卡吧工具箱", "small"),
-            ("Dism++", "small"), ("工具站推荐", "small"),
-        ]),
-        ("站点链接", [
-            ("系统镜像", "small"), ("官网驱动", "small"),
-            ("天梯图与数据", "small"), ("教程集合", "small"),
-        ]),
-        ("工具下载", [
-            ("配置检测", "wide"), ("CPU工具", "small"), ("内存工具", "small"),
-            ("显卡工具", "small"), ("硬盘工具", "small"), ("系统安装", "small"),
-            ("稳定性测试", "small"), ("外设工具", "small"), ("其他工具", "small"),
-        ]),
-    ]
-
-    by_title = {t["title"]: t for t in [*left, *(tt for g in groups for tt in g["tiles"]), *categories]}
+    # The tile board is authored in data/tool/major.handlist: group order, tile
+    # order and each tile's size (`tile: small|wide|large`) all come from there.
     board = []
-    for group_title, entries in board_spec:
+    for group in handlist_min.load(BASE / "data/tool/major.handlist"):
         tiles = []
-        for tile_title, size in entries:
-            tile = dict(by_title[tile_title])
-            tile["size"] = size
-            tiles.append(tile)
-        board.append({"title": group_title, "tiles": tiles})
-
+        for item in group["tiles"]:
+            name = item.get("name")
+            action = item["action"]
+            href = None
+            if action == "r":
+                href = f"//r.ldt.pc.wiki/r/{name}/"
+                resolved = {"kind": "none"}
+            elif action == "path":
+                href = item["path"]
+                resolved = {"kind": "none"}
+            elif action == "side":
+                resolved = {"kind": "side", "target": name}
+            elif action in ("tool", "category"):
+                resolved = {"kind": action, "target": name}
+            else:
+                raise SystemExit(f"unknown tile action {action!r}: {item['title']}")
+            icon = item.get("icon", name)
+            tiles.append({
+                "id": item["title"],
+                "title": item["title"],
+                "icon": f"//s0.ldt.pc.wiki/image/icon/{icon}.webp",
+                "size": item["tile"],
+                "href": href,
+                "action": resolved,
+            })
+        board.append({"title": group["title"], "tiles": tiles})
 
     # ---- everything below feeds the tool list, the side panels and search ----
 
@@ -401,8 +309,8 @@ def main(argv: list[str]) -> int:
 
     print(f"wrote {output}")
     print(
-        f"  hero={len(left)} groups={[ (g['title'], len(g['tiles'])) for g in groups ]} "
-        f"categories={len(categories)} views=tool:{len(views['tool']['groups'])} "
+        f"  board={[ (g['title'], len(g['tiles'])) for g in board ]} "
+        f"views=tool:{len(views['tool']['groups'])} "
         f"link:{len(views['link']['groups'])}"
     )
     return 0
