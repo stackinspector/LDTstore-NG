@@ -3624,83 +3624,8 @@
     }
    ],
    "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv.webp",
-   "tiles": [
-    {
-     "href": "//r.ldt.pc.wiki/r2/drv-intel/",
-     "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-intel.webp",
-     "title": "英特尔"
-    },
-    {
-     "href": "//r.ldt.pc.wiki/r2/drv-amd/",
-     "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-amd.webp",
-     "title": "AMD"
-    },
-    {
-     "href": "//r.ldt.pc.wiki/r2/drv-nvidia-new/",
-     "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-nvidia-new.webp",
-     "title": "英伟达（新）"
-    },
-    {
-     "href": "//r.ldt.pc.wiki/r2/drv-nvidia-old/",
-     "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-nvidia-old.webp",
-     "title": "英伟达（旧）"
-    },
-    {
-     "href": "//r.ldt.pc.wiki/r2/drv-asus/",
-     "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-asus.webp",
-     "title": "华硕"
-    },
-    {
-     "href": "//r.ldt.pc.wiki/r2/drv-msi/",
-     "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-msi.webp",
-     "title": "微星"
-    },
-    {
-     "href": "//r.ldt.pc.wiki/r2/drv-asrock/",
-     "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-asrock.webp",
-     "title": "华擎"
-    },
-    {
-     "href": "//r.ldt.pc.wiki/r2/drv-maxsun/",
-     "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-maxsun.webp",
-     "title": "铭瑄"
-    },
-    {
-     "href": "//r.ldt.pc.wiki/r2/drv-biostar/",
-     "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-biostar.webp",
-     "title": "映泰"
-    },
-    {
-     "href": "//r.ldt.pc.wiki/r2/drv-gigabyte/",
-     "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-gigabyte.webp",
-     "title": "寄嘉"
-    },
-    {
-     "href": "//r.ldt.pc.wiki/r2/drv-colorful/",
-     "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-colorful.webp",
-     "title": "七彩虹"
-    },
-    {
-     "href": "//r.ldt.pc.wiki/r2/drv-galaxy/",
-     "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-galaxy.webp",
-     "title": "影驰"
-    },
-    {
-     "href": "//r.ldt.pc.wiki/r2/drv-soyo/",
-     "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-soyo.webp",
-     "title": "梅捷"
-    },
-    {
-     "href": "//r.ldt.pc.wiki/r2/drv-shengqi/",
-     "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-shengqi.webp",
-     "title": "圣旗"
-    },
-    {
-     "href": "//r.ldt.pc.wiki/r2/drv-onda/",
-     "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv-onda.webp",
-     "title": "昂达"
-    }
-   ]
+   "link_layout": "tiles",
+   "tile_icon_type": "tool"
   },
   "doc-1": {
    "id": "doc-1",

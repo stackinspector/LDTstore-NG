@@ -26,13 +26,6 @@ export interface Link {
   target: string;
 }
 
-/** A tile in a tool's `websites_tile` matrix. */
-export interface ToolTile {
-  href: string;
-  title: string;
-  icon: string | null;
-}
-
 export interface Tool {
   id: string;
   title: string;
@@ -43,8 +36,10 @@ export interface Tool {
   icon?: string;
   /** `no_icon`: render the row without an icon plate. */
   no_icon?: boolean;
-  /** `websites_tile`: a 3-column tile matrix inside the detail. */
-  tiles?: ToolTile[];
+  /** Render the link list as a 3-column tile matrix (`templated_tiles`). */
+  link_layout?: "tiles";
+  /** `icon_type: tool` — matrix icons live under `icon-tool/`, not `icon/`. */
+  tile_icon_type?: "tool";
 }
 
 export type ListKind = "group" | "category";

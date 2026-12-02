@@ -73,8 +73,8 @@ def side_of(entry: dict) -> dict:
     tiles = []
     if entry.get("tiles"):
         tiles = [tile_of(item) for item in entry["tiles"]]
-    if entry.get("templated"):
-        templated = entry["templated"]
+    if entry.get("templated_tiles"):
+        templated = entry["templated_tiles"]
         template = templated["template"]
         for name in templated["tiles"]:
             item = {

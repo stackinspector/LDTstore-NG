@@ -243,10 +243,9 @@ def main(argv: list[str]) -> int:
             "text": text.group(2).strip() if text else "",
         }
 
-    # per-tool extras: whether it has an icon, and its websites_tile matrix
+    # per-tool extras: whether it has an icon
     no_icon: set[str] = set()
     tool_icons: dict[str, str] = {}
-    tile_links: dict[str, list[dict]] = {}
     for m in re.finditer(r'<template id="tool-([^"]+)">(.*?)</template>', html, re.S):
         tid, body = m.group(1), m.group(2)
         title_m = re.search(r'<div class="item-title">(.*?)</div>', body, re.S)
@@ -255,24 +254,25 @@ def main(argv: list[str]) -> int:
         icon_m = re.search(r'<div class="item-title">.*?<img src="([^"]+)"', body, re.S)
         if icon_m:
             tool_icons[tid] = icon_m.group(1)
-        tiles = [
-            {"href": t.group(1), "icon": t.group(2)}
-            for t in re.finditer(
-                r'<a target="_blank" class="tile-link" href="([^"]+)"><div class="tile[^"]*"><img src="([^"]+)"',
-                body,
-            )
-        ]
-        if tiles:
-            tile_links[tid] = tiles
 
-    # websites_tile carries the labels; the legacy markup has no text in these
-    # tiles. The data processor will read this from `tools.handlist`.
-    DRV_LABELS = [
-        "英特尔", "AMD", "英伟达（新）", "英伟达（旧）", "华硕", "微星", "华擎",
-        "铭瑄", "映泰", "寄嘉", "七彩虹", "影驰", "梅捷", "圣旗", "昂达",
-    ]
-    for tile, label in zip(tile_links.get("drv", []), DRV_LABELS, strict=False):
-        tile["title"] = label
+    # `templated_tiles`: the tool's links are rendered as a 3-column matrix.
+    # The authored list lives in data/tool/tools.handlist; only the template
+    # metadata is needed here (the links themselves come from the plain page).
+    templated: dict[str, dict] = {}
+    for group in handlist_min.load(BASE / "data/tool/tools.handlist"):
+        for item in group.get("list", []):
+            if not isinstance(item, dict):
+                continue
+            block = item.get("templated_tiles")
+            if not block:
+                continue
+            template = block["template"]
+            templated[item["name"]] = {
+                "icon_type": template.get("icon_type"),
+                "kind": template.get("kind", "websites"),
+                "size": template["tile"],
+                "tiles": block["tiles"],
+            }
 
     tools_payload = json.loads((RAW / "plain.json").read_text(encoding="utf-8"))["tools"]
     for tid, tool in tools_payload.items():
@@ -281,21 +281,12 @@ def main(argv: list[str]) -> int:
             tool["noIcon"] = True
         if tid in tool_icons:
             tool["icon"] = tool_icons[tid]
-        if tid in tile_links:
-            tiles = [
-                {"href": t["href"], "icon": t["icon"], "title": t.get("title", "")}
-                for t in tile_links[tid]
-            ]
-            tool["tiles"] = tiles
-            # the plain page flattens these tiles into ordinary links; drop the
-            # duplicates so the detail shows the matrix once
-            covered = {t["href"].rstrip("/").rsplit("/", 1)[-1] for t in tiles}
-            tool["links"] = [l for l in tool["links"] if l["target"] not in covered]
 
     payload = {
         "board": board,
         "views": views,
         "tools": tools_payload,
+        "templated": templated,
         "toolGroups": tool_groups,
         "categoryMembers": category_members,
         "categoryTitles": category_titles,

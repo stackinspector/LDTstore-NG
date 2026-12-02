@@ -147,11 +147,23 @@ def shape(plain: dict, tool: dict) -> tuple[dict, dict, dict]:
             record["icon"] = extra["icon"]
         if extra.get("noIcon"):
             record["no_icon"] = True
-        if extra.get("tiles"):
-            record["tiles"] = [
-                {"href": tile["href"], "icon": tile["icon"], "title": tile["title"]}
-                for tile in extra["tiles"]
-            ]
+        template = tool.get("templated", {}).get(tid)
+        if template:
+            # the link list is rendered as a tile matrix, sized by the template
+            record["link_layout"] = "tiles"
+            if template.get("icon_type") == "tool":
+                record["tile_icon_type"] = "tool"
+            if template.get("kind") == "downloads":
+                # downloads go through the mirror route and get the 💾 mark
+                record["links"] = [
+                    {
+                        **link,
+                        "icon": "download",
+                        "route": "mirror",
+                        "href": link["href"].replace("/r2/", "/mirror/"),
+                    }
+                    for link in record["links"]
+                ]
         tools[tid] = record
 
     content = {

@@ -9,6 +9,7 @@ anything else raises, so a misread can never slip into the fixtures silently.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 
@@ -75,7 +76,7 @@ class _Reader:
             if current is None or current[0] <= key_indent:
                 return None
             return self.block(current[0])
-        return raw_value
+        return re.sub(r"\s+#.*$", "", raw_value)
 
     def map(self, indent: int) -> dict:
         out: dict = {}

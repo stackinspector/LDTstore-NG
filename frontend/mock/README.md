@@ -50,7 +50,8 @@ snapshot/…/tool/{plain,index}.html     旧站产物（黄金快照）
                            "icon": "link", "route": "r2", "target": "cpuz" } ],
               "icon": "…/icon-tool/cpuz.webp",        // 可选，icon 覆盖
               "no_icon": true,                        // 可选，no_icon
-              "tiles": [ { "href": "…", "icon": "…", "title": "英特尔" } ] }   // 可选，websites_tile
+              "link_layout": "tiles",                 // 可选：链接以 3 列磁贴矩阵呈现
+              "tile_icon_type": "tool" }              //   图标取自 icon-tool/ 而非 icon/
   },
 
   "search": [ { "text": "CPU-Z", "tool": "cpuz" }, … ],    // 旧版「标题+关键词」索引
@@ -101,6 +102,10 @@ snapshot/…/tool/{plain,index}.html     旧站产物（黄金快照）
 
 `board` 的组顺序、磁贴顺序和尺寸来自 `data/tool/major.handlist`（`tile:` 取 `small|wide|large`），
 分列由前端 `src/lib/board.ts` 计算。
+
+`templated_tiles`（handlist）：`template` 给 `tile`/`action`/`icon_type`/`kind`，`tiles` 是
+"id 列表（无标题）"或"id→标题"。工具用它把**同一份 links** 渲染成磁贴矩阵（不再单独存一份 tiles）；
+侧栏用它生成 `side.tiles`（图标 `icon/`，标题可空）。`kind: downloads` 会把 route 换成 `mirror`、图标换成 💾。
 
 `action.kind`：`tool` → `lists["group:<target>"]`；`category` → `lists["category:<target>"]`；
 `side` → `sides[target]`；`none` → 置灰；有 `href` 时直接跳转、忽略 action。

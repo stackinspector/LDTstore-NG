@@ -267,19 +267,27 @@ function ToolDetail(props: { tool: Tool }) {
   return (
     <div class="tool-detail">
       {tool.description_md ? <Markdown md={tool.description_md} interactive /> : null}
-      {tool.tiles
+      {tool.link_layout === "tiles" && tool.links.length
         ? (
           <div class="link-tiles">
-            {tool.tiles.map((tile) => (
-              <a class="link-tile" href={tile.href} target="_blank" rel="noopener">
-                {tile.icon ? <img src={tile.icon} alt="" loading="lazy" /> : null}
-                <span>{tile.title}</span>
+            {tool.links.map((link) => (
+              <a class="link-tile" href={link.href} target="_blank" rel="noopener">
+                <img
+                  src={`//s0.ldt.pc.wiki/image/${
+                    tool.tile_icon_type === "tool" ? "icon-tool" : "icon"
+                  }/${link.target}.webp`}
+                  alt=""
+                  loading="lazy"
+                />
+                <span>
+                  <MarkdownInline md={link.label_md} interactive />
+                </span>
               </a>
             ))}
           </div>
         )
         : null}
-      {tool.links.length
+      {tool.link_layout !== "tiles" && tool.links.length
         ? (
           <ul class="tool-links">
             {tool.links.map((link) => (
