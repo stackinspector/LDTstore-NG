@@ -122,11 +122,10 @@ function SideTiles(props: { tiles: SideTile[] }) {
 }
 
 function Board(props: { content: AppRuntime; onOpen: (item: TileLike) => void }) {
-  const width = props.content.layout.column_width;
-  const columns = layoutBoard(props.content.board, width);
+  const columns = layoutBoard(props.content.board);
 
   return (
-    <div class="board" style={{ "--col-units": String(width) }}>
+    <div class="board">
       {columns.map((column) => (
         <div class="column">
           {column.groups.map((group) => (

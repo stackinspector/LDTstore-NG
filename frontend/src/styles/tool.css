@@ -14,8 +14,6 @@
   --u: clamp(56px, min(calc(10vw - 9px), calc((100vh - 300px) / 4)), 128px);
   --gap: 8px;
   --col-gap: 16px;
-  /* tile units per column */
-  --col-units: 4;
   --wallpaper: none;
 
   --fg: #ffffff;
@@ -228,7 +226,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  width: calc(var(--u) * var(--col-units) + var(--gap) * (var(--col-units) - 1));
+  width: calc(var(--u) * 4 + var(--gap) * 3);
 }
 
 .group-title {
@@ -242,7 +240,7 @@ a {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(var(--col-units), var(--u));
+  grid-template-columns: repeat(4, var(--u));
   grid-auto-rows: var(--u);
   gap: var(--gap);
 }
@@ -827,7 +825,7 @@ a {
 
 @media (max-width: 760px) {
   :root {
-    --u: calc((100vw - 56px - (var(--col-units) - 1) * var(--gap)) / var(--col-units));
+    --u: calc((100vw - 56px - 3 * var(--gap)) / 4);
     --col-gap: 30px;
   }
 

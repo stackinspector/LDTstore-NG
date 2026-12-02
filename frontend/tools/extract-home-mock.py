@@ -26,10 +26,7 @@ ICON = "//s0.ldt.pc.wiki/image/icon/{name}.webp"
 # The footer is page chrome rather than tile content; the processor will move it
 # into a page-level handlist once the page model exists.
 FOOTER = {
-    "copyright_md": (
-        "© 老弟一号工作室 [@CarrotGeball](//r.ldt.pc.wiki/r/poweredby-3) × "
-        "[Berylsoft](//r.ldt.pc.wiki/r/poweredby-1)"
-    ),
+    "copyright_md": "© 老弟一号工作室 × [Berylsoft](//r.ldt.pc.wiki/r/poweredby-1)",
     "links": [{"label_md": "关于本站/源代码", "side": "about"}],
 }
 
@@ -108,7 +105,6 @@ def main() -> int:
     payload = {
         "kind": "home",
         "page": {"title": "LaodiTeachTips", "brand": "LaodiTeachTips"},
-        "layout": {"column_width": 4},
         "board": board,
         "sides": sides,
         "footer": FOOTER,

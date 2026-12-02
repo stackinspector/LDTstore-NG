@@ -127,7 +127,6 @@ export interface CategoryTab {
 export interface PageTool {
   kind: "tool";
   page: AppPage;
-  layout: Layout;
   board: BoardGroup[];
   views: { tool: CategoryTab; link: CategoryTab };
   footer: Footer;
@@ -147,11 +146,6 @@ export interface AppPage {
   brand: string;
 }
 
-/** Column width in tile units; the board packs groups into these columns. */
-export interface Layout {
-  column_width: number;
-}
-
 export interface FooterLink {
   label_md: string;
   side: string;
@@ -166,7 +160,6 @@ export interface Footer {
 export interface PageHome {
   kind: "home";
   page: AppPage;
-  layout: Layout;
   board: BoardGroup[];
   sides: Record<string, Side>;
   footer: Footer;
@@ -180,9 +173,6 @@ export interface PagePlain {
 /** What the tool page island fetches at runtime. */
 export interface ToolRuntime extends Content, PageTool {
   kind: "tool";
-  page: AppPage;
-  layout: Layout;
-  footer: Footer;
 }
 
 /** Anything the shared island can render. */

@@ -243,6 +243,15 @@ def main(argv: list[str]) -> int:
             "text": text.group(2).strip() if text else "",
         }
 
+    # the "about" panel is authored in data/public/sides.handlist; take it from
+    # there so both pages show the same text
+    for entry in handlist_min.load(BASE / "data/public/sides.handlist"):
+        sides[entry["name"]] = {
+            "title": entry["title"],
+            "text": entry.get("text", ""),
+            "markdown": True,
+        }
+
     # per-tool extras: whether it has an icon
     no_icon: set[str] = set()
     tool_icons: dict[str, str] = {}

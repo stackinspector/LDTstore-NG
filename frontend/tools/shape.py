@@ -172,7 +172,12 @@ def shape(plain: dict, tool: dict) -> tuple[dict, dict, dict]:
         "tools": tools,
         "search": [{"text": text, "tool": tid} for text, tid in tool["all"].items()],
         "sides": {
-            sid: {"title": side["title"], "text_md": md(side["text"])}
+            sid: {
+                "title": side["title"],
+                # sides parsed from the legacy HTML are converted; sides that come
+                # from handlist are already Markdown
+                "text_md": side["text"] if side.get("markdown") else md(side["text"]),
+            }
             for sid, side in tool["sides"].items()
         },
     }
@@ -188,14 +193,10 @@ def shape(plain: dict, tool: dict) -> tuple[dict, dict, dict]:
     page_tool = {
         "kind": "tool",
         "page": {"title": "LDTools - LaodiTeachTips", "brand": "LDTools"},
-        "layout": {"column_width": 4},
         "board": tool["board"],
         "views": tool["views"],
         "footer": {
-            "copyright_md": (
-                "© 老弟一号工作室 [@CarrotGeball](//r.ldt.pc.wiki/r/poweredby-3) × "
-                "[Berylsoft](//r.ldt.pc.wiki/r/poweredby-1)"
-            ),
+            "copyright_md": "© 老弟一号工作室 × [Berylsoft](//r.ldt.pc.wiki/r/poweredby-1)",
             "links": [
                 {"label_md": "关于本站", "side": "about"},
                 {"label_md": "LDTools站点说明", "side": "ldtools-about"},
