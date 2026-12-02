@@ -1,26 +1,37 @@
 /**
- * The interactive part of the tool page.
+ * The interactive part shared by the LDTools tool page and the LDTstore home
+ * page: one bundle, two data payloads. `content.kind` selects the chrome — the
+ * tool page has the tab bar, search and the settings gear, the home page is just
+ * the board plus side panels.
  *
  * Rendered twice with the same props: by `renderToString` at build time and by
- * `hydrate` in the browser (the page embeds its data as JSON for that reason).
+ * `hydrate` in the browser (the island fetches the same JSON).
  *
  * Vocabulary: a tile whose action is `tool` opens a **group** (a list of tools),
- * `category` opens a **category** (another list), `side` opens a **text panel**
- * (说明 / 关于本站), and a **tool** is the leaf. A tool's detail expands *in
+ * `category` opens a **category** (another list), `side` opens a **panel**
+ * (text and/or tiles), and a **tool** is the leaf. A tool's detail expands *in
  * place* inside the list, as in the legacy page.
  */
 import { useEffect, useRef, useState } from "preact/hooks";
-import type { CategoryTab, Side, Tile, TileLike, Tool, ToolRuntime } from "../types.ts";
+import type {
+  AppRuntime,
+  CategoryTab,
+  Icp,
+  Side,
+  SideTile,
+  Tile,
+  TileLike,
+  Tool,
+} from "../types.ts";
 import { Markdown, MarkdownInline } from "../components/Markdown.tsx";
 import { Icon } from "../components/Sprite.tsx";
-import type { Icp } from "../pages/tool.tsx";
-import { hue, layoutBoard } from "../lib/board.ts";
+import { hue, layoutBoard, packGroup } from "../lib/board.ts";
 
 type View = "tiles" | "all";
 type Tab = "tool" | "link";
 type Sheet =
   | { kind: "tools"; title: string; ids: string[] }
-  | { kind: "side"; title: string; text: string }
+  | { kind: "side"; side: Side }
   | { kind: "search" }
   | null;
 
@@ -70,16 +81,42 @@ function TileCard(
   );
 }
 
-function Board(props: { content: ToolRuntime; onOpen: (item: TileLike) => void }) {
-  const columns = layoutBoard(props.content.board);
+/** A side panel's own tile grid, packed into two tile units. */
+function SideTiles(props: { tiles: SideTile[]; onOpen: (item: TileLike) => void }) {
+  const tiles: Tile[] = props.tiles.map((tile, index) => ({
+    ...tile,
+    id: tile.title || `side-${index}`,
+  }));
+  const group = packGroup(undefined, tiles, 2);
 
   return (
-    <div class="board">
+    <div class="side-tiles">
+      {group.cells.map((cell) => (
+        <TileCard
+          tile={cell.tile}
+          style={{
+            gridColumn: `${cell.x + 1} / span ${cell.w}`,
+            gridRow: `${cell.y + 1} / span ${cell.h}`,
+            "--h": `${hue(cell.tile.title || cell.tile.id)}`,
+          }}
+          onOpen={props.onOpen}
+        />
+      ))}
+    </div>
+  );
+}
+
+function Board(props: { content: AppRuntime; onOpen: (item: TileLike) => void }) {
+  const width = props.content.layout.column_width;
+  const columns = layoutBoard(props.content.board, width);
+
+  return (
+    <div class="board" style={{ "--col-units": String(width) }}>
       {columns.map((column) => (
         <div class="column">
           {column.groups.map((group) => (
             <section class="group">
-              <h2 class="group-title">{group.title}</h2>
+              {group.title ? <h2 class="group-title">{group.title}</h2> : null}
               <div class="grid">
                 {group.cells.map((cell) => (
                   <TileCard
@@ -168,14 +205,15 @@ function AllApps(props: {
 /** The legacy search: match the "title + keywords" index, list tool rows. */
 function SearchResults(props: {
   query: string;
-  content: ToolRuntime;
+  search: { text: string; tool: string }[];
+  tools: Record<string, Tool>;
   expanded: string | null;
   onToggle: (id: string) => void;
 }) {
   const needle = props.query.trim().toLowerCase();
   const seen = new Set<string>();
   const ids: string[] = [];
-  for (const entry of props.content.search) {
+  for (const entry of props.search) {
     if (seen.has(entry.tool)) continue;
     if (entry.text.toLowerCase().includes(needle)) {
       seen.add(entry.tool);
@@ -193,7 +231,7 @@ function SearchResults(props: {
       {ids.length === 0 ? <p class="search-empty">没有匹配的工具。</p> : (
         <ul class="tool-list">
           {ids.map((id) => {
-            const tool = props.content.tools[id];
+            const tool = props.tools[id];
             if (!tool) return null;
             return (
               <ToolRow
@@ -275,8 +313,9 @@ function ToolRow(props: { tool: Tool; open: boolean; onToggle: () => void }) {
   );
 }
 
-export function ToolApp(props: { content: ToolRuntime; icp: Icp | null }) {
+export function App(props: { content: AppRuntime; icp: Icp | null }) {
   const { content, icp } = props;
+  const tools = content.kind === "tool" ? content.tools : {};
   const [view, setView] = useState<View>("tiles");
   const [tab, setTab] = useState<Tab>("tool");
   const [query, setQuery] = useState("");
@@ -314,7 +353,7 @@ export function ToolApp(props: { content: ToolRuntime; icp: Icp | null }) {
 
   const openSide = (id: string) => {
     const side: Side | undefined = content.sides[id];
-    if (side) setSheet({ kind: "side", title: side.title, text: side.text_md });
+    if (side) setSheet({ kind: "side", side });
   };
 
   const open = (item: TileLike) => {
@@ -322,6 +361,7 @@ export function ToolApp(props: { content: ToolRuntime; icp: Icp | null }) {
     if (!target) return;
 
     if (kind === "tool" || kind === "category") {
+      if (content.kind !== "tool") return;
       const list = content.lists[`${kind === "tool" ? "group" : "category"}:${target}`];
       if (!list) return;
       openSheet(list.title, [...(list.cross_top ?? []), ...list.ids, ...(list.cross ?? [])]);
@@ -331,8 +371,10 @@ export function ToolApp(props: { content: ToolRuntime; icp: Icp | null }) {
     if (kind === "side") openSide(target);
   };
 
-  const sheetLabel = sheet?.kind === "tools" || sheet?.kind === "side"
+  const sheetLabel = sheet?.kind === "tools"
     ? sheet.title
+    : sheet?.kind === "side"
+    ? sheet.side.title
     : sheet?.kind === "search"
     ? "搜索"
     : "";
@@ -348,100 +390,104 @@ export function ToolApp(props: { content: ToolRuntime; icp: Icp | null }) {
 
   return (
     <>
-      <header class="topbar">
-        <a class="brand" href="/">
-          <img src="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" alt="" />
-          <span>LDTools</span>
-        </a>
-        <div class="segmented" role="tablist" aria-label="视图">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={view === "tiles"}
-            onClick={() => setView("tiles")}
-          >
-            主页
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={view === "all"}
-            onClick={() => setView("all")}
-          >
-            分类
-          </button>
-        </div>
-        <div class="actions">
-          <button
-            class="icon-btn"
-            type="button"
-            aria-label="搜索"
-            title="搜索"
-            onClick={() => {
-              setQuery("");
-              setSheet({ kind: "search" });
-            }}
-          >
-            <Icon name="search" />
-          </button>
-          <div class="menu">
-            <button
-              class="icon-btn"
-              type="button"
-              aria-label="设置"
-              aria-expanded={menu}
-              aria-pressed={internal}
-              onClick={() => setMenu((open) => !open)}
-            >
-              <Icon name="settings" />
-            </button>
-            {menu
-              ? (
-                <div class="popover">
-                  <label class="check">
-                    <input
-                      type="checkbox"
-                      checked={internal}
-                      onChange={(event) => setInternal((event.target as HTMLInputElement).checked)}
-                    />
-                    显示内部名称
-                  </label>
-                </div>
-              )
-              : null}
-          </div>
-          <a
-            class="icon-btn"
-            href="//ldt.pc.wiki/"
-            target="_blank"
-            rel="noopener"
-            aria-label="返回首页"
-            title="返回首页"
-          >
-            <Icon name="home" />
-          </a>
-        </div>
-      </header>
+      {content.kind === "tool"
+        ? (
+          <header class="topbar">
+            <a class="brand" href="/">
+              <img src="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" alt="" />
+              <span>LDTools</span>
+            </a>
+            <div class="segmented" role="tablist" aria-label="视图">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={view === "tiles"}
+                onClick={() => setView("tiles")}
+              >
+                主页
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={view === "all"}
+                onClick={() => setView("all")}
+              >
+                分类
+              </button>
+            </div>
+            <div class="actions">
+              <button
+                class="icon-btn"
+                type="button"
+                aria-label="搜索"
+                title="搜索"
+                onClick={() => {
+                  setQuery("");
+                  setSheet({ kind: "search" });
+                }}
+              >
+                <Icon name="search" />
+              </button>
+              <div class="menu">
+                <button
+                  class="icon-btn"
+                  type="button"
+                  aria-label="设置"
+                  aria-expanded={menu}
+                  aria-pressed={internal}
+                  onClick={() => setMenu((open) => !open)}
+                >
+                  <Icon name="settings" />
+                </button>
+                {menu
+                  ? (
+                    <div class="popover">
+                      <label class="check">
+                        <input
+                          type="checkbox"
+                          checked={internal}
+                          onChange={(event) =>
+                            setInternal((event.target as HTMLInputElement).checked)}
+                        />
+                        显示内部名称
+                      </label>
+                    </div>
+                  )
+                  : null}
+              </div>
+              <a
+                class="icon-btn"
+                href="//ldt.pc.wiki/"
+                target="_blank"
+                rel="noopener"
+                aria-label="返回首页"
+                title="返回首页"
+              >
+                <Icon name="home" />
+              </a>
+            </div>
+          </header>
+        )
+        : null}
 
       <main>
-        {view === "tiles"
-          ? <Board content={content} onOpen={open} />
-          : <AllApps views={content.views} tab={tab} onTab={setTab} onOpen={open} />}
+        {content.kind === "tool" && view === "all"
+          ? <AllApps views={content.views} tab={tab} onTab={setTab} onOpen={open} />
+          : <Board content={content} onOpen={open} />}
       </main>
 
       <footer class="footer">
         <span>
-          © 老弟一号工作室{" "}
-          <a href="//r.ldt.pc.wiki/r/poweredby-3" target="_blank" rel="noopener">@CarrotGeball</a>
-          {" × "}
-          <a href="//r.ldt.pc.wiki/r/poweredby-1" target="_blank" rel="noopener">Berylsoft</a>
+          <MarkdownInline md={content.footer.copyright_md} interactive />
         </span>
-        <span class="footer-sep">·</span>
-        <button class="linklike" type="button" onClick={() => openSide("about")}>关于本站</button>
-        <span class="footer-sep">·</span>
-        <button class="linklike" type="button" onClick={() => openSide("ldtools-about")}>
-          LDTools站点说明
-        </button>
+        {content.footer.links.map((link) => (
+          <>
+            <span class="footer-sep">·</span>
+            <button class="linklike" type="button" onClick={() => openSide(link.side)}>
+              <MarkdownInline md={link.label_md} interactive />
+            </button>
+          </>
+        ))}
         {icp
           ? (
             <>
@@ -477,20 +523,26 @@ export function ToolApp(props: { content: ToolRuntime; icp: Icp | null }) {
                 ref={searchRef}
                 onInput={(event) => setQuery((event.currentTarget as HTMLInputElement).value)}
               />
-              <SearchResults
-                query={query}
-                content={content}
-                expanded={expanded}
-                onToggle={(id) => setExpanded(expanded === id ? null : id)}
-              />
+              {content.kind === "tool"
+                ? (
+                  <SearchResults
+                    query={query}
+                    search={content.search}
+                    tools={content.tools}
+                    expanded={expanded}
+                    onToggle={(id) => setExpanded(expanded === id ? null : id)}
+                  />
+                )
+                : null}
             </div>
           )
           : null}
         {sheet?.kind === "side"
           ? (
             <div class="sheet-body side-body">
-              <h2 class="sheet-title">{sheet.title}</h2>
-              <Markdown md={sheet.text} interactive />
+              <h2 class="sheet-title">{sheet.side.title}</h2>
+              {sheet.side.text_md ? <Markdown md={sheet.side.text_md} interactive /> : null}
+              {sheet.side.tiles ? <SideTiles tiles={sheet.side.tiles} onOpen={open} /> : null}
             </div>
           )
           : null}
@@ -501,7 +553,7 @@ export function ToolApp(props: { content: ToolRuntime; icp: Icp | null }) {
               <p class="sheet-count">{sheet.ids.length} 项</p>
               <ul class="tool-list">
                 {sheet.ids.map((id) => {
-                  const tool = content.tools[id];
+                  const tool = tools[id];
                   if (!tool) return null;
                   return (
                     <ToolRow

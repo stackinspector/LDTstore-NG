@@ -14,7 +14,13 @@
   --u: clamp(56px, min(calc(10vw - 9px), calc((100vh - 300px) / 4)), 128px);
   --gap: 8px;
   --col-gap: 16px;
+  /* tile units per column; the LDTstore home uses 2, LDTools 4 */
+  --col-units: 4;
   --wallpaper: none;
+}
+
+html[data-page="home"] {
+  --col-units: 2;
 
   --fg: #ffffff;
   --muted: rgba(255, 255, 255, 0.66);
@@ -216,17 +222,24 @@ a {
 .board {
   display: flex;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--col-gap);
+  box-sizing: border-box;
+  min-height: calc(100vh - 60px);
   margin: 0 auto;
-  padding: 26px 20px 120px;
+  padding: 26px 20px 90px;
+}
+
+/* the home page has no top bar, so the board owns the whole viewport */
+html[data-page="home"] .board {
+  min-height: 100vh;
 }
 
 .column {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  width: calc(var(--u) * 4 + var(--gap) * 3);
+  width: calc(var(--u) * var(--col-units) + var(--gap) * (var(--col-units) - 1));
 }
 
 .group-title {
@@ -240,9 +253,30 @@ a {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, var(--u));
+  grid-template-columns: repeat(var(--col-units), var(--u));
   grid-auto-rows: var(--u);
   gap: var(--gap);
+}
+
+/* a side panel's own tile grid */
+
+.side-tiles .tile-label {
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.side-tiles .tile-icon {
+  width: calc(var(--u) * 0.34);
+  height: calc(var(--u) * 0.34);
+}
+
+.side-tiles {
+  --u: 72px;
+  display: grid;
+  grid-template-columns: repeat(2, var(--u));
+  grid-auto-rows: var(--u);
+  gap: var(--gap);
+  margin-top: 14px;
 }
 
 /* tiles */
@@ -780,7 +814,7 @@ a {
 
 @media (max-width: 760px) {
   :root {
-    --u: calc((100vw - 56px - 3 * var(--gap)) / 4);
+    --u: calc((100vw - 56px - (var(--col-units) - 1) * var(--gap)) / var(--col-units));
     --col-gap: 30px;
   }
 
@@ -795,6 +829,10 @@ a {
     align-items: stretch;
     gap: 34px;
     padding: 18px 28px 96px;
+  }
+
+  .side-tiles {
+    --u: 72px;
   }
 
   .column {

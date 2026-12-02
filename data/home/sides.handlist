@@ -1,25 +1,21 @@
 - name: live
   title: 直播间
   tiles:
-    - tile: m
-      font: h3
+    - tile: wide
       action: r
       name: live-room
       title: 进入直播间
-    - tile: s
-      font: h4
+    - tile: small
       action: r
       name: live-rec-yjws
       icon: live-record
       title: 阅机无数录播
-    - tile: s
-      font: h3
+    - tile: small
       action: r
       name: live-rec-other
       icon: live-record
       title: 其他录播
-    - tile: m
-      font: h3
+    - tile: wide
       action: r
       name: live-faq-1
       icon: live-faq
@@ -27,20 +23,17 @@
 - name: yjws
   title: 阅机无数
   tiles:
-    - tile: m
-      font: h3
+    - tile: wide
       action: r
       name: yjws-newtopic
       icon: topic
       title: 进入话题
-    - tile: s
-      font: h3
+    - tile: small
       action: r
       name: yjws-spec-31
       icon: spec
       title: 话题规范
-    - tile: m
-      font: h3
+    - tile: wide
       action: r
       name: yjws-vspec-1
       icon: spec
@@ -48,20 +41,17 @@
 - name: icu
   title: 装机ICU
   tiles:
-    - tile: m
-      font: h3
+    - tile: wide
       action: r
       name: icu-newtopic
       icon: topic
       title: 进入话题
-    - tile: s
-      font: h3
+    - tile: small
       action: r
       name: icu-spec-1
       icon: spec
       title: 投稿规范
-    - tile: m
-      font: h3
+    - tile: wide
       action: r
       name: icu-spec-11
       icon: spec
@@ -74,7 +64,7 @@
   title: 站外官方账号
   templated:
     template:
-      tile: s notext
+      tile: small
       action: r
     tiles:
       - outer-zh

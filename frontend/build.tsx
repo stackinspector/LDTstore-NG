@@ -11,10 +11,9 @@
  * processor is tested against.
  */
 import { renderToString } from "preact-render-to-string";
+import { AppPage } from "./src/pages/app-page.tsx";
 import { PlainPage } from "./src/pages/plain.tsx";
-import { ToolPage } from "./src/pages/tool.tsx";
-import type { Icp } from "./src/pages/tool.tsx";
-import type { Content, PagePlain, PageTool, ToolRuntime } from "./src/types.ts";
+import type { Content, Icp, PageHome, PagePlain, PageTool, ToolRuntime } from "./src/types.ts";
 
 const root = new URL("./", import.meta.url);
 const encoder = new TextEncoder();
@@ -118,33 +117,57 @@ export async function build(): Promise<Map<string, Bytes>> {
   );
 
   const pageTool: PageTool = JSON.parse(await text(`${ir}page.tool.json`));
-  const runtime: ToolRuntime = { ...content, ...pageTool };
-  const toolCss = minifyCss(await text("src/styles/tool.css"));
+  const pageHome: PageHome = JSON.parse(await text(`${ir}page.home.json`));
+  const tool: ToolRuntime = { ...content, ...pageTool };
+  const appCss = minifyCss(await text("src/styles/tool.css"));
 
   // CSS is a shared, cacheable file (the builder will hash the name later).
-  files.set("assets/tool.css", encoder.encode(toolCss));
+  files.set("assets/app.css", encoder.encode(appCss));
+
+  const pages: { dir: string; payload: ToolRuntime | PageHome; noscript: string }[] = [
+    {
+      dir: "tool",
+      payload: tool,
+      noscript:
+        "这是标准版页面，需要 JavaScript 才能打开工具详情。也可以使用简洁版（plain.html），它不需要 JavaScript。",
+    },
+    {
+      dir: "home",
+      payload: pageHome,
+      noscript: "这是 LDTstore 首页，需要 JavaScript 才能打开面板。",
+    },
+  ];
 
   const variants: { suffix: string; icp: Icp | null }[] = [
     { suffix: "", icp: ICP[REGISTRY] ?? null },
     { suffix: "-noreg", icp: null },
   ];
-  for (const variant of variants) {
-    files.set(
-      `tool/index${variant.suffix}.html`,
-      encoder.encode(
-        doc(
-          renderToString(
-            <ToolPage content={runtime} icp={variant.icp} cssHref="/assets/tool.css" />,
+  for (const page of pages) {
+    for (const variant of variants) {
+      files.set(
+        `${page.dir}/index${variant.suffix}.html`,
+        encoder.encode(
+          doc(
+            renderToString(
+              <AppPage
+                content={page.payload}
+                icp={variant.icp}
+                cssHref="/assets/app.css"
+                dataSrc={`/data/${page.dir}.json`}
+                noscript={page.noscript}
+              />,
+            ),
           ),
         ),
-      ),
-    );
+      );
+    }
   }
 
   // The island fetches this at runtime instead of parsing an inlined <script>
   // blob, which also removes any need for `</script>`-safe escaping.
-  files.set("data/tool.json", encoder.encode(JSON.stringify(runtime)));
-  files.set("assets/tool.js", await bundleIsland("src/pages/island-tool.tsx"));
+  files.set("data/tool.json", encoder.encode(JSON.stringify(tool)));
+  files.set("data/home.json", encoder.encode(JSON.stringify(pageHome)));
+  files.set("assets/app.js", await bundleIsland("src/pages/island-app.tsx"));
 
   return files;
 }

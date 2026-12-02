@@ -70,9 +70,19 @@ export interface ToolList {
   cross_notes?: Record<string, string>;
 }
 
+/** A tile shown inside a side panel. */
+export interface SideTile {
+  title: string;
+  icon: string | null;
+  href: string | null;
+  size: TileSize;
+  action: TileAction;
+}
+
 export interface Side {
   title: string;
-  text_md: string;
+  text_md?: string;
+  tiles?: SideTile[];
 }
 
 export interface Content {
@@ -109,7 +119,8 @@ export interface Tile extends TileLike {
 }
 
 export interface BoardGroup {
-  title: string;
+  /** Omitted on pages whose columns have no captions (LDTstore home). */
+  title?: string;
   tiles: Tile[];
 }
 
@@ -119,8 +130,48 @@ export interface CategoryTab {
 }
 
 export interface PageTool {
+  kind: "tool";
+  page: AppPage;
+  layout: Layout;
   board: BoardGroup[];
   views: { tool: CategoryTab; link: CategoryTab };
+  footer: Footer;
+}
+
+/** Page chrome shared by every page that uses the app bundle. */
+/** Registration record rendered into the page footer. */
+export interface Icp {
+  text: string;
+  href: string;
+}
+
+export interface AppPage {
+  title: string;
+}
+
+/** Column width in tile units; the board packs groups into these columns. */
+export interface Layout {
+  column_width: number;
+}
+
+export interface FooterLink {
+  label_md: string;
+  side: string;
+}
+
+export interface Footer {
+  copyright_md: string;
+  links: FooterLink[];
+}
+
+/** Runtime payload for the LDTstore home page (no tool lists, no search). */
+export interface PageHome {
+  kind: "home";
+  page: AppPage;
+  layout: Layout;
+  board: BoardGroup[];
+  sides: Record<string, Side>;
+  footer: Footer;
 }
 
 export interface PagePlain {
@@ -129,4 +180,12 @@ export interface PagePlain {
 }
 
 /** What the tool page island fetches at runtime. */
-export interface ToolRuntime extends Content, PageTool {}
+export interface ToolRuntime extends Content, PageTool {
+  kind: "tool";
+  page: AppPage;
+  layout: Layout;
+  footer: Footer;
+}
+
+/** Anything the shared island can render. */
+export type AppRuntime = ToolRuntime | PageHome;

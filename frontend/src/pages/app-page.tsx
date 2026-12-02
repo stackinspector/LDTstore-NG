@@ -1,29 +1,33 @@
 /**
- * Document shell for the tool page.
+ * Document shell shared by every page that loads the app bundle (LDTools and
+ * the LDTstore home). Only the payload, the title and the footer differ.
  *
- * Everything visible is prerendered; the embedded JSON exists so the island can
- * hydrate with exactly the same props the server used (`#page-data` for the tile
- * grid, `#tools-data` for the tool sheets).
+ * Everything visible is prerendered; `#app` carries `data-src` so the island
+ * knows which JSON to fetch for hydration.
  */
-import type { ToolRuntime } from "../types.ts";
-
-/** Registration record baked into the HTML so scanners can read it without JS. */
-export interface Icp {
-  text: string;
-  href: string;
-}
-import { ToolApp } from "../app/tool-app.tsx";
+import { App } from "../app/app.tsx";
 import { Sprite } from "../components/Sprite.tsx";
+import type { AppRuntime, Icp } from "../types.ts";
 
-export function ToolPage(props: { content: ToolRuntime; icp: Icp | null; cssHref: string }) {
+export interface AppPageProps {
+  content: AppRuntime;
+  icp: Icp | null;
+  cssHref: string;
+  /** Runtime payload for the island; the prerender used the same object. */
+  dataSrc: string;
+  /** Shown when the island is unavailable (e.g. `file://`). */
+  noscript?: string;
+}
+
+export function AppPage(props: AppPageProps) {
   return (
-    <html lang="zh">
+    <html lang="zh" data-page={props.content.kind}>
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="dark" />
         <meta name="referrer" content="never" />
-        <title>LDTools - LaodiTeachTips</title>
+        <title>{props.content.page.title} - LaodiTeachTips</title>
         <link rel="icon" type="image/png" href="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" />
         <link rel="shortcut icon" href="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" />
         <link rel="apple-touch-icon" href="//s0.ldt.pc.wiki/image/shared/laodi-512px.png" />
@@ -43,12 +47,12 @@ export function ToolPage(props: { content: ToolRuntime; icp: Icp | null; cssHref
           }}
         />
         {/* TODO(builder): hashed filename from the content digest. */}
-        <script type="module" src="/assets/tool.js" />
+        <script type="module" src="/assets/app.js" />
       </head>
       <body>
         <Sprite />
-        <div id="app">
-          <ToolApp content={props.content} icp={props.icp} />
+        <div id="app" data-src={props.dataSrc}>
+          <App content={props.content} icp={props.icp} />
         </div>
         {/* the same value the footer renders, so hydration matches */}
         <script
@@ -56,12 +60,7 @@ export function ToolPage(props: { content: ToolRuntime; icp: Icp | null; cssHref
           id="icp"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(props.icp) }}
         />
-        <noscript>
-          <p class="noscript">
-            这是标准版页面，需要 JavaScript 才能打开工具详情。也可以使用{" "}
-            <a href="plain.html">简洁版</a>，它不需要 JavaScript。
-          </p>
-        </noscript>
+        {props.noscript ? <noscript>{props.noscript}</noscript> : null}
       </body>
     </html>
   );

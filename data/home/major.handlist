@@ -1,57 +1,53 @@
-- - tile: l
-    font: h2
-    action: r
-    name: home
-    title: 老弟一号个人空间
-  - tile: l
-    font: h2
-    action: r
-    name: store
-    title: LDTstore淘宝店铺
-- - tile: m
-    font: h3
-    action: side
-    name: live
-    icon: live-room
-    title: 直播间
-  - tile: s
-    font: h3
-    action: side
-    name: yjws
-    title: 阅机无数
-  - tile: s
-    font: h3
-    action: side
-    name: icu
-    title: 装机ICU
-  - tile: m
-    font: h3
-    action: side
-    name: group
-    title: 硬件讨论群
-  - tile: s
-    font: h4
-    action: r
-    name: home-ops
-    title: 运营官方账号
-  - tile: s
-    font: h3
-    action: side
-    name: business
-    title: 商务合作
-- - tile: m
-    font: h3
-    action: side
-    name: outer
-    title: 站外官方账号
-  - tile: l
-    font: h2
-    action: subdomain
-    name: ldtools
-    title: LDTools
-    subdomain: tool
-  - tile: m
-    font: h3
-    action: r
-    name: afdian
-    title: 赞助老弟一号
+# LDTstore 首页磁贴板。每项是一列（组），顺序即从左到右，列内顺序即从上到下。
+# `tile` 是磁贴尺寸：small 1×1、wide 2×1、large 2×2。
+# 本页列宽为 2 个单位（来自设计稿），构建时按"一列 4 行"校验。
+- tiles:
+    - tile: large
+      action: r
+      name: home
+      title: 老弟一号个人空间
+    - tile: large
+      action: r
+      name: store
+      title: LDTstore淘宝店铺
+- tiles:
+    - tile: wide
+      action: side
+      name: live
+      icon: live-room
+      title: 直播间
+    - tile: large
+      action: subdomain
+      name: ldtools
+      subdomain: tool
+      title: LDTools
+    - tile: wide
+      action: r
+      name: afdian
+      title: 赞助老弟一号
+- tiles:
+    - tile: large
+      action: side
+      name: yjws
+      title: 阅机无数
+    - tile: wide
+      action: side
+      name: business
+      title: 商务合作
+- tiles:
+    - tile: wide
+      action: side
+      name: icu
+      title: 装机ICU
+    - tile: wide
+      action: side
+      name: group
+      title: 硬件讨论群
+    - tile: small
+      action: side
+      name: outer
+      title: 站外官方账号
+    - tile: small
+      action: r
+      name: home-ops
+      title: 运营官方账号

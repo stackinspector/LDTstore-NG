@@ -12,6 +12,7 @@ snapshot/…/tool/{plain,index}.html     旧站产物（黄金快照）
 ```
 
 > **这个目录就是 data-processor 的产出口径。**
+两个页面共用一份 `assets/app.js`：`content.kind` 为 `tool` 或 `home`，决定外壳；其余字段同构。
 > `build/raw/*.json` 是这次逆向旧站时的中间产物（旧的 `toc`/`sections`/`hero`/`all` 结构、
 > 字符串里还带 HTML），只被 `tools/shape.py` 消费，processor 落地后即可删除。
 > `frontend/src/types.ts` 与这里的三个文件一一对应。
@@ -23,7 +24,8 @@ snapshot/…/tool/{plain,index}.html     旧站产物（黄金快照）
 |---|---|---|
 | `content.json` | 共享内容：列表、工具、搜索索引、侧栏文本 | 两个页面 + 岛 |
 | `page.plain.json` | 简洁版版式（标题、说明块） | `src/pages/plain.tsx`（0 JS） |
-| `page.tool.json` | 图形页版式：磁贴板、分类页 tab | `src/app/tool-app.tsx` + 岛 |
+| `page.tool.json` | LDTools 版式：磁贴板、分类页 tab、页脚 | `src/app/app.tsx` + 岛 |
+| `page.home.json` | LDTstore 首页：磁贴板、侧栏（文字/磁贴）、页脚 | 同上（同一套 JS） |
 
 ## content.json
 

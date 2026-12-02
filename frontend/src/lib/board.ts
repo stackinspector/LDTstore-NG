@@ -33,7 +33,7 @@ export interface Cell {
 }
 
 export interface PlacedGroup {
-  title: string;
+  title?: string;
   cells: Cell[];
   rows: number;
 }
@@ -43,8 +43,12 @@ export interface BoardColumn {
   rows: number;
 }
 
-/** First-fit packing of one group into a four-wide column. */
-export function packGroup(title: string, tiles: Tile[]): PlacedGroup {
+/** First-fit packing of one group into a column of `width` units. */
+export function packGroup(
+  title: string | undefined,
+  tiles: Tile[],
+  width: number = COLUMNS,
+): PlacedGroup {
   const grid: boolean[][] = [];
   const cells: Cell[] = [];
 
@@ -59,11 +63,11 @@ export function packGroup(title: string, tiles: Tile[]): PlacedGroup {
 
   for (const tile of tiles) {
     const size = SIZE[tile.size] ?? SIZE.small;
-    const w = Math.min(size.w, COLUMNS);
+    const w = Math.min(size.w, width);
     let placed = false;
 
     for (let y = 0; !placed; y++) {
-      for (let x = 0; x + w <= COLUMNS; x++) {
+      for (let x = 0; x + w <= width; x++) {
         if (!free(x, y, w, size.h)) continue;
         for (let dy = 0; dy < size.h; dy++) {
           grid[y + dy] ??= [];
@@ -80,11 +84,15 @@ export function packGroup(title: string, tiles: Tile[]): PlacedGroup {
 }
 
 /** Stack groups into columns of at most `capacity` rows. */
-export function layoutBoard(groups: BoardGroup[], capacity = COLUMN_ROWS): BoardColumn[] {
+export function layoutBoard(
+  groups: BoardGroup[],
+  width: number = COLUMNS,
+  capacity: number = COLUMN_ROWS,
+): BoardColumn[] {
   const columns: BoardColumn[] = [];
 
   for (const group of groups) {
-    const placed = packGroup(group.title, group.tiles);
+    const placed = packGroup(group.title, group.tiles, width);
     let column = columns[columns.length - 1];
     if (!column || (column.groups.length > 0 && column.rows + placed.rows > capacity)) {
       column = { groups: [], rows: 0 };
