@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Derive the tool-page mock (tiles + category groups) from the legacy build.
 
-Tools themselves are already in `mock/plain.json`; this adds the tile grid and
+Tools themselves are already in `build/raw/plain.json`; this adds the tile grid and
 the two category tabs, so the graphical prototype renders real content.
 
 Input:  ../ldtstore-homepage/snapshot/prod/tool/index.html
-Output: frontend/mock/tool.json
+Output: build/raw/tool.json (intermediate)
 """
 
 from __future__ import annotations
@@ -19,7 +19,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 FRONTEND = HERE.parent
 DEFAULT_INPUT = FRONTEND.parents[1] / "snapshot/prod/tool/index.html"
-DEFAULT_OUTPUT = FRONTEND / "../build/raw/tool.json"
+RAW = FRONTEND / "../build/raw"
+DEFAULT_OUTPUT = RAW / "tool.json"
 
 VOID = {"br", "hr", "img", "input", "link", "meta", "use", "source", "col"}
 
@@ -365,7 +366,7 @@ def main(argv: list[str]) -> int:
     for tile, label in zip(tile_links.get("drv", []), DRV_LABELS, strict=False):
         tile["title"] = label
 
-    tools_payload = json.loads((FRONTEND / "mock/plain.json").read_text(encoding="utf-8"))["tools"]
+    tools_payload = json.loads((RAW / "plain.json").read_text(encoding="utf-8"))["tools"]
     for tid, tool in tools_payload.items():
         tool.pop("note", None)
         if tid in no_icon:

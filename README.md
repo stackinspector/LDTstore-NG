@@ -38,15 +38,22 @@ deno task lint
 deno task fmt
 ```
 
+构建默认读取 `frontend/mock/`（IR 样例）。data-processor 落地后，把它的输出目录传给构建即可：
+
+```bash
+IR_DIR=../build/ir/ deno task build     # 指向 processor 的产物；输出与读 mock 完全一致
+```
+
 对照旧版页面（内容不许丢）：
 
 ```bash
 python3 frontend/tools/check-parity.py
 ```
 
-`frontend/mock/plain.json` 是从旧版 `plain.html` 抽取的真实内容（见
-`frontend/tools/extract-plain-mock.py`），用来在 data-processor 存在之前先把前端做出来。
-它同时是 IR 的第一版草稿。
+`frontend/mock/*.json` 是在 data-processor 存在之前，从旧版产物反推出来的**内容 IR
+（第一版）**：`content.json` + 每页的 `page.*.json`。它既是前端现在的输入，也是 data-processor
+将来要产出的形状（`frontend/src/types.ts` 是对应的契约）。抽取过程中的半成品写在
+`build/raw/`（gitignore），那只是逆向脚手架，**不是** processor 的输出格式。
 
 ## 约定
 

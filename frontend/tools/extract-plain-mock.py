@@ -3,11 +3,11 @@
 
 This is a one-off provenance tool, not part of the build.  It exists so that
 the first version of the new front end renders *real* content instead of
-invented fixtures, and so that the shape of `mock/plain.json` can be traced
+invented fixtures, and so that the shape of the intermediate can be traced
 back to a concrete source.
 
 Input:  ../ldtstore-homepage/snapshot/prod/tool/plain.html
-Output: frontend/mock/plain.json
+Output: build/raw/plain.json (intermediate)
 
 The output is a *view-oriented* model (tools de-duplicated, sections ordered,
 links resolved), which is also the first draft of the interface the Rust data

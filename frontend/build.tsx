@@ -4,6 +4,11 @@
  * `deno task build` writes the result to `../build/dist/`; `dev.tsx` reuses the
  * same function and serves the map directly, so there is exactly one render
  * path and the dev server can never drift from the build.
+ *
+ * The content IR is read from `IR_DIR` (default `mock/`). Once the Rust
+ * data-processor exists it emits the same three files into `build/ir/`, and the
+ * build is pointed there; `mock/` then stays as the checked-in fixture the
+ * processor is tested against.
  */
 import { renderToString } from "preact-render-to-string";
 import { PlainPage } from "./src/pages/plain.tsx";
@@ -92,11 +97,18 @@ async function bundleIsland(path: string): Promise<Bytes> {
 
 export type Bytes = Uint8Array<ArrayBuffer>;
 
+/** Directory holding `content.json` / `page.*.json`; override with `IR_DIR`. */
+export function irDir(): string {
+  const dir = Deno.env.get("IR_DIR") ?? "mock";
+  return dir.endsWith("/") ? dir : `${dir}/`;
+}
+
 export async function build(): Promise<Map<string, Bytes>> {
   const files = new Map<string, Bytes>();
+  const ir = irDir();
 
-  const content: Content = JSON.parse(await text("mock/content.json"));
-  const pagePlain: PagePlain = JSON.parse(await text("mock/page.plain.json"));
+  const content: Content = JSON.parse(await text(`${ir}content.json`));
+  const pagePlain: PagePlain = JSON.parse(await text(`${ir}page.plain.json`));
   const plainCss = minifyCss(await text("src/styles/plain.css"));
   files.set(
     "plain.html",
@@ -105,7 +117,7 @@ export async function build(): Promise<Map<string, Bytes>> {
     ),
   );
 
-  const pageTool: PageTool = JSON.parse(await text("mock/page.tool.json"));
+  const pageTool: PageTool = JSON.parse(await text(`${ir}page.tool.json`));
   const runtime: ToolRuntime = { ...content, ...pageTool };
   const toolCss = minifyCss(await text("src/styles/tool.css"));
 
@@ -139,6 +151,7 @@ export async function build(): Promise<Map<string, Bytes>> {
 
 if (import.meta.main) {
   const outDir = new URL("../build/dist/", root);
+  console.log(`  ir ${irDir()}`);
   await Deno.remove(outDir, { recursive: true }).catch(() => {});
   const files = await build();
   let total = 0;

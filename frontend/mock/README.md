@@ -11,6 +11,12 @@ snapshot/…/tool/{plain,index}.html     旧站产物（黄金快照）
         └──────── tools/shape.py ───────┴─→ mock/*.json           （本目录，提交入库）
 ```
 
+> **这个目录就是 data-processor 的产出口径。**
+> `build/raw/*.json` 是这次逆向旧站时的中间产物（旧的 `toc`/`sections`/`hero`/`all` 结构、
+> 字符串里还带 HTML），只被 `tools/shape.py` 消费，processor 落地后即可删除。
+> `frontend/src/types.ts` 与这里的三个文件一一对应。
+> 构建通过 `IR_DIR` 选择来源（默认 `mock/`）；processor 落地后指向 `build/ir/` 即可。
+
 ## 文件职责
 
 | 文件 | 内容 | 消费者 |

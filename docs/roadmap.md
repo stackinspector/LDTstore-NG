@@ -75,6 +75,7 @@
 | 搜索 | 顶栏只留搜索图标；输入与结果都在侧栏（同旧版）。索引键是「标题 + keywords」，命中后列工具行并就地展开 |
 | 数据形状 v1 | 共享 `content.json`（lists/group_order/tools/search/sides）+ 每页 `page.*.json`；list 键带 `group:`/`category:` 前缀；`hidden` 是数据；富文本改 Markdown（`*_md`）；全 snake_case。详见 `frontend/mock/README.md` |
 | 富文本 | Markdown 子集；复制按钮写成 `[📋](copy:…)`，渲染成 `<button data-copy>`，无 JS 时降级为文本 |
+| IR 来源 | 构建读 `IR_DIR`（默认 `mock/`）；data-processor 输出到 `build/ir/` 后只需改环境变量，`mock/` 降级为快照测试的期望值 |
 | handlist 内容 | 数据文件里**不再有 HTML**，全部 Markdown；换行即换行（不走 CommonMark 软换行），空行分段。迁移脚本 `tools/html-to-md.py` |
 | 内部名称 | 统一由开关控制：工具行 id、分类行 id、**链接的 `[r2] xxx` 路由标签**、plain 页的链接标签 |
 | 链接样式 | 全站链接（工具链接、页脚、侧栏正文）统一旧版暖色 `#ffe5be`，hover 0.35s 渐暗（`opacity: .75`），不再用下划线 |
