@@ -740,6 +740,7 @@
       title: VC 2015+运行库
       category: [os-install]
       keywords: 缺少丢失DLL
+      icon: vcrtpack
       downloads:
         x64: x64
         x86: x86
