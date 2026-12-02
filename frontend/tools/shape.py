@@ -175,7 +175,7 @@ def shape(plain: dict, tool: dict) -> tuple[dict, dict, dict]:
 
     page_tool = {
         "kind": "tool",
-        "page": {"title": "LDTools"},
+        "page": {"title": "LDTools", "brand": "LDTools"},
         "layout": {"column_width": 4},
         "board": tool["board"],
         "views": tool["views"],

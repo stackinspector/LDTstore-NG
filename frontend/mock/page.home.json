@@ -1,10 +1,11 @@
 {
  "kind": "home",
  "page": {
-  "title": "LDTstore"
+  "title": "LDTstore",
+  "brand": "LaodiTeachTips"
  },
  "layout": {
-  "column_width": 2
+  "column_width": 4
  },
  "board": [
   {
@@ -13,131 +14,120 @@
      "id": "老弟一号个人空间",
      "title": "老弟一号个人空间",
      "icon": "//s0.ldt.pc.wiki/image/icon/home.webp",
-     "size": "large",
      "href": "//r.ldt.pc.wiki/r/home/",
      "action": {
       "kind": "none"
-     }
+     },
+     "size": "large"
     },
-    {
-     "id": "LDTstore淘宝店铺",
-     "title": "LDTstore淘宝店铺",
-     "icon": "//s0.ldt.pc.wiki/image/icon/store.webp",
-     "size": "large",
-     "href": "//r.ldt.pc.wiki/r/store/",
-     "action": {
-      "kind": "none"
-     }
-    }
-   ]
-  },
-  {
-   "tiles": [
     {
      "id": "直播间",
      "title": "直播间",
      "icon": "//s0.ldt.pc.wiki/image/icon/live-room.webp",
-     "size": "wide",
      "href": null,
      "action": {
       "kind": "side",
       "target": "live"
-     }
+     },
+     "size": "wide"
     },
     {
      "id": "LDTools",
      "title": "LDTools",
      "icon": "//s0.ldt.pc.wiki/image/icon/ldtools.webp",
-     "size": "large",
      "href": "//tool.pc.wiki/",
      "action": {
       "kind": "none"
-     }
+     },
+     "size": "large"
+    },
+    {
+     "id": "LDTstore淘宝店铺",
+     "title": "LDTstore淘宝店铺",
+     "icon": "//s0.ldt.pc.wiki/image/icon/store.webp",
+     "href": "//r.ldt.pc.wiki/r/store/",
+     "action": {
+      "kind": "none"
+     },
+     "size": "large"
     },
     {
      "id": "赞助老弟一号",
      "title": "赞助老弟一号",
      "icon": "//s0.ldt.pc.wiki/image/icon/afdian.webp",
-     "size": "wide",
      "href": "//r.ldt.pc.wiki/r/afdian/",
      "action": {
       "kind": "none"
-     }
-    }
-   ]
-  },
-  {
-   "tiles": [
+     },
+     "size": "wide"
+    },
     {
      "id": "阅机无数",
      "title": "阅机无数",
      "icon": "//s0.ldt.pc.wiki/image/icon/yjws.webp",
-     "size": "large",
      "href": null,
      "action": {
       "kind": "side",
       "target": "yjws"
-     }
+     },
+     "size": "large"
     },
-    {
-     "id": "商务合作",
-     "title": "商务合作",
-     "icon": "//s0.ldt.pc.wiki/image/icon/business.webp",
-     "size": "wide",
-     "href": null,
-     "action": {
-      "kind": "side",
-      "target": "business"
-     }
-    }
-   ]
-  },
-  {
-   "tiles": [
     {
      "id": "装机ICU",
      "title": "装机ICU",
      "icon": "//s0.ldt.pc.wiki/image/icon/icu.webp",
-     "size": "wide",
      "href": null,
      "action": {
       "kind": "side",
       "target": "icu"
-     }
+     },
+     "size": "wide"
     },
     {
      "id": "硬件讨论群",
      "title": "硬件讨论群",
      "icon": "//s0.ldt.pc.wiki/image/icon/group.webp",
-     "size": "wide",
      "href": null,
      "action": {
       "kind": "side",
       "target": "group"
-     }
+     },
+     "size": "wide"
+    },
+    {
+     "id": "商务合作",
+     "title": "商务合作",
+     "icon": "//s0.ldt.pc.wiki/image/icon/business.webp",
+     "href": null,
+     "action": {
+      "kind": "side",
+      "target": "business"
+     },
+     "size": "wide"
     },
     {
      "id": "站外官方账号",
      "title": "站外官方账号",
      "icon": "//s0.ldt.pc.wiki/image/icon/outer.webp",
-     "size": "small",
      "href": null,
      "action": {
       "kind": "side",
       "target": "outer"
-     }
+     },
+     "size": "small"
     },
     {
      "id": "运营官方账号",
      "title": "运营官方账号",
      "icon": "//s0.ldt.pc.wiki/image/icon/home-ops.webp",
-     "size": "small",
      "href": "//r.ldt.pc.wiki/r/home-ops/",
      "action": {
       "kind": "none"
-     }
+     },
+     "size": "small"
     }
-   ]
+   ],
+   "title": "首页"
   }
  ],
  "sides": {
@@ -148,7 +138,6 @@
      "id": "进入直播间",
      "title": "进入直播间",
      "icon": "//s0.ldt.pc.wiki/image/icon/live-room.webp",
-     "size": "wide",
      "href": "//r.ldt.pc.wiki/r/live-room/",
      "action": {
       "kind": "none"
@@ -158,7 +147,6 @@
      "id": "阅机无数录播",
      "title": "阅机无数录播",
      "icon": "//s0.ldt.pc.wiki/image/icon/live-record.webp",
-     "size": "small",
      "href": "//r.ldt.pc.wiki/r/live-rec-yjws/",
      "action": {
       "kind": "none"
@@ -168,7 +156,6 @@
      "id": "其他录播",
      "title": "其他录播",
      "icon": "//s0.ldt.pc.wiki/image/icon/live-record.webp",
-     "size": "small",
      "href": "//r.ldt.pc.wiki/r/live-rec-other/",
      "action": {
       "kind": "none"
@@ -178,7 +165,6 @@
      "id": "常见问题FAQ",
      "title": "常见问题FAQ",
      "icon": "//s0.ldt.pc.wiki/image/icon/live-faq.webp",
-     "size": "wide",
      "href": "//r.ldt.pc.wiki/r/live-faq-1/",
      "action": {
       "kind": "none"
@@ -193,7 +179,6 @@
      "id": "进入话题",
      "title": "进入话题",
      "icon": "//s0.ldt.pc.wiki/image/icon/topic.webp",
-     "size": "wide",
      "href": "//r.ldt.pc.wiki/r/yjws-newtopic/",
      "action": {
       "kind": "none"
@@ -203,7 +188,6 @@
      "id": "话题规范",
      "title": "话题规范",
      "icon": "//s0.ldt.pc.wiki/image/icon/spec.webp",
-     "size": "small",
      "href": "//r.ldt.pc.wiki/r/yjws-spec-31/",
      "action": {
       "kind": "none"
@@ -213,7 +197,6 @@
      "id": "投稿规范",
      "title": "投稿规范",
      "icon": "//s0.ldt.pc.wiki/image/icon/spec.webp",
-     "size": "wide",
      "href": "//r.ldt.pc.wiki/r/yjws-vspec-1/",
      "action": {
       "kind": "none"
@@ -228,7 +211,6 @@
      "id": "进入话题",
      "title": "进入话题",
      "icon": "//s0.ldt.pc.wiki/image/icon/topic.webp",
-     "size": "wide",
      "href": "//r.ldt.pc.wiki/r/icu-newtopic/",
      "action": {
       "kind": "none"
@@ -238,7 +220,6 @@
      "id": "投稿规范",
      "title": "投稿规范",
      "icon": "//s0.ldt.pc.wiki/image/icon/spec.webp",
-     "size": "small",
      "href": "//r.ldt.pc.wiki/r/icu-spec-1/",
      "action": {
       "kind": "none"
@@ -248,7 +229,6 @@
      "id": "投稿规范补充",
      "title": "投稿规范补充",
      "icon": "//s0.ldt.pc.wiki/image/icon/spec.webp",
-     "size": "wide",
      "href": "//r.ldt.pc.wiki/r/icu-spec-11/",
      "action": {
       "kind": "none"
@@ -267,7 +247,6 @@
      "id": "outer-zh",
      "title": "",
      "icon": "//s0.ldt.pc.wiki/image/icon/outer-zh.webp",
-     "size": "small",
      "href": "//r.ldt.pc.wiki/r/outer-zh/",
      "action": {
       "kind": "none"
@@ -277,7 +256,6 @@
      "id": "outer-yt",
      "title": "",
      "icon": "//s0.ldt.pc.wiki/image/icon/outer-yt.webp",
-     "size": "small",
      "href": "//r.ldt.pc.wiki/r/outer-yt/",
      "action": {
       "kind": "none"
@@ -287,7 +265,6 @@
      "id": "outer-wb",
      "title": "",
      "icon": "//s0.ldt.pc.wiki/image/icon/outer-wb.webp",
-     "size": "small",
      "href": "//r.ldt.pc.wiki/r/outer-wb/",
      "action": {
       "kind": "none"
@@ -297,7 +274,6 @@
      "id": "outer-mz",
      "title": "",
      "icon": "//s0.ldt.pc.wiki/image/icon/outer-mz.webp",
-     "size": "small",
      "href": "//r.ldt.pc.wiki/r/outer-mz/",
      "action": {
       "kind": "none"
@@ -307,7 +283,6 @@
      "id": "outer-zm",
      "title": "",
      "icon": "//s0.ldt.pc.wiki/image/icon/outer-zm.webp",
-     "size": "small",
      "href": "//r.ldt.pc.wiki/r/outer-zm/",
      "action": {
       "kind": "none"

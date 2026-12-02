@@ -83,23 +83,52 @@ export function packGroup(
   return { title, cells, rows: Math.max(grid.length, 1) };
 }
 
-/** Stack groups into columns of at most `capacity` rows. */
+/**
+ * Flow groups into columns of at most `capacity` rows.
+ *
+ * A group starts on a fresh row; when it does not fit in what is left of the
+ * column it continues in the next one (the heading is emitted only with its
+ * first part). That keeps LDTools and the LDTstore home on one rule: four-unit
+ * columns, two of them side by side.
+ */
 export function layoutBoard(
   groups: BoardGroup[],
   width: number = COLUMNS,
   capacity: number = COLUMN_ROWS,
 ): BoardColumn[] {
   const columns: BoardColumn[] = [];
+  let column: BoardColumn | null = null;
+  let row = capacity;
 
   for (const group of groups) {
-    const placed = packGroup(group.title, group.tiles, width);
-    let column = columns[columns.length - 1];
-    if (!column || (column.groups.length > 0 && column.rows + placed.rows > capacity)) {
-      column = { groups: [], rows: 0 };
-      columns.push(column);
+    const packed = packGroup(group.title, group.tiles, width);
+    let offset = 0;
+    let first = true;
+
+    while (offset < packed.rows) {
+      if (row >= capacity) {
+        column = { groups: [], rows: 0 };
+        columns.push(column);
+        row = 0;
+      }
+
+      let take = Math.min(capacity - row, packed.rows - offset);
+      // never cut a tile in half: stop before the first tile that would straddle
+      for (const cell of packed.cells) {
+        if (cell.y < offset || cell.y >= offset + take) continue;
+        if (cell.y + cell.h > offset + take) take = Math.max(1, cell.y - offset);
+      }
+
+      const cells = packed.cells
+        .filter((cell) => cell.y >= offset && cell.y < offset + take)
+        .map((cell) => ({ ...cell, y: cell.y - offset + row }));
+
+      column!.groups.push({ title: first ? group.title : undefined, cells, rows: row + take });
+      column!.rows = row + take;
+      offset += take;
+      row += take;
+      first = false;
     }
-    column.groups.push(placed);
-    column.rows += placed.rows;
   }
 
   return columns;

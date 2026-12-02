@@ -76,8 +76,10 @@
 | 数据形状 v1 | 共享 `content.json`（lists/group_order/tools/search/sides）+ 每页 `page.*.json`；list 键带 `group:`/`category:` 前缀；`hidden` 是数据；富文本改 Markdown（`*_md`）；全 snake_case。详见 `frontend/mock/README.md` |
 | 富文本 | Markdown 子集；复制按钮写成 `[📋](copy:…)`，渲染成 `<button data-copy>`，无 JS 时降级为文本 |
 | 多页面共用一套 JS | `assets/app.js` 同时服务 LDTools 与 LDTstore 首页，只有 `data/{tool,home}.json` 不同；`content.kind` 决定外壳（顶栏/分类/搜索只在 tool 出现） |
-| LDTstore 首页 | 4 列 × 2 格（`layout.column_width: 2`），11 块磁贴（large 4 / wide 5 / small 2），无分组标题、无顶栏；侧栏可同时有文字与磁贴网格 |
+| LDTstore 首页 | 与 LDTools 完全同一套布局规则：**一个分组「首页」**、11 块磁贴（large 4 / wide 5 / small 2）、4 格宽一列（横屏两列，竖屏顺次）；页头只有图标 + `LaodiTeachTips`，没有分类/搜索 |
 | 磁贴板对齐 | 板内容在视口中竖直居中（`min-height: 100vh`），放不下时自然滚动 |
+| 分组跨列 | 组从新行开始；一列装不下时折到下一列，标题只跟随第一段（首页只有一个分组，因此标题只出现一次） |
+| 侧栏磁贴 | 复用工具详情里的灰色 3 列矩阵（`link-tiles`），侧栏数据不再带尺寸 |
 | 首页数据 | `data/home/major.handlist` 改为"每项一列、`tile` 即尺寸"的新格式；`sides.handlist` 的尺寸同步为 small/wide |
 | IR 来源 | 构建读 `IR_DIR`（默认 `mock/`）；data-processor 输出到 `build/ir/` 后只需改环境变量，`mock/` 降级为快照测试的期望值 |
 | handlist 内容 | 数据文件里**不再有 HTML**，全部 Markdown；换行即换行（不走 CommonMark 软换行），空行分段。迁移脚本 `tools/html-to-md.py` |

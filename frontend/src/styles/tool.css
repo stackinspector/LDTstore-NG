@@ -14,13 +14,9 @@
   --u: clamp(56px, min(calc(10vw - 9px), calc((100vh - 300px) / 4)), 128px);
   --gap: 8px;
   --col-gap: 16px;
-  /* tile units per column; the LDTstore home uses 2, LDTools 4 */
+  /* tile units per column */
   --col-units: 4;
   --wallpaper: none;
-}
-
-html[data-page="home"] {
-  --col-units: 2;
 
   --fg: #ffffff;
   --muted: rgba(255, 255, 255, 0.66);
@@ -256,27 +252,6 @@ html[data-page="home"] .board {
   grid-template-columns: repeat(var(--col-units), var(--u));
   grid-auto-rows: var(--u);
   gap: var(--gap);
-}
-
-/* a side panel's own tile grid */
-
-.side-tiles .tile-label {
-  font-size: 11px;
-  line-height: 1.25;
-}
-
-.side-tiles .tile-icon {
-  width: calc(var(--u) * 0.34);
-  height: calc(var(--u) * 0.34);
-}
-
-.side-tiles {
-  --u: 72px;
-  display: grid;
-  grid-template-columns: repeat(2, var(--u));
-  grid-auto-rows: var(--u);
-  gap: var(--gap);
-  margin-top: 14px;
 }
 
 /* tiles */
@@ -829,10 +804,6 @@ html[data-page="home"] .board {
     align-items: stretch;
     gap: 34px;
     padding: 18px 28px 96px;
-  }
-
-  .side-tiles {
-    --u: 72px;
   }
 
   .column {

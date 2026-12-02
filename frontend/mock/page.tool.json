@@ -1,7 +1,8 @@
 {
  "kind": "tool",
  "page": {
-  "title": "LDTools"
+  "title": "LDTools",
+  "brand": "LDTools"
  },
  "layout": {
   "column_width": 4

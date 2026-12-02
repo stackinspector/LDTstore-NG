@@ -25,7 +25,7 @@ import type {
 } from "../types.ts";
 import { Markdown, MarkdownInline } from "../components/Markdown.tsx";
 import { Icon } from "../components/Sprite.tsx";
-import { hue, layoutBoard, packGroup } from "../lib/board.ts";
+import { hue, layoutBoard } from "../lib/board.ts";
 
 type View = "tiles" | "all";
 type Tab = "tool" | "link";
@@ -81,27 +81,31 @@ function TileCard(
   );
 }
 
-/** A side panel's own tile grid, packed into two tile units. */
-function SideTiles(props: { tiles: SideTile[]; onOpen: (item: TileLike) => void }) {
-  const tiles: Tile[] = props.tiles.map((tile, index) => ({
-    ...tile,
-    id: tile.title || `side-${index}`,
-  }));
-  const group = packGroup(undefined, tiles, 2);
-
+/** A side panel's links, in the same grey 3-column matrix as a tool's tiles. */
+function SideTiles(props: { tiles: SideTile[] }) {
   return (
-    <div class="side-tiles">
-      {group.cells.map((cell) => (
-        <TileCard
-          tile={cell.tile}
-          style={{
-            gridColumn: `${cell.x + 1} / span ${cell.w}`,
-            gridRow: `${cell.y + 1} / span ${cell.h}`,
-            "--h": `${hue(cell.tile.title || cell.tile.id)}`,
-          }}
-          onOpen={props.onOpen}
-        />
-      ))}
+    <div class="link-tiles">
+      {props.tiles.map((tile, index) => {
+        const body = (
+          <>
+            {tile.icon ? <img src={tile.icon} alt="" loading="lazy" /> : null}
+            {tile.title ? <span>{tile.title}</span> : null}
+          </>
+        );
+        return tile.href
+          ? (
+            <a
+              key={index}
+              class="link-tile"
+              href={tile.href}
+              target="_blank"
+              rel="noopener"
+            >
+              {body}
+            </a>
+          )
+          : <span class="link-tile">{body}</span>;
+      })}
     </div>
   );
 }
@@ -390,85 +394,87 @@ export function App(props: { content: AppRuntime; icp: Icp | null }) {
 
   return (
     <>
-      {content.kind === "tool"
-        ? (
-          <header class="topbar">
-            <a class="brand" href="/">
-              <img src="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" alt="" />
-              <span>LDTools</span>
-            </a>
-            <div class="segmented" role="tablist" aria-label="视图">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={view === "tiles"}
-                onClick={() => setView("tiles")}
-              >
-                主页
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={view === "all"}
-                onClick={() => setView("all")}
-              >
-                分类
-              </button>
-            </div>
-            <div class="actions">
-              <button
-                class="icon-btn"
-                type="button"
-                aria-label="搜索"
-                title="搜索"
-                onClick={() => {
-                  setQuery("");
-                  setSheet({ kind: "search" });
-                }}
-              >
-                <Icon name="search" />
-              </button>
-              <div class="menu">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <img src="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" alt="" />
+          <span>{content.page.brand}</span>
+        </a>
+        {content.kind === "tool"
+          ? (
+            <>
+              <div class="segmented" role="tablist" aria-label="视图">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={view === "tiles"}
+                  onClick={() => setView("tiles")}
+                >
+                  主页
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={view === "all"}
+                  onClick={() => setView("all")}
+                >
+                  分类
+                </button>
+              </div>
+              <div class="actions">
                 <button
                   class="icon-btn"
                   type="button"
-                  aria-label="设置"
-                  aria-expanded={menu}
-                  aria-pressed={internal}
-                  onClick={() => setMenu((open) => !open)}
+                  aria-label="搜索"
+                  title="搜索"
+                  onClick={() => {
+                    setQuery("");
+                    setSheet({ kind: "search" });
+                  }}
                 >
-                  <Icon name="settings" />
+                  <Icon name="search" />
                 </button>
-                {menu
-                  ? (
-                    <div class="popover">
-                      <label class="check">
-                        <input
-                          type="checkbox"
-                          checked={internal}
-                          onChange={(event) =>
-                            setInternal((event.target as HTMLInputElement).checked)}
-                        />
-                        显示内部名称
-                      </label>
-                    </div>
-                  )
-                  : null}
+                <div class="menu">
+                  <button
+                    class="icon-btn"
+                    type="button"
+                    aria-label="设置"
+                    aria-expanded={menu}
+                    aria-pressed={internal}
+                    onClick={() => setMenu((open) => !open)}
+                  >
+                    <Icon name="settings" />
+                  </button>
+                  {menu
+                    ? (
+                      <div class="popover">
+                        <label class="check">
+                          <input
+                            type="checkbox"
+                            checked={internal}
+                            onChange={(event) =>
+                              setInternal((event.target as HTMLInputElement).checked)}
+                          />
+                          显示内部名称
+                        </label>
+                      </div>
+                    )
+                    : null}
+                </div>
+                <a
+                  class="icon-btn"
+                  href="//ldt.pc.wiki/"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="返回首页"
+                  title="返回首页"
+                >
+                  <Icon name="home" />
+                </a>
               </div>
-              <a
-                class="icon-btn"
-                href="//ldt.pc.wiki/"
-                target="_blank"
-                rel="noopener"
-                aria-label="返回首页"
-                title="返回首页"
-              >
-                <Icon name="home" />
-              </a>
-            </div>
-          </header>
-        )
-        : null}
+            </>
+          )
+          : null}
+      </header>
 
       <main>
         {content.kind === "tool" && view === "all"
@@ -542,7 +548,7 @@ export function App(props: { content: AppRuntime; icp: Icp | null }) {
             <div class="sheet-body side-body">
               <h2 class="sheet-title">{sheet.side.title}</h2>
               {sheet.side.text_md ? <Markdown md={sheet.side.text_md} interactive /> : null}
-              {sheet.side.tiles ? <SideTiles tiles={sheet.side.tiles} onOpen={open} /> : null}
+              {sheet.side.tiles ? <SideTiles tiles={sheet.side.tiles} /> : null}
             </div>
           )
           : null}

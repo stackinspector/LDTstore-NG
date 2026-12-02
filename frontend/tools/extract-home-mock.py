@@ -51,17 +51,19 @@ def action_of(item: dict) -> dict:
     return {"kind": "none"}
 
 
-def tile_of(item: dict, *, size: str | None = None) -> dict:
+def tile_of(item: dict, *, board: bool = False) -> dict:
+    """One tile. Board tiles carry a size; side-panel tiles use a fixed grid."""
     name = item.get("name", "")
     icon = item.get("icon", name)
     tile = {
         "id": item["title"] or name,
         "title": item.get("title", ""),
         "icon": ICON.format(name=icon) if icon else None,
-        "size": size or item["tile"],
         "href": href_of(item),
         "action": action_of(item),
     }
+    if board:
+        tile["size"] = item["tile"]
     return tile
 
 
@@ -77,7 +79,6 @@ def side_of(entry: dict) -> dict:
         template = templated["template"]
         for name in templated["tiles"]:
             item = {
-                "tile": template["tile"],
                 "action": template["action"],
                 "name": name,
                 "title": "",
@@ -92,7 +93,7 @@ def side_of(entry: dict) -> dict:
 def main() -> int:
     board = []
     for group in handlist_min.load(BASE / "data/home/major.handlist"):
-        entry: dict = {"tiles": [tile_of(item) for item in group["tiles"]]}
+        entry: dict = {"tiles": [tile_of(item, board=True) for item in group["tiles"]]}
         if group.get("title"):
             entry["title"] = group["title"]
         board.append(entry)
@@ -106,8 +107,8 @@ def main() -> int:
 
     payload = {
         "kind": "home",
-        "page": {"title": "LDTstore"},
-        "layout": {"column_width": 2},
+        "page": {"title": "LDTstore", "brand": "LaodiTeachTips"},
+        "layout": {"column_width": 4},
         "board": board,
         "sides": sides,
         "footer": FOOTER,

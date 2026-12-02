@@ -70,12 +70,11 @@ export interface ToolList {
   cross_notes?: Record<string, string>;
 }
 
-/** A tile shown inside a side panel. */
+/** A tile shown inside a side panel (rendered as the grey 3-column matrix). */
 export interface SideTile {
   title: string;
   icon: string | null;
   href: string | null;
-  size: TileSize;
   action: TileAction;
 }
 
@@ -146,7 +145,10 @@ export interface Icp {
 }
 
 export interface AppPage {
+  /** Document title. */
   title: string;
+  /** Label next to the logo in the header. */
+  brand: string;
 }
 
 /** Column width in tile units; the board packs groups into these columns. */
