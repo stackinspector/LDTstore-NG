@@ -1,48 +1,58 @@
 - name: live
   title: 直播间
   tiles:
-    - action: r
+    - tile: wide
+      action: r
       name: live-room
       title: 进入直播间
-    - action: r
+    - tile: small
+      action: r
       name: live-rec-yjws
       icon: live-record
       title: 阅机无数录播
-    - action: r
+    - tile: small
+      action: r
       name: live-rec-other
       icon: live-record
       title: 其他录播
-    - action: r
+    - tile: wide
+      action: r
       name: live-faq-1
       icon: live-faq
       title: 常见问题FAQ
 - name: yjws
   title: 阅机无数
   tiles:
-    - action: r
+    - tile: wide
+      action: r
       name: yjws-newtopic
       icon: topic
       title: 进入话题
-    - action: r
+    - tile: small
+      action: r
       name: yjws-spec-31
       icon: spec
       title: 话题规范
-    - action: r
+    - tile: wide
+      action: r
       name: yjws-vspec-1
       icon: spec
       title: 投稿规范
 - name: icu
   title: 装机ICU
   tiles:
-    - action: r
+    - tile: wide
+      action: r
       name: icu-newtopic
       icon: topic
       title: 进入话题
-    - action: r
+    - tile: small
+      action: r
       name: icu-spec-1
       icon: spec
       title: 投稿规范
-    - action: r
+    - tile: wide
+      action: r
       name: icu-spec-11
       icon: spec
       title: 投稿规范补充
@@ -54,6 +64,7 @@
   title: 站外官方账号
   templated:
     template:
+      tile: small
       action: r
     tiles:
       - outer-zh

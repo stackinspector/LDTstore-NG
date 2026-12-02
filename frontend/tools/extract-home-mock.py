@@ -62,8 +62,7 @@ def tile_of(item: dict, *, board: bool = False) -> dict:
         "href": href_of(item),
         "action": action_of(item),
     }
-    if board:
-        tile["size"] = item["tile"]
+    tile["size"] = item["tile"]
     return tile
 
 
@@ -79,6 +78,7 @@ def side_of(entry: dict) -> dict:
         template = templated["template"]
         for name in templated["tiles"]:
             item = {
+                "tile": template["tile"],
                 "action": template["action"],
                 "name": name,
                 "title": "",

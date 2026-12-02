@@ -70,11 +70,12 @@ export interface ToolList {
   cross_notes?: Record<string, string>;
 }
 
-/** A tile shown inside a side panel (rendered as the grey 3-column matrix). */
+/** A tile shown inside a side panel: grey matrix, three units wide. */
 export interface SideTile {
   title: string;
   icon: string | null;
   href: string | null;
+  size: TileSize;
   action: TileAction;
 }
 

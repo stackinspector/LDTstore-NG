@@ -36,6 +36,8 @@ export interface PlacedGroup {
   title?: string;
   cells: Cell[];
   rows: number;
+  /** A later segment of a group that was split across columns. */
+  continued?: boolean;
 }
 
 export interface BoardColumn {
@@ -119,11 +121,17 @@ export function layoutBoard(
         if (cell.y + cell.h > offset + take) take = Math.max(1, cell.y - offset);
       }
 
+      // each segment lives in its own grid, so rows restart at zero there
       const cells = packed.cells
         .filter((cell) => cell.y >= offset && cell.y < offset + take)
-        .map((cell) => ({ ...cell, y: cell.y - offset + row }));
+        .map((cell) => ({ ...cell, y: cell.y - offset }));
 
-      column!.groups.push({ title: first ? group.title : undefined, cells, rows: row + take });
+      column!.groups.push({
+        title: group.title,
+        cells,
+        rows: row + take,
+        continued: !first,
+      });
       column!.rows = row + take;
       offset += take;
       row += take;

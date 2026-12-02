@@ -25,7 +25,7 @@ import type {
 } from "../types.ts";
 import { Markdown, MarkdownInline } from "../components/Markdown.tsx";
 import { Icon } from "../components/Sprite.tsx";
-import { hue, layoutBoard } from "../lib/board.ts";
+import { hue, layoutBoard, packGroup } from "../lib/board.ts";
 
 type View = "tiles" | "all";
 type Tab = "tool" | "link";
@@ -81,30 +81,41 @@ function TileCard(
   );
 }
 
-/** A side panel's links, in the same grey 3-column matrix as a tool's tiles. */
+/** A side panel's tiles: the grey matrix, three units wide, sizes preserved. */
 function SideTiles(props: { tiles: SideTile[] }) {
+  const tiles: Tile[] = props.tiles.map((tile, index) => ({
+    ...tile,
+    id: tile.title || `side-${index}`,
+  }));
+  const group = packGroup(undefined, tiles, 3);
+
   return (
-    <div class="link-tiles">
-      {props.tiles.map((tile, index) => {
+    <div class="side-tiles">
+      {group.cells.map((cell) => {
         const body = (
           <>
-            {tile.icon ? <img src={tile.icon} alt="" loading="lazy" /> : null}
-            {tile.title ? <span>{tile.title}</span> : null}
+            {cell.tile.icon ? <img src={cell.tile.icon} alt="" loading="lazy" /> : null}
+            {cell.tile.title ? <span>{cell.tile.title}</span> : null}
           </>
         );
-        return tile.href
+        const className = `side-tile${cell.tile.title ? "" : " notext"}`;
+        const style = {
+          gridColumn: `${cell.x + 1} / span ${cell.w}`,
+          gridRow: `${cell.y + 1} / span ${cell.h}`,
+        };
+        return cell.tile.href
           ? (
             <a
-              key={index}
-              class="link-tile"
-              href={tile.href}
+              class={className}
+              style={style}
+              href={cell.tile.href}
               target="_blank"
               rel="noopener"
             >
               {body}
             </a>
           )
-          : <span class="link-tile">{body}</span>;
+          : <span class={className} style={style}>{body}</span>;
       })}
     </div>
   );
@@ -120,7 +131,16 @@ function Board(props: { content: AppRuntime; onOpen: (item: TileLike) => void })
         <div class="column">
           {column.groups.map((group) => (
             <section class="group">
-              {group.title ? <h2 class="group-title">{group.title}</h2> : null}
+              {group.title
+                ? (
+                  <h2
+                    class={group.continued ? "group-title ghost" : "group-title"}
+                    aria-hidden={group.continued}
+                  >
+                    {group.title}
+                  </h2>
+                )
+                : null}
               <div class="grid">
                 {group.cells.map((cell) => (
                   <TileCard

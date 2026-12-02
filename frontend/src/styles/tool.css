@@ -218,17 +218,10 @@ a {
 .board {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--col-gap);
-  box-sizing: border-box;
-  min-height: calc(100vh - 60px);
   margin: 0 auto;
   padding: 26px 20px 90px;
-}
-
-/* the home page has no top bar, so the board owns the whole viewport */
-html[data-page="home"] .board {
-  min-height: 100vh;
 }
 
 .column {
@@ -236,6 +229,10 @@ html[data-page="home"] .board {
   flex-direction: column;
   gap: 20px;
   width: calc(var(--u) * var(--col-units) + var(--gap) * (var(--col-units) - 1));
+}
+
+.group-title.ghost {
+  visibility: hidden;
 }
 
 .group-title {
@@ -700,6 +697,51 @@ html[data-page="home"] .board {
 
 /* websites_tile: a three-column matrix inside a tool detail, grey like the icon
    plates so the coloured icons keep reading */
+
+.side-tiles {
+  --side-u: min(132px, calc((min(460px, 94vw) - 40px - 2 * var(--gap)) / 3));
+
+  display: grid;
+  grid-template-columns: repeat(3, var(--side-u));
+  grid-auto-rows: var(--side-u);
+  gap: var(--gap);
+  margin: 16px 0 4px;
+}
+
+.side-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.side-tile:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.side-tile img {
+  width: 46%;
+  height: 46%;
+  object-fit: contain;
+}
+
+.side-tile span {
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
+  max-width: 90%;
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.side-tile.notext img {
+  width: 54%;
+  height: 54%;
+}
 
 .link-tiles {
   display: grid;

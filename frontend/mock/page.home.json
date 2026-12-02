@@ -141,7 +141,8 @@
      "href": "//r.ldt.pc.wiki/r/live-room/",
      "action": {
       "kind": "none"
-     }
+     },
+     "size": "wide"
     },
     {
      "id": "阅机无数录播",
@@ -150,7 +151,8 @@
      "href": "//r.ldt.pc.wiki/r/live-rec-yjws/",
      "action": {
       "kind": "none"
-     }
+     },
+     "size": "small"
     },
     {
      "id": "其他录播",
@@ -159,7 +161,8 @@
      "href": "//r.ldt.pc.wiki/r/live-rec-other/",
      "action": {
       "kind": "none"
-     }
+     },
+     "size": "small"
     },
     {
      "id": "常见问题FAQ",
@@ -168,7 +171,8 @@
      "href": "//r.ldt.pc.wiki/r/live-faq-1/",
      "action": {
       "kind": "none"
-     }
+     },
+     "size": "wide"
     }
    ]
   },
@@ -182,7 +186,8 @@
      "href": "//r.ldt.pc.wiki/r/yjws-newtopic/",
      "action": {
       "kind": "none"
-     }
+     },
+     "size": "wide"
     },
     {
      "id": "话题规范",
@@ -191,7 +196,8 @@
      "href": "//r.ldt.pc.wiki/r/yjws-spec-31/",
      "action": {
       "kind": "none"
-     }
+     },
+     "size": "small"
     },
     {
      "id": "投稿规范",
@@ -200,7 +206,8 @@
      "href": "//r.ldt.pc.wiki/r/yjws-vspec-1/",
      "action": {
       "kind": "none"
-     }
+     },
+     "size": "wide"
     }
    ]
   },
@@ -214,7 +221,8 @@
      "href": "//r.ldt.pc.wiki/r/icu-newtopic/",
      "action": {
       "kind": "none"
-     }
+     },
+     "size": "wide"
     },
     {
      "id": "投稿规范",
@@ -223,7 +231,8 @@
      "href": "//r.ldt.pc.wiki/r/icu-spec-1/",
      "action": {
       "kind": "none"
-     }
+     },
+     "size": "small"
     },
     {
      "id": "投稿规范补充",
@@ -232,7 +241,8 @@
      "href": "//r.ldt.pc.wiki/r/icu-spec-11/",
      "action": {
       "kind": "none"
-     }
+     },
+     "size": "wide"
     }
    ]
   },
@@ -250,7 +260,8 @@
      "href": "//r.ldt.pc.wiki/r/outer-zh/",
      "action": {
       "kind": "none"
-     }
+     },
+     "size": "small"
     },
     {
      "id": "outer-yt",
@@ -259,7 +270,8 @@
      "href": "//r.ldt.pc.wiki/r/outer-yt/",
      "action": {
       "kind": "none"
-     }
+     },
+     "size": "small"
     },
     {
      "id": "outer-wb",
@@ -268,7 +280,8 @@
      "href": "//r.ldt.pc.wiki/r/outer-wb/",
      "action": {
       "kind": "none"
-     }
+     },
+     "size": "small"
     },
     {
      "id": "outer-mz",
@@ -277,7 +290,8 @@
      "href": "//r.ldt.pc.wiki/r/outer-mz/",
      "action": {
       "kind": "none"
-     }
+     },
+     "size": "small"
     },
     {
      "id": "outer-zm",
@@ -286,7 +300,8 @@
      "href": "//r.ldt.pc.wiki/r/outer-zm/",
      "action": {
       "kind": "none"
-     }
+     },
+     "size": "small"
     }
    ]
   },
