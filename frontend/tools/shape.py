@@ -21,8 +21,11 @@ import json
 import re
 from pathlib import Path
 
+import handlist_min
+
 HERE = Path(__file__).resolve().parent
 FRONTEND = HERE.parent
+BASE = FRONTEND.parent
 RAW = FRONTEND / "../build/raw"
 OUT = FRONTEND / "mock"
 
@@ -182,11 +185,13 @@ def shape(plain: dict, tool: dict) -> tuple[dict, dict, dict]:
         },
     }
 
+    # the plain page config is authored in handlist now, same as the processor reads it
+    plain_handlist = handlist_min.load(BASE / "data/public/plain.handlist")
     page_plain = {
-        "title": plain["page"]["title"],
+        "title": plain_handlist["title"],
         "intro": {
-            "title": plain["page"]["intro"]["title"],
-            "text_md": md(plain["page"]["intro"]["body"]),
+            "title": plain_handlist["intro"]["title"],
+            "text_md": plain_handlist["intro"]["text"],
         },
     }
 

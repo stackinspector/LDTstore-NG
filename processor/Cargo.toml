@@ -1,0 +1,9 @@
+[package]
+name = "ldtstore-data-processor"
+version = "0.1.0"
+edition = "2021"
+description = "Turn the authored handlist data into the content IR the frontend renders"
+
+[dependencies]
+handlist = { git = "https://github.com/Berylsoft/handlist", rev = "23d0b60" }
+serde_json = { version = "1", features = ["preserve_order"] }

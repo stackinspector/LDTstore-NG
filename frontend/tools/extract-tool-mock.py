@@ -268,10 +268,13 @@ def main(argv: list[str]) -> int:
     # The authored list lives in data/tool/tools.handlist; only the template
     # metadata is needed here (the links themselves come from the plain page).
     templated: dict[str, dict] = {}
+    icons: dict[str, str] = {}
     for group in handlist_min.load(BASE / "data/tool/tools.handlist"):
         for item in group.get("list", []):
             if not isinstance(item, dict):
                 continue
+            if item.get("icon"):
+                icons[item["name"]] = f"//s0.ldt.pc.wiki/image/icon-tool/{item['icon']}.webp"
             block = item.get("templated_tiles")
             if not block:
                 continue
@@ -290,6 +293,10 @@ def main(argv: list[str]) -> int:
             tool["noIcon"] = True
         if tid in tool_icons:
             tool["icon"] = tool_icons[tid]
+        # the authored handlist overrides the icon even when the legacy page did
+        # not use it (e.g. vcrt-latest -> vcrtpack)
+        if tid in icons:
+            tool["icon"] = icons[tid]
 
     payload = {
         "board": board,

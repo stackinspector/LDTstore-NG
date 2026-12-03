@@ -83,6 +83,7 @@
 | 分组跨列 | 组从新行开始；一列装不下时折到下一列，标题只跟随第一段（首页只有一个分组，因此标题只出现一次） |
 | 侧栏磁贴 | 灰色 3 格宽矩阵，磁贴保留 `small/wide` 尺寸并按首次适配堆叠（与旧版侧栏一致） |
 | 首页数据 | `data/home/major.handlist` 改为"每项一列、`tile` 即尺寸"的新格式；`sides.handlist` 的尺寸同步为 small/wide |
+| data-processor | 第一版完成：`processor/`（Rust + handlist）读 `data/*.handlist`，产出 `build/ir/*.json`；与 `frontend/mock/` 语义一致，前端两种来源构建产物逐字节相同。逻辑对照与已知差异见 `processor/README.md` |
 | IR 来源 | 构建读 `IR_DIR`（默认 `mock/`）；data-processor 输出到 `build/ir/` 后只需改环境变量，`mock/` 降级为快照测试的期望值 |
 | handlist 内容 | 数据文件里**不再有 HTML**，全部 Markdown；换行即换行（不走 CommonMark 软换行），空行分段。迁移脚本 `tools/html-to-md.py` |
 | 内部名称 | 统一由开关控制：工具行 id、分类行 id、**链接的 `[r2] xxx` 路由标签**、plain 页的链接标签 |

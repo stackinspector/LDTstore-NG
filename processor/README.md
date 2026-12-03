@@ -1,0 +1,91 @@
+# ldtstore-data-processor
+
+把 `ldtstore-ng/data/**/*.handlist` 编译成前端消费的内容 IR（`content.json` +
+每页一份 `page.*.json`）。前端用 `IR_DIR=../build/ir/ deno task build` 即可直接从
+这里构建，产物与读取 `frontend/mock/` 时**逐字节相同**。
+
+```
+data/*.handlist ──► processor ──► build/ir/{content,page.tool,page.home,page.classic,page.plain}.json
+                                        │
+                                        ▼
+                              frontend build（IR_DIR 指向 build/ir）
+```
+
+## 用法
+
+```bash
+cd ldtstore-ng/processor
+cargo run --release                 # 默认 -d ../data -o ../build/ir
+cargo run --release -- -d <data> -o <out>
+```
+
+`handlist` 不打算发布到 crates.io，因此依赖**锁定到具体 commit**：
+
+```toml
+handlist = { git = "https://github.com/Berylsoft/handlist", rev = "23d0b60" }
+```
+
+`Cargo.lock` 里记录了完整的 commit hash（`23d0b60f39e8…`），构建可复现。升级 handlist 时
+改 `rev` 并重新生成 lock 即可（首次构建需要能访问 GitHub）。
+
+## 输入 → 输出
+
+| 输入 | 输出字段 |
+|---|---|
+| `tool/tools.handlist` | `content.json`：`lists`、`group_order`、`tools`、`search` |
+| `tool/sides.handlist` + `public/sides.handlist` | `content.json.sides` |
+| `tool/major.handlist` | `page.tool.json.board` |
+| `tool/category.handlist` | `page.tool.json.views` |
+| `home/major.handlist` | `page.home.json.board` |
+| `home/sides.handlist` + `public/sides.handlist` | `page.home.json.sides` |
+| `legacy/classic.handlist` | `page.classic.json.nodes` |
+| `public/plain.handlist` | `page.plain.json` |
+
+## 与旧 codegen 的逻辑对照
+
+旧实现见 `ldtstore-homepage/codegen/codegen.rs`（`tool_groups` / `tool_links` /
+`tool` / `tools_plain` / `classic`）。
+
+| 旧逻辑 | 现在 |
+|---|---|
+| `tool_groups()`：组的 `single = 无 name 且 list 长度 1`，`title` 缺省用唯一工具的标题 | `groups()`，一致 |
+| `tool.no_icon.or(group.no_icon)` | 组级 `no_icon` 传给组内全部工具（`doc` 组即如此） |
+| `index` 排除 `non-index`，`all` 仍包含 | **有意改变**：隐藏组进入 `lists` 并带 `hidden: true`，同时保留在 `group_order`；前端图形页过滤、简洁版照常渲染（修掉旧版死锚点） |
+| `cross` / `cross_top` 第二遍按目标组回填 | 同样第二遍按目标组回填，顺序 = 组顺序 × 组内工具顺序 |
+| `cross_notice`：工具级 map + 组级标题 | `**组标题**\n工具正文`（与旧简洁版渲染一致） |
+| `category`：从 tab 磁贴的 `action: category` 取标题，成员来自工具的 `category` | 一致；类别按 id 排序（旧实现是 ordered/BTree map，输出已排序） |
+| `all` 搜索索引 = `title + keywords` | 一致，按文本排序；旧版重复键会 panic，新版保留重复（见"待定"） |
+| `tool_links()`：`website`→`r2/{name}`、`websites`→`r2/{name}-{key}`、`downloads`→`r2/{name}-d-{key}`、`mirror`→`mirror/{name}`、`mirrors`→`mirror/{name}-{key}`；图标 link/download | 一致；`websites` 的值可以是数字（1 官方 / 2 首发 / 3 网页 / 4 非官方，旧版输出 HTML，现在输出 `**非官方**页面` 的 Markdown） |
+| `websites_tile` + template | 改成 `templated_tiles`：`kind: websites\|downloads` 决定 `r2`/`mirror` 与图标，`icon_type: tool` 决定图标取自 `icon-tool/`；目标的命名规则是 `{工具}-{id}`（与旧的 `drv-intel` 一致）。工具侧只产出**一份 links** + `link_layout: tiles`，不再另存磁贴数组 |
+| `tool()` 的图标：`icon` 覆盖，否则用 name | 一致（`icon-tool/{icon or name}.webp`） |
+| `classic()`：button/text/list，`onclick="detail()"` | 类型一致；列表改 `<details>`；`text.footer` 改为可选，列表禁止嵌套（类型与生成器双重约束） |
+| 简洁版章节来自 `index`、目录来自 `groups` | 前端改为两者都从 `group_order` 派生（隐藏组的目录项不再指向空章节） |
+
+## 有意的差异
+
+1. **隐藏组是一等公民**：`lists` 带 `hidden` 字段，`group_order` 包含它。
+2. **磁贴矩阵不再复制链接**：`templated_tiles` 只生成 `links` + `link_layout`。
+3. **`text.footer` 可选**、**列表不可嵌套**（对比 `ldtstore/build/build.ts` 的原始类型）。
+4. 简单版页面配置移入 `data/public/plain.handlist`（旧版从旧 HTML 里提取）。
+
+## 待定 / 未实现
+
+- `downloads_groups`（分组下载）未实现——当前数据没有用到；需要 IR 增加"分组"概念。
+- `cross` 指向隐藏组：旧版会 `unwrap()` panic，现在会静默写进隐藏组的 `cross`（图形页永远不显示）。建议下一版改成报错。
+- 搜索索引重复文本：旧版 panic，新版保留。
+- 页面级常量（`page.tool`/`page.home` 的标题、品牌、页脚链接）仍写在 `pages.rs` 里，等页面级 handlist 出现后移入数据。
+- `mirror` 的 active/locked/synced 只判断"是否存在"，与旧版一致。
+
+## 验证
+
+```bash
+cd ldtstore-ng
+cargo run --manifest-path processor/Cargo.toml --release
+python3 /tmp/cmp.py build/ir/content.json frontend/mock/content.json   # 0 diff
+# 前端用两份 IR 构建，产物逐字节相同
+cd frontend
+IR_DIR=../build/ir/ deno task build
+```
+
+五个 IR 文件与 `frontend/mock/*.json` 语义完全一致；两种来源构建出的 `build/dist/`
+哈希相同。

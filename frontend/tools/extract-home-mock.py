@@ -52,15 +52,14 @@ def tile_of(item: dict, *, board: bool = False) -> dict:
     """One tile. Board tiles carry a size; side-panel tiles use a fixed grid."""
     name = item.get("name", "")
     icon = item.get("icon", name)
-    tile = {
+    return {
         "id": item["title"] or name,
         "title": item.get("title", ""),
         "icon": ICON.format(name=icon) if icon else None,
+        "size": item["tile"],
         "href": href_of(item),
         "action": action_of(item),
     }
-    tile["size"] = item["tile"]
-    return tile
 
 
 def side_of(entry: dict) -> dict:
@@ -90,9 +89,10 @@ def side_of(entry: dict) -> dict:
 def main() -> int:
     board = []
     for group in handlist_min.load(BASE / "data/home/major.handlist"):
-        entry: dict = {"tiles": [tile_of(item, board=True) for item in group["tiles"]]}
+        entry: dict = {}
         if group.get("title"):
             entry["title"] = group["title"]
+        entry["tiles"] = [tile_of(item, board=True) for item in group["tiles"]]
         board.append(entry)
 
     sides = {}

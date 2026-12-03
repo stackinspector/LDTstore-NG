@@ -2406,7 +2406,7 @@
      "target": "vcrt-latest-d-ARM64"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/vcrt-latest.webp"
+   "icon": "//s0.ldt.pc.wiki/image/icon-tool/vcrtpack.webp"
   },
   "vcrtpack": {
    "id": "vcrtpack",
