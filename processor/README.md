@@ -11,12 +11,38 @@ data/*.handlist ──► processor ──► build/ir/{content,page.tool,page.h
                               frontend build（IR_DIR 指向 build/ir）
 ```
 
+## 类型来源（唯一的）
+
+| 位置 | 内容 | 派生 |
+|---|---|---|
+| `src/model.rs` | handlist 的输入模型（serde + schemars） | `data/schema/*.schema.json`（`handlist check --schema` 用） |
+| `src/ir.rs` | 内容 IR（serde + ts-rs） | `frontend/src/types.ts` |
+
+```bash
+cd ldtstore-ng/processor
+cargo run --release -- -s ../data/schema        # 重新生成 JSON Schema
+TS_RS_EXPORT_DIR=../frontend/src cargo test      # 重新生成 frontend/src/types.ts
+```
+
+JSON Schema 与 TypeScript 类型都不再手写：改 Rust 结构体 → 重新生成即可。
+
 ## 用法
 
 ```bash
 cd ldtstore-ng/processor
 cargo run --release                 # 默认 -d ../data -o ../build/ir
 cargo run --release -- -d <data> -o <out>
+```
+
+校验数据（用 Rust 生成的 schema）：
+
+```bash
+handlist check --schema ../data/schema/tools.schema.json    ../data/tool/tools.handlist
+handlist check --schema ../data/schema/tiles.schema.json    ../data/tool/major.handlist ../data/home/major.handlist
+handlist check --schema ../data/schema/sides.schema.json    ../data/tool/sides.handlist ../data/home/sides.handlist ../data/public/sides.handlist
+handlist check --schema ../data/schema/category.schema.json ../data/tool/category.handlist
+handlist check --schema ../data/schema/classic.schema.json  ../data/legacy/classic.handlist
+handlist check --schema ../data/schema/plain.schema.json    ../data/public/plain.handlist
 ```
 
 `handlist` 不打算发布到 crates.io，因此依赖**锁定到具体 commit**：
@@ -78,14 +104,11 @@ handlist = { git = "https://github.com/Berylsoft/handlist", rev = "23d0b60" }
 
 ## 验证
 
-```bash
-cd ldtstore-ng
-cargo run --manifest-path processor/Cargo.toml --release
-python3 /tmp/cmp.py build/ir/content.json frontend/mock/content.json   # 0 diff
-# 前端用两份 IR 构建，产物逐字节相同
-cd frontend
-IR_DIR=../build/ir/ deno task build
-```
+- 五个 IR 文件与 `frontend/mock/*.json` 语义完全一致；
+- 前端分别用 `mock/` 和 `build/ir/` 构建，`build/dist/` 的 11 个文件哈希相同；
+- 六个 handlist 文件都能通过对应 schema 的校验。
 
-五个 IR 文件与 `frontend/mock/*.json` 语义完全一致；两种来源构建出的 `build/dist/`
-哈希相同。
+```bash
+cd ldtstore-ng/processor && cargo run --release
+cd ../frontend && IR_DIR=../build/ir/ deno task build
+```

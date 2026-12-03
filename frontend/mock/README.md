@@ -15,7 +15,8 @@ snapshot/…/tool/{plain,index}.html     旧站产物（黄金快照）
 两个页面共用一份 `assets/app.js`：`content.kind` 为 `tool` 或 `home`，决定外壳；其余字段同构。
 > `build/raw/*.json` 是这次逆向旧站时的中间产物（旧的 `toc`/`sections`/`hero`/`all` 结构、
 > 字符串里还带 HTML），只被 `tools/shape.py` 消费，processor 落地后即可删除。
-> `frontend/src/types.ts` 与这里的三个文件一一对应。
+> `frontend/src/types.ts` 由 `processor/src/ir.rs` 经 ts-rs 生成（`TS_RS_EXPORT_DIR=../frontend/src cargo test`），
+> 不再手写；handlist 的 JSON Schema 由 `processor/src/model.rs` 经 schemars 生成（`cargo run -- -s ../data/schema`）。
 > 构建通过 `IR_DIR` 选择来源（默认 `mock/`）；processor 落地后指向 `build/ir/` 即可。
 
 ## 文件职责

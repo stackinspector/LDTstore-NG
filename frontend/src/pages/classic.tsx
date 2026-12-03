@@ -9,17 +9,10 @@
  * saved or served on its own.
  */
 import { MarkdownInline } from "../components/Markdown.tsx";
-import type {
-  ClassicButton,
-  ClassicList,
-  ClassicNode,
-  ClassicText,
-  Icp,
-  PageClassic,
-} from "../types.ts";
+import type { ClassicList, ClassicNode, ClassicSubNode, Icp, PageClassic } from "../types.ts";
 
 /** Buttons and texts only: lists do not nest, which the types enforce. */
-function SubNodeView(props: { node: ClassicButton | ClassicText }) {
+function SubNodeView(props: { node: ClassicSubNode }) {
   return <NodeView node={props.node} />;
 }
 

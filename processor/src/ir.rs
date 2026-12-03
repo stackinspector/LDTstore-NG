@@ -1,0 +1,423 @@
+//! Typed content IR: the only place the JavaScript-facing shapes are defined.
+//!
+//! `serde` produces the JSON the processor writes; `ts-rs` exports
+//! `frontend/src/types.ts` from the very same definitions
+//! (`TS_RS_EXPORT_DIR=../frontend/src cargo test`).
+
+use indexmap::IndexMap;
+use serde::Serialize;
+use ts_rs::TS;
+
+const EXPORT: &str = "types.ts";
+
+// ---------------------------------------------------------------------------
+// tools
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, Copy, Serialize, TS)]
+#[serde(rename_all = "lowercase")]
+#[ts(export, export_to = "types.ts")]
+pub enum LinkIcon {
+    Link,
+    Download,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, TS)]
+#[serde(rename_all = "lowercase")]
+#[ts(export, export_to = "types.ts")]
+pub enum LinkRoute {
+    R,
+    R2,
+    Mirror,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct Link {
+    pub href: String,
+    pub label_md: String,
+    pub icon: LinkIcon,
+    pub route: LinkRoute,
+    pub target: String,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, TS)]
+#[serde(rename_all = "lowercase")]
+#[ts(export, export_to = "types.ts")]
+pub enum TileSize {
+    Small,
+    Wide,
+    Large,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, TS)]
+#[serde(rename_all = "lowercase")]
+#[ts(export, export_to = "types.ts")]
+pub enum TileActionKind {
+    Tool,
+    Category,
+    Side,
+    None,
+    #[allow(dead_code)] // part of the TS type, unused by the processor
+    Link,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct TileAction {
+    pub kind: TileActionKind,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub target: Option<String>,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, TS)]
+#[serde(rename_all = "lowercase")]
+#[ts(export, export_to = "types.ts")]
+pub enum LinkLayout {
+    Tiles,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, TS)]
+#[serde(rename_all = "lowercase")]
+#[ts(export, export_to = "types.ts")]
+pub enum IconType {
+    Tool,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct Tool {
+    pub id: String,
+    pub title: String,
+    pub description_md: String,
+    pub notice_md: Option<String>,
+    pub links: Vec<Link>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub icon: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub no_icon: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub link_layout: Option<LinkLayout>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub tile_icon_type: Option<IconType>,
+}
+
+// ---------------------------------------------------------------------------
+// lists
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, Copy, Serialize, TS)]
+#[serde(rename_all = "lowercase")]
+#[ts(export, export_to = "types.ts")]
+pub enum ListKind {
+    Group,
+    Category,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct ToolList {
+    pub kind: ListKind,
+    pub title: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub single: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub hidden: Option<bool>,
+    pub ids: Vec<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub cross: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub cross_top: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    #[ts(type = "Record<string, string>")]
+    pub cross_notes: Option<IndexMap<String, String>>,
+}
+
+// ---------------------------------------------------------------------------
+// panels
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct SideTile {
+    pub id: String,
+    pub title: String,
+    pub icon: Option<String>,
+    pub size: TileSize,
+    pub href: Option<String>,
+    pub action: TileAction,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct Side {
+    pub title: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub text_md: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub tiles: Option<Vec<SideTile>>,
+}
+
+// ---------------------------------------------------------------------------
+// content
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct SearchEntry {
+    pub text: String,
+    pub tool: String,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct Content {
+    #[ts(type = "Record<string, ToolList>")]
+    pub lists: IndexMap<String, ToolList>,
+    pub group_order: Vec<String>,
+    #[ts(type = "Record<string, Tool>")]
+    pub tools: IndexMap<String, Tool>,
+    pub search: Vec<SearchEntry>,
+    #[ts(type = "Record<string, Side>")]
+    pub sides: IndexMap<String, Side>,
+}
+
+// ---------------------------------------------------------------------------
+// boards and category tabs
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct TileLike {
+    pub title: String,
+    pub icon: Option<String>,
+    pub href: Option<String>,
+    pub action: TileAction,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct Tile {
+    pub id: String,
+    pub title: String,
+    pub icon: Option<String>,
+    pub size: TileSize,
+    pub href: Option<String>,
+    pub action: TileAction,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct BoardGroup {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub title: Option<String>,
+    pub tiles: Vec<Tile>,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct CategoryGroup {
+    pub title: String,
+    pub items: Vec<TileLike>,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct CategoryTab {
+    pub title: String,
+    pub groups: Vec<CategoryGroup>,
+}
+
+// ---------------------------------------------------------------------------
+// pages
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct AppPage {
+    pub title: String,
+    pub brand: String,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct FooterLink {
+    pub label_md: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub side: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub href: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct Footer {
+    pub copyright_md: String,
+    pub links: Vec<FooterLink>,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, TS)]
+#[serde(rename_all = "lowercase")]
+#[ts(export, export_to = "types.ts")]
+pub enum ToolPageKind {
+    Tool,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct PageTool {
+    pub kind: ToolPageKind,
+    pub page: AppPage,
+    pub board: Vec<BoardGroup>,
+    #[ts(type = "Record<string, CategoryTab>")]
+    pub views: IndexMap<String, CategoryTab>,
+    pub footer: Footer,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, TS)]
+#[serde(rename_all = "lowercase")]
+#[ts(export, export_to = "types.ts")]
+pub enum HomePageKind {
+    Home,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct PageHome {
+    pub kind: HomePageKind,
+    pub page: AppPage,
+    pub board: Vec<BoardGroup>,
+    #[ts(type = "Record<string, Side>")]
+    pub sides: IndexMap<String, Side>,
+    pub footer: Footer,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct PagePlain {
+    pub title: String,
+    pub intro: PlainIntro,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct PlainIntro {
+    pub title: String,
+    pub text_md: String,
+}
+
+/// What the tool page island fetches: page layout plus shared content.
+#[allow(dead_code)] // exported to TS, built by the frontend
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct ToolRuntime {
+    #[serde(flatten)]
+    pub content: Content,
+    #[serde(flatten)]
+    pub page: PageTool,
+}
+
+#[allow(dead_code, clippy::large_enum_variant)]
+#[derive(Debug, Clone, Serialize, TS)]
+#[serde(untagged)]
+#[ts(export, export_to = "types.ts")]
+pub enum AppRuntime {
+    Tool(ToolRuntime),
+    Home(PageHome),
+}
+
+// ---------------------------------------------------------------------------
+// classic
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct ClassicButton {
+    pub text: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub target: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct ClassicText {
+    pub text: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub footer: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub notice: Option<bool>,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[serde(tag = "type", rename_all = "lowercase")]
+#[ts(export, export_to = "types.ts")]
+pub enum ClassicSubNode {
+    Button(ClassicButton),
+    Text(ClassicText),
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[serde(tag = "type", rename_all = "lowercase")]
+#[ts(export, export_to = "types.ts")]
+pub enum ClassicNode {
+    Button(ClassicButton),
+    Text(ClassicText),
+    List(ClassicList),
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct ClassicList {
+    pub id: String,
+    pub text: String,
+    pub content: Vec<ClassicSubNode>,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, TS)]
+#[serde(rename_all = "lowercase")]
+#[ts(export, export_to = "types.ts")]
+pub enum ClassicPageKind {
+    Classic,
+}
+
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct PageClassic {
+    pub kind: ClassicPageKind,
+    pub title: String,
+    pub nodes: Vec<ClassicNode>,
+}
+
+// ---------------------------------------------------------------------------
+// build-time values that also appear in the frontend
+// ---------------------------------------------------------------------------
+
+/// Registration record baked into a page's footer.
+#[allow(dead_code)] // exported to TS, built by the frontend
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct Icp {
+    pub text: String,
+    pub href: String,
+}
+
+#[allow(dead_code)]
+const _EXPORT_MARKER: &str = EXPORT;

@@ -153,12 +153,13 @@ function Board(props: { content: AppRuntime; onOpen: (item: TileLike) => void })
 }
 
 function AllApps(props: {
-  views: { tool: CategoryTab; link: CategoryTab };
+  views: Record<string, CategoryTab>;
   tab: Tab;
   onTab: (tab: Tab) => void;
   onOpen: (item: TileLike) => void;
 }) {
   const { views, tab, onTab, onOpen } = props;
+  const active = views[tab] ?? { title: "", groups: [] };
 
   return (
     <div class="view">
@@ -175,7 +176,7 @@ function AllApps(props: {
         ))}
       </div>
       <div class="all">
-        {views[tab].groups.map((group) => (
+        {active.groups.map((group) => (
           <section class="all-group">
             <h3>{group.title}</h3>
             <ul>

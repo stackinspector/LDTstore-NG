@@ -32,11 +32,13 @@
   "fmt": {
     "lineWidth": 100,
     "exclude": [
+      "src/types.ts",
       "mock/"
     ]
   },
   "lint": {
     "exclude": [
+      "src/types.ts",
       "mock/"
     ]
   }

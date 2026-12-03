@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Array_of_TileGroup",
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/TileGroup"
+  },
+  "definitions": {
+    "Tile": {
+      "description": "One entry of `tool/major.handlist`.",
+      "type": "object",
+      "required": [
+        "action",
+        "tile"
+      ],
+      "properties": {
+        "action": {
+          "description": "`r`, `r2`, `mirror`, `path`, `subdomain`, `side`, `tool`, `category`, `none`",
+          "type": "string"
+        },
+        "icon": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "path": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "subdomain": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tile": {
+          "description": "`small` / `wide` / `large`",
+          "type": "string"
+        },
+        "title": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "TileGroup": {
+      "description": "A board group; entries without a title have no caption.",
+      "type": "object",
+      "required": [
+        "tiles"
+      ],
+      "properties": {
+        "tiles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Tile"
+          }
+        },
+        "title": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

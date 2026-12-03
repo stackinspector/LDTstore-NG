@@ -1,0 +1,260 @@
+//! Typed model of the authored handlist data.
+//!
+//! This is the single source of truth for the input shape: the processor
+//! deserializes into these types, and `--schema` derives the JSON Schema used by
+//! `handlist check --schema` from the same definitions.
+
+use indexmap::IndexMap;
+use schemars::JsonSchema;
+use serde::Deserialize;
+
+// ---------------------------------------------------------------------------
+// tool pages
+// ---------------------------------------------------------------------------
+
+/// One entry of `tool/major.handlist`.
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct Tile {
+    /// `small` / `wide` / `large`
+    pub tile: String,
+    /// `r`, `r2`, `mirror`, `path`, `subdomain`, `side`, `tool`, `category`, `none`
+    pub action: String,
+    #[serde(default)]
+    pub name: Option<String>,
+    #[serde(default)]
+    pub title: Option<String>,
+    #[serde(default)]
+    pub icon: Option<String>,
+    #[serde(default)]
+    pub path: Option<String>,
+    #[serde(default)]
+    pub subdomain: Option<String>,
+}
+
+/// A board group; entries without a title have no caption.
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct TileGroup {
+    #[serde(default)]
+    pub title: Option<String>,
+    pub tiles: Vec<Tile>,
+}
+
+/// One tool in `tool/tools.handlist`.
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct Tool {
+    pub name: String,
+    pub title: String,
+    #[serde(default)]
+    pub no_icon: Option<bool>,
+    #[serde(default)]
+    pub icon: Option<String>,
+    #[serde(default)]
+    pub description: Option<String>,
+    #[serde(default)]
+    pub notice: Option<String>,
+    #[serde(default)]
+    pub category: Option<Vec<String>>,
+    #[serde(default)]
+    pub cross: Option<Vec<String>>,
+    #[serde(default)]
+    pub cross_top: Option<Vec<String>>,
+    #[serde(default)]
+    pub keywords: Option<String>,
+    #[serde(default)]
+    pub cross_notice: Option<IndexMap<String, String>>,
+    #[serde(default)]
+    pub website: Option<LinkTitle>,
+    #[serde(default)]
+    pub websites: Option<IndexMap<String, LinkTitle>>,
+    #[serde(default)]
+    pub downloads: Option<IndexMap<String, String>>,
+    #[serde(default)]
+    pub mirror: Option<String>,
+    #[serde(default)]
+    pub mirrors: Option<IndexMap<String, String>>,
+    #[serde(default)]
+    pub templated_tiles: Option<TemplatedTiles>,
+    /// Accepted for compatibility; not consumed yet.
+    #[serde(default)]
+    #[allow(dead_code)]
+    pub columns: Option<bool>,
+}
+
+/// A tool group; a group without a `name` is presented as its single tool.
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct ToolGroup {
+    #[serde(default)]
+    pub name: Option<String>,
+    #[serde(default)]
+    pub title: Option<String>,
+    #[serde(default)]
+    pub cross_notice: Option<String>,
+    #[serde(default)]
+    pub no_icon: Option<bool>,
+    #[serde(default)]
+    pub list: Vec<Tool>,
+}
+
+/// `website` / `websites` values: a predefined link type (1-4) or free text.
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(untagged)]
+pub enum LinkTitle {
+    Type(i64),
+    Text(String),
+}
+
+/// A tool's or panel's tile matrix.
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct TemplatedTiles {
+    pub template: TileTemplate,
+    pub tiles: TemplateTiles,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct TileTemplate {
+    /// `small` / `wide` / `large`
+    pub tile: String,
+    pub action: String,
+    #[serde(default)]
+    pub icon: Option<String>,
+    /// `tool` means the icons live under `icon-tool/`
+    #[serde(default)]
+    pub icon_type: Option<String>,
+    /// `websites` (default) or `downloads`
+    #[serde(default)]
+    pub kind: Option<String>,
+}
+
+/// Either a list of ids (no captions) or a map of id → caption.
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(untagged)]
+pub enum TemplateTiles {
+    Ids(Vec<String>),
+    Captions(IndexMap<String, String>),
+}
+
+/// One panel in `tool/sides.handlist` or `home/sides.handlist`.
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct Side {
+    pub name: String,
+    pub title: String,
+    #[serde(default)]
+    pub text: Option<String>,
+    /// Small-text styling hint; not consumed yet.
+    #[serde(default)]
+    #[allow(dead_code)]
+    pub text_small: Option<bool>,
+    #[serde(default)]
+    pub tiles: Option<Vec<SideTile>>,
+    #[serde(default)]
+    pub templated_tiles: Option<TemplatedTiles>,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct SideTile {
+    pub tile: String,
+    pub action: String,
+    #[serde(default)]
+    pub name: Option<String>,
+    #[serde(default)]
+    pub title: Option<String>,
+    #[serde(default)]
+    pub icon: Option<String>,
+    #[serde(default)]
+    pub path: Option<String>,
+    #[serde(default)]
+    pub subdomain: Option<String>,
+}
+
+/// `tool/category.handlist`: the two tabs of the category view.
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct Category {
+    pub tool: CategoryTab,
+    pub link: CategoryTab,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct CategoryTab {
+    pub title: String,
+    pub content: Vec<CategoryGroup>,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct CategoryGroup {
+    pub title: String,
+    pub content: Vec<CategoryItem>,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct CategoryItem {
+    #[serde(default)]
+    pub name: Option<String>,
+    pub title: String,
+    pub action: String,
+    #[serde(default)]
+    pub icon: Option<String>,
+    #[serde(default)]
+    pub subdomain: Option<String>,
+}
+
+// ---------------------------------------------------------------------------
+// plain page
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct PlainPage {
+    pub title: String,
+    pub intro: PlainIntro,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct PlainIntro {
+    pub title: String,
+    pub text: String,
+}
+
+// ---------------------------------------------------------------------------
+// classic page
+// ---------------------------------------------------------------------------
+
+/// A root node of `legacy/classic.handlist`.
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(tag = "type", rename_all = "lowercase")]
+pub enum ClassicNode {
+    Button {
+        text: String,
+        #[serde(default)]
+        target: Option<String>,
+    },
+    Text {
+        text: String,
+        #[serde(default)]
+        footer: Option<bool>,
+        #[serde(default)]
+        notice: Option<bool>,
+    },
+    List {
+        id: String,
+        text: String,
+        content: Vec<ClassicSubNode>,
+    },
+}
+
+/// A list only contains buttons and texts: lists never nest, which the type
+/// rules out (and the legacy compiler rejected at runtime).
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(tag = "type", rename_all = "lowercase")]
+pub enum ClassicSubNode {
+    Button {
+        text: String,
+        #[serde(default)]
+        target: Option<String>,
+    },
+    Text {
+        text: String,
+        #[serde(default)]
+        footer: Option<bool>,
+        #[serde(default)]
+        notice: Option<bool>,
+    },
+}

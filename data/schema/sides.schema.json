@@ -1,0 +1,182 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Array_of_Side",
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/Side"
+  },
+  "definitions": {
+    "Side": {
+      "description": "One panel in `tool/sides.handlist` or `home/sides.handlist`.",
+      "type": "object",
+      "required": [
+        "name",
+        "title"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "templated_tiles": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/TemplatedTiles"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text_small": {
+          "description": "Small-text styling hint; not consumed yet.",
+          "default": null,
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "tiles": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/SideTile"
+          }
+        },
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "SideTile": {
+      "type": "object",
+      "required": [
+        "action",
+        "tile"
+      ],
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "icon": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "path": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "subdomain": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tile": {
+          "type": "string"
+        },
+        "title": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "TemplateTiles": {
+      "description": "Either a list of ids (no captions) or a map of id → caption.",
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "TemplatedTiles": {
+      "description": "A tool's or panel's tile matrix.",
+      "type": "object",
+      "required": [
+        "template",
+        "tiles"
+      ],
+      "properties": {
+        "template": {
+          "$ref": "#/definitions/TileTemplate"
+        },
+        "tiles": {
+          "$ref": "#/definitions/TemplateTiles"
+        }
+      }
+    },
+    "TileTemplate": {
+      "type": "object",
+      "required": [
+        "action",
+        "tile"
+      ],
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "icon": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "icon_type": {
+          "description": "`tool` means the icons live under `icon-tool/`",
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "description": "`websites` (default) or `downloads`",
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tile": {
+          "description": "`small` / `wide` / `large`",
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Array_of_ToolGroup",
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/ToolGroup"
+  },
+  "definitions": {
+    "LinkTitle": {
+      "description": "`website` / `websites` values: a predefined link type (1-4) or free text.",
+      "anyOf": [
+        {
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "TemplateTiles": {
+      "description": "Either a list of ids (no captions) or a map of id → caption.",
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "TemplatedTiles": {
+      "description": "A tool's or panel's tile matrix.",
+      "type": "object",
+      "required": [
+        "template",
+        "tiles"
+      ],
+      "properties": {
+        "template": {
+          "$ref": "#/definitions/TileTemplate"
+        },
+        "tiles": {
+          "$ref": "#/definitions/TemplateTiles"
+        }
+      }
+    },
+    "TileTemplate": {
+      "type": "object",
+      "required": [
+        "action",
+        "tile"
+      ],
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "icon": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "icon_type": {
+          "description": "`tool` means the icons live under `icon-tool/`",
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "description": "`websites` (default) or `downloads`",
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tile": {
+          "description": "`small` / `wide` / `large`",
+          "type": "string"
+        }
+      }
+    },
+    "Tool": {
+      "description": "One tool in `tool/tools.handlist`.",
+      "type": "object",
+      "required": [
+        "name",
+        "title"
+      ],
+      "properties": {
+        "category": {
+          "default": null,
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "columns": {
+          "description": "Accepted for compatibility; not consumed yet.",
+          "default": null,
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "cross": {
+          "default": null,
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "cross_notice": {
+          "default": null,
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "cross_top": {
+          "default": null,
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "downloads": {
+          "default": null,
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "icon": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "keywords": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mirror": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mirrors": {
+          "default": null,
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "name": {
+          "type": "string"
+        },
+        "no_icon": {
+          "default": null,
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "notice": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "templated_tiles": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/TemplatedTiles"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "website": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/LinkTitle"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "websites": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/definitions/LinkTitle"
+          }
+        }
+      }
+    },
+    "ToolGroup": {
+      "description": "A tool group; a group without a `name` is presented as its single tool.",
+      "type": "object",
+      "properties": {
+        "cross_notice": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Tool"
+          }
+        },
+        "name": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "no_icon": {
+          "default": null,
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "title": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}
