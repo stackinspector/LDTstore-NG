@@ -70,6 +70,12 @@ class _Reader:
     def _value(self, raw_value: str, key_indent: int):
         if raw_value == "|":
             return self.scalar(key_indent)
+        if raw_value == "null":
+            return None
+        if raw_value == "true":
+            return True
+        if raw_value == "false":
+            return False
         if raw_value == "":
             self._skip()
             current = self.peek()

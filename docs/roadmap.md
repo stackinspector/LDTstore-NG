@@ -75,6 +75,8 @@
 | 搜索 | 顶栏只留搜索图标；输入与结果都在侧栏（同旧版）。索引键是「标题 + keywords」，命中后列工具行并就地展开 |
 | 数据形状 v1 | 共享 `content.json`（lists/group_order/tools/search/sides）+ 每页 `page.*.json`；list 键带 `group:`/`category:` 前缀；`hidden` 是数据；富文本改 Markdown（`*_md`）；全 snake_case。详见 `frontend/mock/README.md` |
 | 富文本 | Markdown 子集；复制按钮写成 `[📋](copy:…)`，渲染成 `<button data-copy>`，无 JS 时降级为文本 |
+| classic 类型 | 沿用 `ldtstore/build/build.ts` 的 button/text/list；`text.footer` 改为可选，`list.content` 限定 `(button\|text)[]`（禁止嵌套列表，生成器强制）；两种变更记录在 `frontend/mock/README.md` 与 handlist 注释里 |
+| classic 页 | 纯 HTML（0 脚本）：button / text / list 三种节点，list 用原生 `<details>` 展开（旧版是 `onclick="detail()"`）；样式沿用旧版蓝色按钮；两版 HTML，有备案版用 `ldtstore.com.cn` 的 `鲁ICP备2021014114号` |
 | 多页面共用一套 JS | `assets/app.js` 同时服务 LDTools 与 LDTstore 首页，只有 `data/{tool,home}.json` 不同；`content.kind` 决定外壳（顶栏/分类/搜索只在 tool 出现） |
 | LDTstore 首页 | 与 LDTools 完全同一套布局规则：**一个分组「首页」**、11 块磁贴（large 4 / wide 5 / small 2）、4 格宽一列（横屏两列，竖屏顺次）；页头只有图标 + `LaodiTeachTips`，没有分类/搜索 |
 | 磁贴板对齐 | 严格向上对齐（设计稿如此），不做竖直居中；跨列分组的后续段不带标题，与上一列标题齐平 |

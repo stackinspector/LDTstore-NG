@@ -1,0 +1,129 @@
+/*
+ * classic 页：沿用旧 guide-page 的样式（蓝色按钮、居中、300px 宽），
+ * 唯一的改动是列表改用 <details>，不再需要脚本。
+ */
+
+body {
+  margin: 8px;
+  color-scheme: light;
+  color: #222;
+  text-align: center;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei",
+    "Source Han Sans SC", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 2em;
+  font-weight: 700;
+}
+
+img.logo {
+  width: 2em;
+  height: 2em;
+  flex: none;
+}
+
+.notice {
+  font-weight: 700;
+  font-size: 1.2em;
+}
+
+a.link {
+  color: #00a1d6;
+}
+
+a.link.hidden {
+  color: inherit;
+}
+
+a.link:hover {
+  color: #00b5e5;
+}
+
+#footer-container {
+  bottom: 0;
+}
+
+#footer-container p {
+  color: #999;
+}
+
+/* buttons */
+
+.button-container {
+  margin: 0 auto;
+  max-width: 300px;
+}
+
+.button-container p {
+  margin-block: 0.8em;
+}
+
+.detail-container p {
+  margin-block: 0.6em;
+}
+
+.button {
+  cursor: pointer;
+  display: inline-block;
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: 5px;
+  background-color: #00a1d6;
+  color: #fff;
+  font-size: 1.2em;
+  line-height: 2.4;
+}
+
+.button-nolink {
+  cursor: default;
+}
+
+a.button:hover {
+  background-color: #00b5e5;
+  color: #fff;
+}
+
+/* a list is a <details>: the summary looks like an outlined button */
+
+summary.button-detail {
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.button-detail {
+  font-size: 1.1em;
+  border: 1px solid #00a1d6;
+  background-color: #fff;
+  color: #00a1d6;
+}
+
+details[open] > summary.button-detail {
+  background-color: #00a1d6;
+  color: #fff;
+}
+
+/* texts */
+
+span.text {
+  display: inline-block;
+  width: 100%;
+  text-align: justify;
+  font-size: 1.1em;
+}
+
+span.text-detail-footer {
+  font-size: 1em;
+}

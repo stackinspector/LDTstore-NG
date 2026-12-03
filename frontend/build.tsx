@@ -12,8 +12,17 @@
  */
 import { renderToString } from "preact-render-to-string";
 import { AppPage } from "./src/pages/app-page.tsx";
+import { ClassicPage } from "./src/pages/classic.tsx";
 import { PlainPage } from "./src/pages/plain.tsx";
-import type { Content, Icp, PageHome, PagePlain, PageTool, ToolRuntime } from "./src/types.ts";
+import type {
+  Content,
+  Icp,
+  PageClassic,
+  PageHome,
+  PagePlain,
+  PageTool,
+  ToolRuntime,
+} from "./src/types.ts";
 
 const root = new URL("./", import.meta.url);
 const encoder = new TextEncoder();
@@ -138,12 +147,15 @@ export async function build(): Promise<Map<string, Bytes>> {
     },
   ];
 
-  const variants: { suffix: string; icp: Icp | null }[] = [
-    { suffix: "", icp: ICP[REGISTRY] ?? null },
+  // each page is emitted twice: with the registration of its own domain, and
+  // without one (mirrors / domains that hold no record)
+  const variants = (registry: string): { suffix: string; icp: Icp | null }[] => [
+    { suffix: "", icp: ICP[registry] ?? null },
     { suffix: "-noreg", icp: null },
   ];
+
   for (const page of pages) {
-    for (const variant of variants) {
+    for (const variant of variants(REGISTRY)) {
       files.set(
         `${page.dir}/index${variant.suffix}.html`,
         encoder.encode(
@@ -165,6 +177,22 @@ export async function build(): Promise<Map<string, Bytes>> {
 
   // The island fetches this at runtime instead of parsing an inlined <script>
   // blob, which also removes any need for `</script>`-safe escaping.
+  // classic: static HTML, no bundle, and it carries the ldtstore.com.cn record
+  const pageClassic: PageClassic = JSON.parse(await text(`${ir}page.classic.json`));
+  const classicCss = minifyCss(await text("src/styles/classic.css"));
+  for (const variant of variants("ldtstore.com.cn")) {
+    files.set(
+      `classic/index${variant.suffix}.html`,
+      encoder.encode(
+        doc(
+          renderToString(
+            <ClassicPage page={pageClassic} icp={variant.icp} css={classicCss} />,
+          ),
+        ),
+      ),
+    );
+  }
+
   files.set("data/tool.json", encoder.encode(JSON.stringify(tool)));
   files.set("data/home.json", encoder.encode(JSON.stringify(pageHome)));
   files.set("assets/app.js", await bundleIsland("src/pages/island-app.tsx"));

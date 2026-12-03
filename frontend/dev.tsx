@@ -48,6 +48,8 @@ const LABELS: Record<string, string> = {
   "tool/index.html": "LDTools 图形页",
   "tool/index-noreg.html": "LDTools 图形页（无备案号）",
   "plain.html": "LDTools 简洁版",
+  "classic/index.html": "classic（ldtstore.com.cn）",
+  "classic/index-noreg.html": "classic（无备案号）",
 };
 
 function indexHtml(found: string[]): string {

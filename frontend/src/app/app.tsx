@@ -507,7 +507,11 @@ export function App(props: { content: AppRuntime; icp: Icp | null }) {
         {content.footer.links.map((link) => (
           <>
             <span class="footer-sep">·</span>
-            <button class="linklike" type="button" onClick={() => openSide(link.side)}>
+            <button
+              class="linklike"
+              type="button"
+              onClick={() => link.side && openSide(link.side)}
+            >
               <MarkdownInline md={link.label_md} interactive />
             </button>
           </>

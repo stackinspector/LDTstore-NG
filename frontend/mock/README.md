@@ -26,6 +26,7 @@ snapshot/…/tool/{plain,index}.html     旧站产物（黄金快照）
 | `page.plain.json` | 简洁版版式（标题、说明块） | `src/pages/plain.tsx`（0 JS） |
 | `page.tool.json` | LDTools 版式：磁贴板、分类页 tab、页脚 | `src/app/app.tsx` + 岛 |
 | `page.home.json` | LDTstore 首页：磁贴板、侧栏（文字/磁贴）、页脚 | 同上（同一套 JS） |
+| `page.classic.json` | classic 页：button / text / list 节点 + 页脚 | `src/pages/classic.tsx`（纯 HTML，0 脚本） |
 
 ## content.json
 
@@ -109,6 +110,28 @@ snapshot/…/tool/{plain,index}.html     旧站产物（黄金快照）
 
 `action.kind`：`tool` → `lists["group:<target>"]`；`category` → `lists["category:<target>"]`；
 `side` → `sides[target]`；`none` → 置灰；有 `href` 时直接跳转、忽略 action。
+
+## page.classic.json
+
+```jsonc
+{
+  "kind": "classic",
+  "title": "LaodiTeachTips",
+  "nodes": [
+    { "type": "text", "text": "请访问我们的新域名 并更新收藏夹", "notice": true },
+    { "type": "button", "target": "fw-old-home", "text": "主页 (ldt.pc.wiki)" },
+    { "type": "list", "id": "x", "text": "展开", "content": [ { "type": "button", … } ] }
+  ]
+}
+```
+
+节点类型来自旧编译器 `ldtstore/build/build.ts`，两处**有意变更**（`src/types.ts` 与生成器都已落实）：
+
+1. `text.footer` 从必填变成**可选**；
+2. `list.content` 的类型是 `(ClassicButton | ClassicText)[]` —— **列表不能嵌套列表**；
+   生成器遇到嵌套会以 `no recursive lists` 退出。
+
+---
 
 ## 与 IR 的差距（下一步要补的）
 

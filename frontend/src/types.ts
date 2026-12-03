@@ -148,7 +148,10 @@ export interface AppPage {
 
 export interface FooterLink {
   label_md: string;
-  side: string;
+  /** Opens a side panel (tool / home pages). */
+  side?: string;
+  /** Plain link (pages with no JavaScript, e.g. classic). */
+  href?: string;
 }
 
 export interface Footer {
@@ -168,6 +171,48 @@ export interface PageHome {
 export interface PagePlain {
   title: string;
   intro: { title: string; text_md: string };
+}
+
+/**
+ * Classic page nodes.
+ *
+ * Derived from the original compiler (`ldtstore/build/build.ts`). Two deliberate
+ * differences are recorded there and here:
+ *  - `text.footer` is **optional** (it used to be required);
+ *  - a list's content is `(ClassicButton | ClassicText)[]` — **lists never
+ *    nest**, so the restriction is part of the type, not just a runtime check.
+ */
+export interface ClassicButton {
+  type: "button";
+  text: string;
+  /** Omitted (or null in the source) renders a button that goes nowhere. */
+  target?: string;
+}
+
+export interface ClassicText {
+  type: "text";
+  text: string;
+  /** Small print inside a list; was a required field in the original schema. */
+  footer?: boolean;
+  /** Bold line under the page heading. */
+  notice?: boolean;
+}
+
+export interface ClassicList {
+  type: "list";
+  id: string;
+  text: string;
+  /** Buttons and texts only: nesting lists is explicitly not allowed. */
+  content: (ClassicButton | ClassicText)[];
+}
+
+export type ClassicNode = ClassicButton | ClassicText | ClassicList;
+
+/** Fully static page for the legacy domain (no JavaScript at all). */
+export interface PageClassic {
+  kind: "classic";
+  title: string;
+  nodes: ClassicNode[];
 }
 
 /** What the tool page island fetches at runtime. */

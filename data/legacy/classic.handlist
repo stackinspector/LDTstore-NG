@@ -1,0 +1,25 @@
+# classic 页（ldtstore.com.cn）的内容，按渲染顺序排列。
+#
+# 节点类型：
+#   - type: button   target（可省略，省略即不可点的按钮）+ text
+#   - type: text     text（Markdown 子集）；footer: true 用小字号；notice: true 用标题下方醒目样式
+#   - type: list     id + text + content（button/text 的列表）
+#
+# 页面是纯 HTML：列表用 <details> 展开，不需要 JavaScript。
+#
+# 与旧编译器（ldtstore/build/build.ts）的两处差异：
+#   1. text 的 footer 是可选属性（旧类型里是必填的布尔值）；
+#   2. list 的 content 只允许 button / text —— 列表不能嵌套列表，
+#      类型定义和生成器都会拒绝（"no recursive lists"）。
+- type: text
+  notice: true
+  text: 请访问我们的新域名 并更新收藏夹
+- type: button
+  target: fw-old-home
+  text: 主页 (ldt.pc.wiki)
+- type: button
+  target: fw-old-tool
+  text: LDTools (tool.pc.wiki)
+- type: button
+  target: fw-old-tool-plain
+  text: LDTools简洁版
