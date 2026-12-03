@@ -10,7 +10,6 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use handlist::Value;
-use serde_json::{Map, Value as Json};
 
 mod pages;
 
@@ -130,22 +129,6 @@ pub(crate) fn entries<'a>(value: &'a Value, key: &str) -> Vec<(&'a str, &'a Valu
 
 pub(crate) fn strings(value: &Value, key: &str) -> Vec<String> {
     seq(value, key).iter().filter_map(text_of).collect()
-}
-
-pub(crate) fn s(value: &str) -> Json {
-    Json::String(value.to_string())
-}
-
-pub(crate) fn a(values: Vec<Json>) -> Json {
-    Json::Array(values)
-}
-
-pub(crate) fn o(pairs: Vec<(&str, Json)>) -> Json {
-    let mut map = Map::new();
-    for (key, value) in pairs {
-        map.insert(key.to_string(), value);
-    }
-    Json::Object(map)
 }
 
 pub(crate) fn icon_url(name: &str) -> String {

@@ -1,13 +1,17 @@
 //! Page builders: handlist values in, IR JSON out.
+//!
+//! Fixed-shape objects are written with `json!`; only the three keyed maps
+//! (`lists`, `tools`, `sides`) and objects with optional fields are assembled
+//! programmatically, because their shape genuinely depends on the data.
 
 use std::collections::HashMap;
 
 use handlist::Value;
-use serde_json::{Map, Value as Json};
+use serde_json::{json, Map, Value as Json};
 
 use crate::{
-    a, as_str, entries, get, get_live, icon_url, o, route_url, s, seq, strings, text_of,
-    tool_icon_url, MIRROR, R2,
+    as_str, entries, get, get_live, icon_url, route_url, seq, strings, text_of, tool_icon_url,
+    MIRROR, R2,
 };
 
 // ---------------------------------------------------------------------------
@@ -32,18 +36,18 @@ fn groups(tools: &[Value]) -> Vec<Group<'_>> {
             let name = as_str(group, "name");
             // a hidden group may be empty, in which case only its name identifies it
             let first = list.first();
-            let id = name.map(str::to_string).unwrap_or_else(|| {
-                as_str(first.expect("unnamed group has a tool"), "name")
+            let id = match name {
+                Some(name) => name.to_string(),
+                None => as_str(first.expect("unnamed group has a tool"), "name")
                     .expect("tool name")
-                    .to_string()
-            });
-            let title = as_str(group, "title")
-                .map(str::to_string)
-                .unwrap_or_else(|| {
-                    as_str(first.expect("unnamed group has a tool"), "title")
-                        .expect("tool title")
-                        .to_string()
-                });
+                    .to_string(),
+            };
+            let title = match as_str(group, "title") {
+                Some(title) => title.to_string(),
+                None => as_str(first.expect("unnamed group has a tool"), "title")
+                    .expect("tool title")
+                    .to_string(),
+            };
             Group {
                 hidden: id == "non-index",
                 single: name.is_none() && list.len() == 1,
@@ -106,51 +110,41 @@ pub fn content(
                 cross_notes
                     .entry(target.to_string())
                     .or_default()
-                    .insert(name.to_string(), Json::String(rendered));
+                    .insert(name.to_string(), json!(rendered));
             }
         }
     }
 
-    // lists: groups in authored order, then categories sorted by id
+    // groups in authored order, then categories sorted by id
     let mut lists = Map::new();
     let mut group_order = Vec::new();
     for group in &groups {
         let key = format!("group:{}", group.id);
-        group_order.push(Json::String(key.clone()));
+        group_order.push(json!(key));
         lists.insert(
             key,
-            o(vec![
-                ("kind", s("group")),
-                ("title", s(&group.title)),
-                ("single", Json::Bool(group.single)),
-                ("hidden", Json::Bool(group.hidden)),
-                (
-                    "ids",
-                    a(group.tools.iter().map(|t| s(tool_name(t))).collect()),
+            json!({
+                "kind": "group",
+                "title": group.title,
+                "single": group.single,
+                "hidden": group.hidden,
+                "ids": group.tools.iter().map(|t| json!(tool_name(t))).collect::<Vec<_>>(),
+                "cross": cross
+                    .remove(group.id.as_str())
+                    .unwrap_or_default()
+                    .into_iter()
+                    .map(|n| json!(n))
+                    .collect::<Vec<_>>(),
+                "cross_top": cross_top
+                    .remove(group.id.as_str())
+                    .unwrap_or_default()
+                    .into_iter()
+                    .map(|n| json!(n))
+                    .collect::<Vec<_>>(),
+                "cross_notes": Json::Object(
+                    cross_notes.remove(group.id.as_str()).unwrap_or_default()
                 ),
-                (
-                    "cross",
-                    a(cross
-                        .remove(group.id.as_str())
-                        .unwrap_or_default()
-                        .into_iter()
-                        .map(|n| s(&n))
-                        .collect()),
-                ),
-                (
-                    "cross_top",
-                    a(cross_top
-                        .remove(group.id.as_str())
-                        .unwrap_or_default()
-                        .into_iter()
-                        .map(|n| s(&n))
-                        .collect()),
-                ),
-                (
-                    "cross_notes",
-                    Json::Object(cross_notes.remove(group.id.as_str()).unwrap_or_default()),
-                ),
-            ]),
+            }),
         );
     }
 
@@ -192,11 +186,11 @@ pub fn content(
     for (id, title, members) in &categories {
         lists.insert(
             format!("category:{id}"),
-            o(vec![
-                ("kind", s("category")),
-                ("title", s(title)),
-                ("ids", a(members.iter().map(|m| s(m)).collect())),
-            ]),
+            json!({
+                "kind": "category",
+                "title": title,
+                "ids": members.iter().map(|m| json!(m)).collect::<Vec<_>>(),
+            }),
         );
     }
 
@@ -212,79 +206,58 @@ pub fn content(
                 || get_live(tool, "no_icon")
                     .and_then(Value::as_bool)
                     .unwrap_or(false);
-            let mut record = o(vec![
-                ("id", s(name)),
-                ("title", s(title)),
-                (
-                    "description_md",
-                    s(as_str(tool, "description").unwrap_or_default()),
-                ),
-                (
-                    "notice_md",
-                    as_str(tool, "notice").map(s).unwrap_or(Json::Null),
-                ),
-                ("links", a(links)),
-            ]);
+
+            let mut record = json!({
+                "id": name,
+                "title": title,
+                "description_md": as_str(tool, "description").unwrap_or_default(),
+                "notice_md": as_str(tool, "notice"),
+                "links": links,
+            });
             if no_icon {
-                record
-                    .as_object_mut()
-                    .unwrap()
-                    .insert("no_icon".into(), Json::Bool(true));
+                record["no_icon"] = json!(true);
             } else {
-                let icon = as_str(tool, "icon").unwrap_or(name);
-                record
-                    .as_object_mut()
-                    .unwrap()
-                    .insert("icon".into(), s(&tool_icon_url(icon)));
+                record["icon"] = json!(tool_icon_url(as_str(tool, "icon").unwrap_or(name)));
             }
             if let Some(layout) = layout {
-                record
-                    .as_object_mut()
-                    .unwrap()
-                    .insert("link_layout".into(), s(layout));
+                record["link_layout"] = json!(layout);
             }
             if let Some(icon_type) = icon_type {
-                record
-                    .as_object_mut()
-                    .unwrap()
-                    .insert("tile_icon_type".into(), s(icon_type));
+                record["tile_icon_type"] = json!(icon_type);
             }
             tool_map.insert(name.to_string(), record);
 
-            search.push(o(vec![
-                (
-                    "text",
-                    s(&format!(
-                        "{title}{}",
-                        as_str(tool, "keywords").unwrap_or_default()
-                    )),
-                ),
-                ("tool", s(name)),
-            ]));
+            search.push((
+                format!("{title}{}", as_str(tool, "keywords").unwrap_or_default()),
+                name.to_string(),
+            ));
         }
     }
-    search.sort_by(|a, b| a["text"].as_str().cmp(&b["text"].as_str()));
+    search.sort_by(|a, b| a.0.cmp(&b.0));
 
-    let mut sides = Map::new();
+    let mut side_map = Map::new();
     for side in tool_sides
         .as_seq()
         .into_iter()
         .flatten()
         .chain(public_sides.as_seq().into_iter().flatten())
     {
-        sides.insert(
+        side_map.insert(
             as_str(side, "name").expect("side name").to_string(),
             side_json(side),
         );
     }
 
-    Ok(o(vec![
-        ("lists", Json::Object(lists)),
-        ("group_order", a(group_order)),
-        ("tools", Json::Object(tool_map)),
-        ("search", a(search)),
-        ("sides", Json::Object(sides)),
-    ]))
+    Ok(json!({
+        "lists": lists,
+        "group_order": group_order,
+        "tools": tool_map,
+        "search": search
+            .into_iter()
+            .map(|(text, tool)| json!({ "text": text, "tool": tool }))
+            .collect::<Vec<_>>(),
+        "sides": side_map,
+    }))
 }
 
 // ---------------------------------------------------------------------------
@@ -298,13 +271,13 @@ fn link(route: &str, target: &str, label: &str, icon: &str) -> Json {
         "r" => format!("{}{target}", crate::R),
         _ => panic!("unknown route {route}"),
     };
-    o(vec![
-        ("href", s(&href)),
-        ("label_md", s(label)),
-        ("icon", s(icon)),
-        ("route", s(route)),
-        ("target", s(target)),
-    ])
+    json!({
+        "href": href,
+        "label_md": label,
+        "icon": icon,
+        "route": route,
+        "target": target,
+    })
 }
 
 fn website_label(value: &Value) -> String {
@@ -354,8 +327,7 @@ fn tool_links(name: &str, tool: &Value) -> (Vec<Json>, Option<&'static str>, Opt
     let mut icon_type = None;
     if let Some(block) = get_live(tool, "templated_tiles") {
         let template = get(block, "template").expect("templated_tiles.template");
-        let kind = as_str(template, "kind").unwrap_or("websites");
-        let (route, icon) = if kind == "downloads" {
+        let (route, icon) = if as_str(template, "kind") == Some("downloads") {
             ("mirror", "download")
         } else {
             ("r2", "link")
@@ -404,20 +376,20 @@ fn resolve_action(
     subdomain: Option<&str>,
 ) -> (Option<String>, Json) {
     match action {
-        "r" | "r2" | "mirror" => (Some(route_url(action, name)), o(vec![("kind", s("none"))])),
+        "r" | "r2" | "mirror" => (Some(route_url(action, name)), json!({ "kind": "none" })),
         "path" => (
             Some(path.expect("path action needs a path").to_string()),
-            o(vec![("kind", s("none"))]),
+            json!({ "kind": "none" }),
         ),
         "subdomain" => (
             Some(format!(
                 "//{}.pc.wiki/",
                 subdomain.expect("subdomain action needs a subdomain")
             )),
-            o(vec![("kind", s("none"))]),
+            json!({ "kind": "none" }),
         ),
-        "side" | "tool" | "category" => (None, o(vec![("kind", s(action)), ("target", s(name))])),
-        _ => (None, o(vec![("kind", s("none"))])),
+        "side" | "tool" | "category" => (None, json!({ "kind": action, "target": name })),
+        _ => (None, json!({ "kind": "none" })),
     }
 }
 
@@ -433,49 +405,44 @@ fn tile_link(item: &Value) -> (Option<String>, Json) {
 fn board_tile(item: &Value) -> Json {
     let title = as_str(item, "title").expect("tile title");
     let name = as_str(item, "name").unwrap_or(title);
-    let icon = as_str(item, "icon").unwrap_or(name);
-    let size = as_str(item, "tile").expect("tile size");
     let (href, action) = tile_link(item);
-    o(vec![
-        ("id", s(title)),
-        ("title", s(title)),
-        ("icon", s(&icon_url(icon))),
-        ("size", s(size)),
-        ("href", href.map(|h| s(&h)).unwrap_or(Json::Null)),
-        ("action", action),
-    ])
+    json!({
+        "id": title,
+        "title": title,
+        "icon": icon_url(as_str(item, "icon").unwrap_or(name)),
+        "size": as_str(item, "tile").expect("tile size"),
+        "href": href,
+        "action": action,
+    })
 }
 
 fn board(root: &Value) -> Json {
-    a(root
-        .as_seq()
+    root.as_seq()
         .expect("board is a list")
         .iter()
         .map(|group| {
-            let mut block = Map::new();
+            let mut block = json!({});
+            // the title, when present, comes before the tiles
             if let Some(title) = as_str(group, "title") {
-                block.insert("title".into(), s(title));
+                block["title"] = json!(title);
             }
-            block.insert(
-                "tiles".into(),
-                a(seq(group, "tiles").iter().map(board_tile).collect()),
-            );
-            Json::Object(block)
+            block["tiles"] = Json::Array(seq(group, "tiles").iter().map(board_tile).collect());
+            block
         })
-        .collect())
+        .collect::<Vec<_>>()
+        .into()
 }
 
 fn view_item(item: &Value) -> Json {
     let title = as_str(item, "title").expect("item title");
     let name = as_str(item, "name").unwrap_or(title);
-    let icon = as_str(item, "icon").unwrap_or(name);
     let (href, action) = tile_link(item);
-    o(vec![
-        ("title", s(title)),
-        ("icon", s(&icon_url(icon))),
-        ("href", href.map(|h| s(&h)).unwrap_or(Json::Null)),
-        ("action", action),
-    ])
+    json!({
+        "title": title,
+        "icon": icon_url(as_str(item, "icon").unwrap_or(name)),
+        "href": href,
+        "action": action,
+    })
 }
 
 fn views(category: &Value) -> Json {
@@ -483,25 +450,20 @@ fn views(category: &Value) -> Json {
     for tab in ["tool", "link"] {
         let block = get(category, tab).expect("category tab");
         out.insert(
-            tab.into(),
-            o(vec![
-                ("title", s(as_str(block, "title").expect("tab title"))),
-                (
-                    "groups",
-                    a(seq(block, "content")
-                        .iter()
-                        .map(|group| {
-                            o(vec![
-                                ("title", s(as_str(group, "title").expect("group title"))),
-                                (
-                                    "items",
-                                    a(seq(group, "content").iter().map(view_item).collect()),
-                                ),
-                            ])
-                        })
-                        .collect()),
-                ),
-            ]),
+            tab.to_string(),
+            json!({
+                "title": as_str(block, "title").expect("tab title"),
+                "groups": seq(block, "content")
+                    .iter()
+                    .map(|group| json!({
+                        "title": as_str(group, "title").expect("group title"),
+                        "items": seq(group, "content")
+                            .iter()
+                            .map(view_item)
+                            .collect::<Vec<_>>(),
+                    }))
+                    .collect::<Vec<_>>(),
+            }),
         );
     }
     Json::Object(out)
@@ -512,31 +474,23 @@ fn views(category: &Value) -> Json {
 // ---------------------------------------------------------------------------
 
 fn side_json(side: &Value) -> Json {
-    let mut out = Map::new();
-    out.insert(
-        "title".into(),
-        s(as_str(side, "title").expect("side title")),
-    );
+    let mut out = json!({ "title": as_str(side, "title").expect("side title") });
     if let Some(text) = as_str(side, "text") {
-        out.insert("text_md".into(), s(text));
+        out["text_md"] = json!(text);
     }
 
-    let mut tiles = Vec::new();
-    for tile in seq(side, "tiles") {
-        tiles.push(side_tile(tile));
-    }
+    let mut tiles: Vec<Json> = seq(side, "tiles").iter().map(side_tile).collect();
     if let Some(block) = get_live(side, "templated_tiles") {
         let template = get(block, "template").expect("templated_tiles.template");
         let size = as_str(template, "tile").expect("template tile");
         let action = as_str(template, "action").expect("template action");
-        let icon = as_str(template, "icon");
         for (id, title) in template_tiles(block) {
             let title = title.unwrap_or_default();
             let (href, resolved) = resolve_action(action, &id, None, None);
             tiles.push(side_tile_parts(
                 if title.is_empty() { &id } else { &title },
                 &title,
-                icon.unwrap_or(&id),
+                as_str(template, "icon").unwrap_or(&id),
                 size,
                 href,
                 resolved,
@@ -544,22 +498,20 @@ fn side_json(side: &Value) -> Json {
         }
     }
     if !tiles.is_empty() {
-        out.insert("tiles".into(), a(tiles));
+        out["tiles"] = Json::Array(tiles);
     }
-    Json::Object(out)
+    out
 }
 
 fn side_tile(item: &Value) -> Json {
     let name = as_str(item, "name").unwrap_or_default();
     let title = as_str(item, "title").unwrap_or_default();
-    let icon = as_str(item, "icon").unwrap_or(name);
-    let size = as_str(item, "tile").expect("side tile size");
     let (href, action) = tile_link(item);
     side_tile_parts(
         if title.is_empty() { name } else { title },
         title,
-        icon,
-        size,
+        as_str(item, "icon").unwrap_or(name),
+        as_str(item, "tile").expect("side tile size"),
         href,
         action,
     )
@@ -573,53 +525,49 @@ fn side_tile_parts(
     href: Option<String>,
     action: Json,
 ) -> Json {
-    o(vec![
-        ("id", s(id)),
-        ("title", s(title)),
-        ("icon", s(&icon_url(icon))),
-        ("size", s(size)),
-        ("href", href.map(|h| s(&h)).unwrap_or(Json::Null)),
-        ("action", action),
-    ])
+    json!({
+        "id": id,
+        "title": title,
+        "icon": icon_url(icon),
+        "size": size,
+        "href": href,
+        "action": action,
+    })
 }
 
 // ---------------------------------------------------------------------------
 // page files
 // ---------------------------------------------------------------------------
 
-fn copyright() -> Json {
-    s("© 老弟一号工作室 × [Berylsoft](//r.ldt.pc.wiki/r/poweredby-1)")
+fn footer_links(pairs: &[(&str, &str, &str)]) -> Json {
+    Json::Array(
+        pairs
+            .iter()
+            .map(|(label, key, value)| {
+                let mut link = json!({ "label_md": *label });
+                link[*key] = json!(*value);
+                link
+            })
+            .collect(),
+    )
 }
 
+const COPYRIGHT: &str = "© 老弟一号工作室 × [Berylsoft](//r.ldt.pc.wiki/r/poweredby-1)";
+
 pub fn tool_page(major: &Value, category: &Value) -> Result<Json, String> {
-    Ok(o(vec![
-        ("kind", s("tool")),
-        (
-            "page",
-            o(vec![
-                ("title", s("LDTools - LaodiTeachTips")),
-                ("brand", s("LDTools")),
+    Ok(json!({
+        "kind": "tool",
+        "page": { "title": "LDTools - LaodiTeachTips", "brand": "LDTools" },
+        "board": board(major),
+        "views": views(category),
+        "footer": {
+            "copyright_md": COPYRIGHT,
+            "links": footer_links(&[
+                ("关于本站", "side", "about"),
+                ("LDTools站点说明", "side", "ldtools-about"),
             ]),
-        ),
-        ("board", board(major)),
-        ("views", views(category)),
-        (
-            "footer",
-            o(vec![
-                ("copyright_md", copyright()),
-                (
-                    "links",
-                    a(vec![
-                        o(vec![("label_md", s("关于本站")), ("side", s("about"))]),
-                        o(vec![
-                            ("label_md", s("LDTools站点说明")),
-                            ("side", s("ldtools-about")),
-                        ]),
-                    ]),
-                ),
-            ]),
-        ),
-    ]))
+        },
+    }))
 }
 
 pub fn home_page(major: &Value, sides: &Value, public_sides: &Value) -> Result<Json, String> {
@@ -636,68 +584,47 @@ pub fn home_page(major: &Value, sides: &Value, public_sides: &Value) -> Result<J
         );
     }
 
-    Ok(o(vec![
-        ("kind", s("home")),
-        (
-            "page",
-            o(vec![
-                ("title", s("LaodiTeachTips")),
-                ("brand", s("LaodiTeachTips")),
-            ]),
-        ),
-        ("board", board(major)),
-        ("sides", Json::Object(side_map)),
-        (
-            "footer",
-            o(vec![
-                ("copyright_md", copyright()),
-                (
-                    "links",
-                    a(vec![o(vec![
-                        ("label_md", s("关于本站/源代码")),
-                        ("side", s("about")),
-                    ])]),
-                ),
-            ]),
-        ),
-    ]))
+    Ok(json!({
+        "kind": "home",
+        "page": { "title": "LaodiTeachTips", "brand": "LaodiTeachTips" },
+        "board": board(major),
+        "sides": side_map,
+        "footer": {
+            "copyright_md": COPYRIGHT,
+            "links": footer_links(&[("关于本站/源代码", "side", "about")]),
+        },
+    }))
 }
 
 fn classic_node(raw: &Value, in_list: bool) -> Result<Json, String> {
     let kind = as_str(raw, "type").expect("classic node type");
     match kind {
         "button" => {
-            let mut node = o(vec![
-                ("type", s("button")),
-                ("text", s(as_str(raw, "text").expect("button text"))),
-            ]);
+            let mut node = json!({
+                "type": "button",
+                "text": as_str(raw, "text").expect("button text"),
+            });
             if let Some(target) = as_str(raw, "target") {
-                node.as_object_mut()
-                    .unwrap()
-                    .insert("target".into(), s(target));
+                node["target"] = json!(target);
             }
             Ok(node)
         }
         "text" => {
-            let mut node = o(vec![
-                ("type", s("text")),
-                ("text", s(as_str(raw, "text").expect("text body"))),
-            ]);
+            let mut node = json!({
+                "type": "text",
+                "text": as_str(raw, "text").expect("text body"),
+            });
             if get_live(raw, "footer")
                 .and_then(Value::as_bool)
                 .unwrap_or(false)
             {
-                node.as_object_mut()
-                    .unwrap()
-                    .insert("footer".into(), Json::Bool(true));
+                node["footer"] = json!(true);
             }
             if get_live(raw, "notice")
                 .and_then(Value::as_bool)
                 .unwrap_or(false)
             {
-                node.as_object_mut()
-                    .unwrap()
-                    .insert("notice".into(), Json::Bool(true));
+                node["notice"] = json!(true);
             }
             Ok(node)
         }
@@ -708,17 +635,16 @@ fn classic_node(raw: &Value, in_list: bool) -> Result<Json, String> {
                     as_str(raw, "id").unwrap_or("?")
                 ));
             }
-            let content = seq(raw, "content");
-            let children = content
+            let children = seq(raw, "content")
                 .iter()
                 .map(|child| classic_node(child, true))
                 .collect::<Result<Vec<_>, _>>()?;
-            Ok(o(vec![
-                ("type", s("list")),
-                ("id", s(as_str(raw, "id").expect("list id"))),
-                ("text", s(as_str(raw, "text").expect("list text"))),
-                ("content", a(children)),
-            ]))
+            Ok(json!({
+                "type": "list",
+                "id": as_str(raw, "id").expect("list id"),
+                "text": as_str(raw, "text").expect("list text"),
+                "content": children,
+            }))
         }
         other => Err(format!("unknown classic node type: {other}")),
     }
@@ -731,23 +657,20 @@ pub fn classic_page(root: &Value) -> Result<Json, String> {
         .iter()
         .map(|node| classic_node(node, false))
         .collect::<Result<Vec<_>, _>>()?;
-    Ok(o(vec![
-        ("kind", s("classic")),
-        ("title", s("LaodiTeachTips")),
-        ("nodes", a(nodes)),
-    ]))
+    Ok(json!({
+        "kind": "classic",
+        "title": "LaodiTeachTips",
+        "nodes": nodes,
+    }))
 }
 
 pub fn plain_page(plain: &Value) -> Result<Json, String> {
     let intro = get(plain, "intro").expect("plain.intro");
-    Ok(o(vec![
-        ("title", s(as_str(plain, "title").expect("plain title"))),
-        (
-            "intro",
-            o(vec![
-                ("title", s(as_str(intro, "title").expect("intro title"))),
-                ("text_md", s(as_str(intro, "text").expect("intro text"))),
-            ]),
-        ),
-    ]))
+    Ok(json!({
+        "title": as_str(plain, "title").expect("plain title"),
+        "intro": {
+            "title": as_str(intro, "title").expect("intro title"),
+            "text_md": as_str(intro, "text").expect("intro text"),
+        },
+    }))
 }
