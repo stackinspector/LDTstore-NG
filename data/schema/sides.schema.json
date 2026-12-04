@@ -6,6 +6,13 @@
     "$ref": "#/definitions/Side"
   },
   "definitions": {
+    "IconType": {
+      "description": "Where a tile matrix keeps its icons.",
+      "type": "string",
+      "enum": [
+        "tool"
+      ]
+    },
     "Side": {
       "description": "One panel in `tool/sides.handlist` or `home/sides.handlist`.",
       "type": "object",
@@ -64,7 +71,7 @@
       ],
       "properties": {
         "action": {
-          "type": "string"
+          "$ref": "#/definitions/TileAction"
         },
         "icon": {
           "default": null,
@@ -95,7 +102,7 @@
           ]
         },
         "tile": {
-          "type": "string"
+          "$ref": "#/definitions/TileSize"
         },
         "title": {
           "default": null,
@@ -105,6 +112,14 @@
           ]
         }
       }
+    },
+    "TemplateKind": {
+      "description": "What a tile matrix links to.",
+      "type": "string",
+      "enum": [
+        "websites",
+        "downloads"
+      ]
     },
     "TemplateTiles": {
       "description": "Either a list of ids (no captions) or a map of id → caption.",
@@ -139,6 +154,29 @@
         }
       }
     },
+    "TileAction": {
+      "description": "What a tile does when clicked.",
+      "type": "string",
+      "enum": [
+        "r",
+        "r2",
+        "mirror",
+        "path",
+        "subdomain",
+        "side",
+        "tool",
+        "category",
+        "none"
+      ]
+    },
+    "TileSize": {
+      "type": "string",
+      "enum": [
+        "small",
+        "wide",
+        "large"
+      ]
+    },
     "TileTemplate": {
       "type": "object",
       "required": [
@@ -147,7 +185,7 @@
       ],
       "properties": {
         "action": {
-          "type": "string"
+          "$ref": "#/definitions/TileAction"
         },
         "icon": {
           "default": null,
@@ -158,23 +196,28 @@
         },
         "icon_type": {
           "description": "`tool` means the icons live under `icon-tool/`",
-          "default": null,
-          "type": [
-            "string",
-            "null"
+          "anyOf": [
+            {
+              "$ref": "#/definitions/IconType"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "kind": {
           "description": "`websites` (default) or `downloads`",
-          "default": null,
-          "type": [
-            "string",
-            "null"
+          "anyOf": [
+            {
+              "$ref": "#/definitions/TemplateKind"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "tile": {
-          "description": "`small` / `wide` / `large`",
-          "type": "string"
+          "$ref": "#/definitions/TileSize"
         }
       }
     }

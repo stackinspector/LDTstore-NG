@@ -42,7 +42,7 @@
       ],
       "properties": {
         "action": {
-          "type": "string"
+          "$ref": "#/definitions/TileAction"
         },
         "icon": {
           "default": null,
@@ -87,6 +87,21 @@
           "type": "string"
         }
       }
+    },
+    "TileAction": {
+      "description": "What a tile does when clicked.",
+      "type": "string",
+      "enum": [
+        "r",
+        "r2",
+        "mirror",
+        "path",
+        "subdomain",
+        "side",
+        "tool",
+        "category",
+        "none"
+      ]
     }
   }
 }

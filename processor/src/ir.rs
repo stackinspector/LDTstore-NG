@@ -5,6 +5,8 @@
 //! (`TS_RS_EXPORT_DIR=../frontend/src cargo test`).
 
 use indexmap::IndexMap;
+
+pub use crate::vocab::TileSize;
 use serde::Serialize;
 use ts_rs::TS;
 
@@ -39,15 +41,6 @@ pub struct Link {
     pub icon: LinkIcon,
     pub route: LinkRoute,
     pub target: String,
-}
-
-#[derive(Debug, Clone, Copy, Serialize, TS)]
-#[serde(rename_all = "lowercase")]
-#[ts(export, export_to = "types.ts")]
-pub enum TileSize {
-    Small,
-    Wide,
-    Large,
 }
 
 #[derive(Debug, Clone, Copy, Serialize, TS)]

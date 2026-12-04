@@ -8,6 +8,47 @@ use indexmap::IndexMap;
 use schemars::JsonSchema;
 use serde::Deserialize;
 
+pub use crate::vocab::TileSize;
+
+/// What a tile does when clicked.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, JsonSchema)]
+#[serde(rename_all = "lowercase")]
+pub enum TileAction {
+    R,
+    R2,
+    Mirror,
+    Path,
+    Subdomain,
+    Side,
+    Tool,
+    Category,
+    None,
+}
+
+/// Mirror availability, as authored.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, JsonSchema)]
+#[serde(rename_all = "lowercase")]
+pub enum MirrorType {
+    Active,
+    Locked,
+    Synced,
+}
+
+/// Where a tile matrix keeps its icons.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, JsonSchema)]
+#[serde(rename_all = "lowercase")]
+pub enum IconType {
+    Tool,
+}
+
+/// What a tile matrix links to.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, JsonSchema)]
+#[serde(rename_all = "lowercase")]
+pub enum TemplateKind {
+    Websites,
+    Downloads,
+}
+
 // ---------------------------------------------------------------------------
 // tool pages
 // ---------------------------------------------------------------------------
@@ -15,10 +56,8 @@ use serde::Deserialize;
 /// One entry of `tool/major.handlist`.
 #[derive(Debug, Deserialize, JsonSchema)]
 pub struct Tile {
-    /// `small` / `wide` / `large`
-    pub tile: String,
-    /// `r`, `r2`, `mirror`, `path`, `subdomain`, `side`, `tool`, `category`, `none`
-    pub action: String,
+    pub tile: TileSize,
+    pub action: TileAction,
     #[serde(default)]
     pub name: Option<String>,
     #[serde(default)]
@@ -69,7 +108,7 @@ pub struct Tool {
     #[serde(default)]
     pub downloads: Option<IndexMap<String, String>>,
     #[serde(default)]
-    pub mirror: Option<String>,
+    pub mirror: Option<MirrorType>,
     #[serde(default)]
     pub mirrors: Option<IndexMap<String, String>>,
     #[serde(default)]
@@ -112,17 +151,16 @@ pub struct TemplatedTiles {
 
 #[derive(Debug, Deserialize, JsonSchema)]
 pub struct TileTemplate {
-    /// `small` / `wide` / `large`
-    pub tile: String,
-    pub action: String,
+    pub tile: TileSize,
+    pub action: TileAction,
     #[serde(default)]
     pub icon: Option<String>,
     /// `tool` means the icons live under `icon-tool/`
     #[serde(default)]
-    pub icon_type: Option<String>,
+    pub icon_type: Option<IconType>,
     /// `websites` (default) or `downloads`
     #[serde(default)]
-    pub kind: Option<String>,
+    pub kind: Option<TemplateKind>,
 }
 
 /// Either a list of ids (no captions) or a map of id → caption.
@@ -152,8 +190,8 @@ pub struct Side {
 
 #[derive(Debug, Deserialize, JsonSchema)]
 pub struct SideTile {
-    pub tile: String,
-    pub action: String,
+    pub tile: TileSize,
+    pub action: TileAction,
     #[serde(default)]
     pub name: Option<String>,
     #[serde(default)]
@@ -190,7 +228,7 @@ pub struct CategoryItem {
     #[serde(default)]
     pub name: Option<String>,
     pub title: String,
-    pub action: String,
+    pub action: TileAction,
     #[serde(default)]
     pub icon: Option<String>,
     #[serde(default)]

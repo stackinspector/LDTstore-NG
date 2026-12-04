@@ -6,6 +6,13 @@
     "$ref": "#/definitions/ToolGroup"
   },
   "definitions": {
+    "IconType": {
+      "description": "Where a tile matrix keeps its icons.",
+      "type": "string",
+      "enum": [
+        "tool"
+      ]
+    },
     "LinkTitle": {
       "description": "`website` / `websites` values: a predefined link type (1-4) or free text.",
       "anyOf": [
@@ -16,6 +23,23 @@
         {
           "type": "string"
         }
+      ]
+    },
+    "MirrorType": {
+      "description": "Mirror availability, as authored.",
+      "type": "string",
+      "enum": [
+        "active",
+        "locked",
+        "synced"
+      ]
+    },
+    "TemplateKind": {
+      "description": "What a tile matrix links to.",
+      "type": "string",
+      "enum": [
+        "websites",
+        "downloads"
       ]
     },
     "TemplateTiles": {
@@ -51,6 +75,29 @@
         }
       }
     },
+    "TileAction": {
+      "description": "What a tile does when clicked.",
+      "type": "string",
+      "enum": [
+        "r",
+        "r2",
+        "mirror",
+        "path",
+        "subdomain",
+        "side",
+        "tool",
+        "category",
+        "none"
+      ]
+    },
+    "TileSize": {
+      "type": "string",
+      "enum": [
+        "small",
+        "wide",
+        "large"
+      ]
+    },
     "TileTemplate": {
       "type": "object",
       "required": [
@@ -59,7 +106,7 @@
       ],
       "properties": {
         "action": {
-          "type": "string"
+          "$ref": "#/definitions/TileAction"
         },
         "icon": {
           "default": null,
@@ -70,23 +117,28 @@
         },
         "icon_type": {
           "description": "`tool` means the icons live under `icon-tool/`",
-          "default": null,
-          "type": [
-            "string",
-            "null"
+          "anyOf": [
+            {
+              "$ref": "#/definitions/IconType"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "kind": {
           "description": "`websites` (default) or `downloads`",
-          "default": null,
-          "type": [
-            "string",
-            "null"
+          "anyOf": [
+            {
+              "$ref": "#/definitions/TemplateKind"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "tile": {
-          "description": "`small` / `wide` / `large`",
-          "type": "string"
+          "$ref": "#/definitions/TileSize"
         }
       }
     },
@@ -178,10 +230,13 @@
           ]
         },
         "mirror": {
-          "default": null,
-          "type": [
-            "string",
-            "null"
+          "anyOf": [
+            {
+              "$ref": "#/definitions/MirrorType"
+            },
+            {
+              "type": "null"
+            }
           ]
         },
         "mirrors": {

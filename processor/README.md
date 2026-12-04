@@ -17,6 +17,11 @@ data/*.handlist ──► processor ──► build/ir/{content,page.tool,page.h
 |---|---|---|
 | `src/model.rs` | handlist 的输入模型（serde + schemars） | `data/schema/*.schema.json`（`handlist check --schema` 用） |
 | `src/ir.rs` | 内容 IR（serde + ts-rs） | `frontend/src/types.ts` |
+| `src/vocab.rs` | 两侧共用的词汇表（目前是 `TileSize`） | 同时进入 schema 与 `types.ts` |
+
+尺寸、动作、镜像状态、图标类型等都是 Rust 枚举（`TileSize` / `TileAction` /
+`MirrorType` / `IconType` / `TemplateKind`），schema 里因此是字符串枚举，
+手写数据写错枚举值会被 `handlist check --schema` 直接拒绝。
 
 ```bash
 cd ldtstore-ng/processor

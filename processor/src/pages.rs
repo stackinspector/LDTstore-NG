@@ -143,7 +143,7 @@ pub fn content(
     for block in [&category.tool, &category.link] {
         for group in &block.content {
             for item in &group.content {
-                if item.action != "category" {
+                if item.action != model::TileAction::Category {
                     continue;
                 }
                 let name = item.name.as_deref().unwrap_or(&item.title);
@@ -210,8 +210,7 @@ pub fn content(
                     tile_icon_type: tool
                         .templated_tiles
                         .as_ref()
-                        .and_then(|block| block.template.icon_type.as_deref())
-                        .filter(|icon_type| *icon_type == "tool")
+                        .and_then(|block| block.template.icon_type)
                         .map(|_| ir::IconType::Tool),
                 },
             );
@@ -316,8 +315,8 @@ fn tool_links(tool: &model::Tool) -> Result<Vec<ir::Link>, String> {
     }
 
     if let Some(block) = &tool.templated_tiles {
-        let (route, icon) = match block.template.kind.as_deref() {
-            Some("downloads") => ("mirror", ir::LinkIcon::Download),
+        let (route, icon) = match block.template.kind {
+            Some(model::TemplateKind::Downloads) => ("mirror", ir::LinkIcon::Download),
             _ => ("r2", ir::LinkIcon::Link),
         };
         for (id, title) in template_tiles(&block.tiles) {
@@ -348,11 +347,12 @@ fn template_tiles(tiles: &model::TemplateTiles) -> Vec<(String, Option<String>)>
 // ---------------------------------------------------------------------------
 
 fn action_of(
-    action: &str,
+    action: model::TileAction,
     name: &str,
     path: Option<&str>,
     subdomain: Option<&str>,
 ) -> (Option<String>, ir::TileAction) {
+    use model::TileAction as In;
     let none = ir::TileAction {
         kind: ir::TileActionKind::None,
         target: None,
@@ -362,28 +362,30 @@ fn action_of(
         target: Some(name.to_string()),
     };
     match action {
-        "r" | "r2" | "mirror" => (Some(router_url(action, name)), none),
-        "path" => (
+        In::R => (Some(router_url("r", name)), none),
+        In::R2 => (Some(router_url("r2", name)), none),
+        In::Mirror => (Some(router_url("mirror", name)), none),
+        In::Path => (
             Some(path.expect("path action needs a path").to_string()),
             none,
         ),
-        "subdomain" => (
+        In::Subdomain => (
             Some(format!(
                 "//{}.pc.wiki/",
                 subdomain.expect("subdomain action needs a subdomain")
             )),
             none,
         ),
-        "side" => (None, target(ir::TileActionKind::Side)),
-        "tool" => (None, target(ir::TileActionKind::Tool)),
-        "category" => (None, target(ir::TileActionKind::Category)),
-        _ => (None, none),
+        In::Side => (None, target(ir::TileActionKind::Side)),
+        In::Tool => (None, target(ir::TileActionKind::Tool)),
+        In::Category => (None, target(ir::TileActionKind::Category)),
+        In::None => (None, none),
     }
 }
 
 fn tile_action(tile: &model::Tile) -> (Option<String>, ir::TileAction) {
     action_of(
-        &tile.action,
+        tile.action,
         tile.name.as_deref().unwrap_or_default(),
         tile.path.as_deref(),
         tile.subdomain.as_deref(),
@@ -398,7 +400,7 @@ fn board_tile(tile: &model::Tile) -> ir::Tile {
         id: title.clone(),
         title,
         icon: Some(icon_url(tile.icon.as_deref().unwrap_or(&name))),
-        size: tile_size(&tile.tile),
+        size: tile.tile,
         href,
         action,
     }
@@ -414,19 +416,10 @@ fn board(groups: &[model::TileGroup]) -> Vec<ir::BoardGroup> {
         .collect()
 }
 
-fn tile_size(value: &str) -> ir::TileSize {
-    match value {
-        "small" => ir::TileSize::Small,
-        "wide" => ir::TileSize::Wide,
-        "large" => ir::TileSize::Large,
-        other => panic!("unknown tile size: {other}"),
-    }
-}
-
 fn category_item(item: &model::CategoryItem) -> ir::TileLike {
     let title = item.title.clone();
     let name = item.name.clone().unwrap_or_else(|| title.clone());
-    let (href, action) = action_of(&item.action, &name, None, item.subdomain.as_deref());
+    let (href, action) = action_of(item.action, &name, None, item.subdomain.as_deref());
     ir::TileLike {
         title,
         icon: Some(icon_url(item.icon.as_deref().unwrap_or(&name))),
@@ -466,7 +459,7 @@ fn side_ir(side: &model::Side) -> ir::Side {
         let template = &block.template;
         for (id, title) in template_tiles(&block.tiles) {
             let title = title.unwrap_or_default();
-            let (href, action) = action_of(&template.action, &id, None, None);
+            let (href, action) = action_of(template.action, &id, None, None);
             tiles.push(ir::SideTile {
                 id: if title.is_empty() {
                     id.clone()
@@ -475,7 +468,7 @@ fn side_ir(side: &model::Side) -> ir::Side {
                 },
                 title,
                 icon: Some(icon_url(template.icon.as_deref().unwrap_or(&id))),
-                size: tile_size(&template.tile),
+                size: template.tile,
                 href,
                 action,
             });
@@ -492,7 +485,7 @@ fn side_tile(tile: &model::SideTile) -> ir::SideTile {
     let title = tile.title.clone().unwrap_or_default();
     let name = tile.name.as_deref().unwrap_or_default();
     let (href, action) = action_of(
-        &tile.action,
+        tile.action,
         name,
         tile.path.as_deref(),
         tile.subdomain.as_deref(),
@@ -505,7 +498,7 @@ fn side_tile(tile: &model::SideTile) -> ir::SideTile {
         },
         title,
         icon: Some(icon_url(tile.icon.as_deref().unwrap_or(name))),
-        size: tile_size(&tile.tile),
+        size: tile.tile,
         href,
         action,
     }

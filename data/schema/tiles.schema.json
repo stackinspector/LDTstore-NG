@@ -15,8 +15,7 @@
       ],
       "properties": {
         "action": {
-          "description": "`r`, `r2`, `mirror`, `path`, `subdomain`, `side`, `tool`, `category`, `none`",
-          "type": "string"
+          "$ref": "#/definitions/TileAction"
         },
         "icon": {
           "default": null,
@@ -47,8 +46,7 @@
           ]
         },
         "tile": {
-          "description": "`small` / `wide` / `large`",
-          "type": "string"
+          "$ref": "#/definitions/TileSize"
         },
         "title": {
           "default": null,
@@ -58,6 +56,21 @@
           ]
         }
       }
+    },
+    "TileAction": {
+      "description": "What a tile does when clicked.",
+      "type": "string",
+      "enum": [
+        "r",
+        "r2",
+        "mirror",
+        "path",
+        "subdomain",
+        "side",
+        "tool",
+        "category",
+        "none"
+      ]
     },
     "TileGroup": {
       "description": "A board group; entries without a title have no caption.",
@@ -80,6 +93,14 @@
           ]
         }
       }
+    },
+    "TileSize": {
+      "type": "string",
+      "enum": [
+        "small",
+        "wide",
+        "large"
+      ]
     }
   }
 }
