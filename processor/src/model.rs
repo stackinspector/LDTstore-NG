@@ -113,10 +113,6 @@ pub struct Tool {
     pub mirrors: Option<IndexMap<String, String>>,
     #[serde(default)]
     pub templated_tiles: Option<TemplatedTiles>,
-    /// Accepted for compatibility; not consumed yet.
-    #[serde(default)]
-    #[allow(dead_code)]
-    pub columns: Option<bool>,
 }
 
 /// A tool group; a group without a `name` is presented as its single tool.

@@ -160,14 +160,6 @@
             "type": "string"
           }
         },
-        "columns": {
-          "description": "Accepted for compatibility; not consumed yet.",
-          "default": null,
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
         "cross": {
           "default": null,
           "type": [

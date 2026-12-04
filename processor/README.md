@@ -99,6 +99,13 @@ handlist = { git = "https://github.com/Berylsoft/handlist", rev = "23d0b60" }
 3. **`text.footer` 可选**、**列表不可嵌套**（对比 `ldtstore/build/build.ts` 的原始类型）。
 4. 简单版页面配置移入 `data/public/plain.handlist`（旧版从旧 HTML 里提取）。
 
+## 移除的旧字段
+
+- **`columns`**（工具级布尔）：旧 codegen 用它给链接容器加 `tool-links-columns`，
+  把链接多的工具（如 Cinebench）排成两列。现在每条链接都会显示内部名称
+  （`[r2] target`），两列排不下，前端也没有移植该样式，因此字段从 handlist 与
+  `model::Tool` 中一并删除（`Cargo.lock`/schema 随之更新）。
+
 ## 待定 / 未实现
 
 - `downloads_groups`（分组下载）未实现——当前数据没有用到；需要 IR 增加"分组"概念。
@@ -106,6 +113,7 @@ handlist = { git = "https://github.com/Berylsoft/handlist", rev = "23d0b60" }
 - 搜索索引重复文本：旧版 panic，新版保留。
 - 页面级常量（`page.tool`/`page.home` 的标题、品牌、页脚链接）仍写在 `pages.rs` 里，等页面级 handlist 出现后移入数据。
 - `mirror` 的 active/locked/synced 只判断"是否存在"，与旧版一致。
+- 已移除 `columns`（见上节）。
 
 ## 验证
 

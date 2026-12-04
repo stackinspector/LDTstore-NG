@@ -84,6 +84,7 @@
 | 侧栏磁贴 | 灰色 3 格宽矩阵，磁贴保留 `small/wide` 尺寸并按首次适配堆叠（与旧版侧栏一致） |
 | 首页数据 | `data/home/major.handlist` 改为"每项一列、`tile` 即尺寸"的新格式；`sides.handlist` 的尺寸同步为 small/wide |
 | data-processor | 第一版完成：`processor/` 读 `data/*.handlist`，产出 `build/ir/*.json`；与 `frontend/mock/` 语义一致，前端两种来源构建产物逐字节相同 |
+| 移除 `columns` | 旧字段用于把长链接列表排成两列；显示内部名称后无法这样排版，已从 handlist 与 `model::Tool` 移除 |
 | 类型单一来源 | handlist 输入模型在 `processor/src/model.rs`（serde + schemars → `data/schema/*.json`），IR 在 `processor/src/ir.rs`（serde + ts-rs → `frontend/src/types.ts`）；TypeScript 类型与 JSON Schema 均不再手写 |
 | IR 来源 | 构建读 `IR_DIR`（默认 `mock/`）；data-processor 输出到 `build/ir/` 后只需改环境变量，`mock/` 降级为快照测试的期望值 |
 | handlist 内容 | 数据文件里**不再有 HTML**，全部 Markdown；换行即换行（不走 CommonMark 软换行），空行分段。迁移脚本 `tools/html-to-md.py` |
