@@ -1,5 +1,7 @@
 # 简洁版页面的配置：标题与说明块（Markdown）。
-title: LDTools
+title:
+  page: LDTools
+  bar: LDTools
 intro:
   title: 说明
   text: |
