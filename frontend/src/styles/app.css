@@ -1,9 +1,8 @@
 /*
- * Tool page — tile board laid out exactly as the design slide specifies:
- * two four-unit columns, groups stacked inside a column, tiles of 1x1, 2x1 and
- * 2x2 units. Dark only (the wallpaper is a dark photograph); tiles are
- * translucent colour blocks with the white glyph centred and the label in the
- * bottom-right corner.
+ * App shell — shared by the LDTools and LDTstore tile pages: four-unit
+ * columns, groups stacked inside a column, tiles of 1x1, 2x1 and 2x2 units.
+ * Dark only (the wallpaper is a dark photograph); tiles are translucent colour
+ * blocks with the white glyph centred and the label in the bottom-right corner.
  */
 
 :root {

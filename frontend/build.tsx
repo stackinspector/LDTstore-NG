@@ -152,7 +152,7 @@ export async function build(): Promise<Map<string, Bytes>> {
   // added explicitly here instead of living in the page payloads.
   const tool: AppRuntime = { kind: "tool", ...content, ...pageTool };
   const home: AppRuntime = { kind: "home", ...pageHome };
-  const appCss = minifyCss(await text("src/styles/tool.css"));
+  const appCss = minifyCss(await text("src/styles/app.css"));
 
   // CSS is a shared, cacheable file (the builder will hash the name later).
   files.set("assets/app.css", encoder.encode(appCss));
