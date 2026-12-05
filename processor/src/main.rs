@@ -10,8 +10,6 @@
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use handlist::Value;
-
 mod ir;
 mod model;
 mod pages;
@@ -140,6 +138,3 @@ fn write_schemas(dir: &Path) -> Result<(), String> {
     }
     Ok(())
 }
-
-#[allow(dead_code)]
-fn unused(_: Value) {}
