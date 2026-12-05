@@ -6,7 +6,7 @@
 
 use indexmap::IndexMap;
 
-pub use crate::vocab::TileSize;
+pub use crate::public::TileSize;
 use serde::Serialize;
 use ts_rs::TS;
 

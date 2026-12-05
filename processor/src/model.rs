@@ -9,7 +9,7 @@ use schemars::JsonSchema;
 use serde::Deserialize;
 use serde_repr::Deserialize_repr;
 
-pub use crate::vocab::TileSize;
+pub use crate::public::TileSize;
 
 /// What a tile does when clicked.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, JsonSchema)]

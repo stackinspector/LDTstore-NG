@@ -15,7 +15,7 @@ use handlist::Value;
 mod ir;
 mod model;
 mod pages;
-mod vocab;
+mod public;
 
 use pages::{classic_page, content, home_page, plain_page, tool_page};
 

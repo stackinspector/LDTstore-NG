@@ -1,4 +1,4 @@
-//! Vocabulary shared by the handlist model and the IR.
+//! Public type definition shared by the handlist model and the IR.
 //!
 //! `TileSize` appears on both sides, so it lives here once: `model` validates it
 //! on the way in, `ir` (and therefore `types.ts`) reuses the same definition.
