@@ -190,7 +190,7 @@ def main(argv: list[str]) -> int:
     }
 
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) , encoding="utf-8")
 
     occurrences = sum(len(s["items"]) for s in sections)
     print(f"wrote {output}")

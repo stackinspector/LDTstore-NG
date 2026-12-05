@@ -58,7 +58,7 @@ def main() -> int:
         "nodes": nodes,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1) , encoding="utf-8")
     print(f"wrote {OUT}\n  nodes={[n['type'] for n in nodes]}")
     return 0
 

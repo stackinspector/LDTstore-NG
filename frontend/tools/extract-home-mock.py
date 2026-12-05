@@ -111,7 +111,7 @@ def main() -> int:
     }
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1) , encoding="utf-8")
     print(
         f"wrote {OUT}\n  board={[(g.get('title', '—'), len(g['tiles'])) for g in board]} "
         f"sides={list(sides)}"

@@ -224,7 +224,7 @@ def main() -> None:
         ("page.tool.json", page_tool),
     ):
         path = OUT / name
-        path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=1) , encoding="utf-8")
         print(f"  {name:18} {path.stat().st_size / 1024:6.1f} KiB")
 
     hidden = [gid for gid in content["group_order"] if content["lists"][gid].get("hidden")]
