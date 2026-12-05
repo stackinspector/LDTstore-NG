@@ -23,6 +23,10 @@ data/*.handlist ──► processor ──► build/ir/{content,page.tool,page.h
 `MirrorType` / `IconType` / `TemplateKind`），schema 里因此是字符串枚举，
 手写数据写错枚举值会被 `handlist check --schema` 直接拒绝。
 
+`website` / `websites` 的链接类型是整数枚举（`serde_repr`，`1` 官方 / `2` 首发 /
+`3` 网页 / `4` 非官方），`schemars` 默认会把枚举写成字符串，所以这里手写了
+`JsonSchema`，让 schema 里是 `{"type": "integer", "enum": [1,2,3,4]}`。
+
 ```bash
 cd ldtstore-ng/processor
 cargo run --release -- -s ../data/schema        # 重新生成 JSON Schema

@@ -7,6 +7,7 @@
 use indexmap::IndexMap;
 use schemars::JsonSchema;
 use serde::Deserialize;
+use serde_repr::Deserialize_repr;
 
 pub use crate::vocab::TileSize;
 
@@ -130,11 +131,37 @@ pub struct ToolGroup {
     pub list: Vec<Tool>,
 }
 
-/// `website` / `websites` values: a predefined link type (1-4) or free text.
+/// Predefined link titles, authored as the integers 1-4.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize_repr)]
+#[repr(u8)]
+pub enum LinkTitleType {
+    Official = 1,
+    Link = 2,
+    PageLink = 3,
+    Unofficial = 4,
+}
+
+// integer enum: the schema has to say 1-4, not the derived string form
+impl JsonSchema for LinkTitleType {
+    fn schema_name() -> String {
+        "LinkTitleType".to_owned()
+    }
+
+    fn json_schema(_: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
+        schemars::schema::SchemaObject {
+            instance_type: Some(schemars::schema::InstanceType::Integer.into()),
+            enum_values: Some(vec![1.into(), 2.into(), 3.into(), 4.into()]),
+            ..Default::default()
+        }
+        .into()
+    }
+}
+
+/// `website` / `websites` values: a predefined link type or free text.
 #[derive(Debug, Deserialize, JsonSchema)]
 #[serde(untagged)]
 pub enum LinkTitle {
-    Type(i64),
+    Type(LinkTitleType),
     Text(String),
 }
 

@@ -199,7 +199,7 @@ pub fn content(
                     title: tool.title.clone(),
                     description_md: tool.description.clone().unwrap_or_default(),
                     notice_md: tool.notice.clone(),
-                    links: tool_links(tool)?,
+                    links: tool_links(tool),
                     icon: if no_icon {
                         None
                     } else {
@@ -264,25 +264,25 @@ fn link(route: &str, target: &str, label: &str, icon: ir::LinkIcon) -> ir::Link 
     }
 }
 
-fn website_label(title: &model::LinkTitle) -> Result<String, String> {
+fn website_label(title: &model::LinkTitle) -> String {
+    use model::LinkTitleType as Type;
     match title {
-        model::LinkTitle::Text(text) => Ok(text.clone()),
-        model::LinkTitle::Type(1) => Ok("官方网站".into()),
-        model::LinkTitle::Type(2) => Ok("首发链接".into()),
-        model::LinkTitle::Type(3) => Ok("网页链接".into()),
-        model::LinkTitle::Type(4) => Ok("**非官方**页面".into()),
-        model::LinkTitle::Type(other) => Err(format!("unknown website link type: {other}")),
+        model::LinkTitle::Text(text) => text.clone(),
+        model::LinkTitle::Type(Type::Official) => "官方网站".into(),
+        model::LinkTitle::Type(Type::Link) => "首发链接".into(),
+        model::LinkTitle::Type(Type::PageLink) => "网页链接".into(),
+        model::LinkTitle::Type(Type::Unofficial) => "**非官方**页面".into(),
     }
 }
 
-fn tool_links(tool: &model::Tool) -> Result<Vec<ir::Link>, String> {
+fn tool_links(tool: &model::Tool) -> Vec<ir::Link> {
     let name = &tool.name;
     let mut links = Vec::new();
     if let Some(website) = &tool.website {
         links.push(link(
             "r2",
             name,
-            &website_label(website)?,
+            &website_label(website),
             ir::LinkIcon::Link,
         ));
     }
@@ -290,7 +290,7 @@ fn tool_links(tool: &model::Tool) -> Result<Vec<ir::Link>, String> {
         links.push(link(
             "r2",
             &format!("{name}-{key}"),
-            &website_label(title)?,
+            &website_label(title),
             ir::LinkIcon::Link,
         ));
     }
@@ -328,7 +328,7 @@ fn tool_links(tool: &model::Tool) -> Result<Vec<ir::Link>, String> {
             ));
         }
     }
-    Ok(links)
+    links
 }
 
 /// A tile matrix lists ids (no captions) or id → caption pairs.
