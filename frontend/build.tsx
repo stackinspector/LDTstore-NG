@@ -56,35 +56,56 @@ const REGISTRY = "pc.wiki";
  * alone (calc() requires spaces around + and -).
  */
 function minifyCss(css: string): string {
-  const strings: string[] = [];
-  const guarded = css.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, (match) => {
-    strings.push(match);
-    return `\u0000${strings.length - 1}\u0000`;
-  });
-
+  const punct = "{};:,>~";
   let out = "";
+  let space = false;
   let i = 0;
-  while (i < guarded.length) {
-    const ch = guarded[i];
-    if (ch === "/" && guarded[i + 1] === "*") {
-      const end = guarded.indexOf("*/", i + 2);
-      i = end === -1 ? guarded.length : end + 2;
+  while (i < css.length) {
+    const ch = css[i];
+    // comments are skipped; an apostrophe inside one must not start a string
+    if (ch === "/" && css[i + 1] === "*") {
+      const end = css.indexOf("*/", i + 2);
+      i = end === -1 ? css.length : end + 2;
+      space = true;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      let j = i + 1;
+      while (j < css.length) {
+        if (css[j] === "\\") {
+          j += 2;
+          continue;
+        }
+        if (css[j] === ch) {
+          j++;
+          break;
+        }
+        j++;
+      }
+      if (space && out !== "" && !punct.includes(out.at(-1)!)) out += " ";
+      space = false;
+      out += css.slice(i, j);
+      i = j;
       continue;
     }
     if (/\s/.test(ch)) {
-      while (i < guarded.length && /\s/.test(guarded[i])) i++;
-      out += " ";
+      space = true;
+      i++;
       continue;
     }
+    if (punct.includes(ch)) {
+      if (ch === "}" && out.endsWith(";")) out = out.slice(0, -1);
+      space = false;
+      out += ch;
+      i++;
+      continue;
+    }
+    if (space && out !== "" && !punct.includes(out.at(-1)!)) out += " ";
+    space = false;
     out += ch;
     i++;
   }
-
-  return out
-    .replace(/\s*([{};:,>~])\s*/g, "$1")
-    .replace(/;}/g, "}")
-    .replace(/\u0000(\d+)\u0000/g, (_, index: string) => strings[Number(index)])
-    .trim();
+  return out;
 }
 
 async function text(path: string): Promise<string> {

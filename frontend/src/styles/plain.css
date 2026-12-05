@@ -88,7 +88,6 @@ body {
   margin: 0 auto;
   padding: 2.5rem 1.25rem 0;
   max-width: calc(var(--measure) + 2.5rem);
-  background: var(--bg);
   font:
     16px/1.65 -apple-system,
     BlinkMacSystemFont,
@@ -118,6 +117,22 @@ body {
   min-height: calc(100vh - 2.5rem);
   background: var(--bg);
   color: var(--fg);
+}
+
+/*
+ * The centred body leaves a strip around .page. `body` cannot follow the
+ * "invert" checkbox (its variables live on .page), so paint the strip from the
+ * page itself: this backdrop inherits .page's --bg and covers the viewport.
+ */
+.page::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  background: var(--bg);
 }
 
 a {
@@ -386,6 +401,11 @@ article h3 {
     padding: 0;
     background: #fff;
     color: #000;
+  }
+
+  /* the fixed backdrop is screen-only: paper is always light */
+  .page::before {
+    display: none;
   }
 
   .switch,
