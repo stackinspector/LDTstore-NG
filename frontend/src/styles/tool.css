@@ -97,6 +97,8 @@ a {
   display: flex;
   align-items: center;
   gap: 14px;
+  /* home has no controls: the brand alone would make its bar 4px shorter */
+  min-height: 53px;
   padding: 10px 20px;
   background: var(--surface);
   border-bottom: 1px solid var(--line);
