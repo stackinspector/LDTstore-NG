@@ -16,12 +16,14 @@ impl<'a> Ctx<'a> {
     }
 
     fn route(&self, key: &str) -> &str {
-        self.consts
-            .routes
-            .iter()
-            .find(|route| route.key() == key)
-            .map(|route| route.value())
-            .unwrap_or_else(|| panic!("consts has no `{key}` route"))
+        match key {
+            "icon" => &self.consts.routes.icon,
+            "tool_icon" => &self.consts.routes.tool_icon,
+            "r" => &self.consts.routes.r,
+            "r2" => &self.consts.routes.r2,
+            "mirror" => &self.consts.routes.mirror,
+            other => panic!("consts has no `{other}` route"),
+        }
     }
 
     fn icon_url(&self, name: &str) -> String {
@@ -37,12 +39,7 @@ impl<'a> Ctx<'a> {
     }
 
     fn link_label(&self, title: LinkTitleType) -> String {
-        self.consts
-            .link_titles
-            .iter()
-            .find(|label| label.key() == title.key())
-            .map(|label| label.value().to_string())
-            .unwrap_or_else(|| panic!("consts has no `{}` link title", title.key()))
+        self.consts.link_titles.get(title).to_string()
     }
 
     fn mirror_title(&self) -> &str {
@@ -579,8 +576,8 @@ pub fn tool_page(
 ) -> Result<ir::PageTool, String> {
     Ok(ir::PageTool {
         page: ir::AppPage {
-            title: config.page_title().to_string(),
-            brand: config.bar_title().to_string(),
+            title: config.title.page.clone(),
+            brand: config.title.bar.clone(),
         },
         board: board(ctx, major),
         views: views(ctx, category),
@@ -602,8 +599,8 @@ pub fn home_page(
     }
     Ok(ir::PageHome {
         page: ir::AppPage {
-            title: config.page_title().to_string(),
-            brand: config.bar_title().to_string(),
+            title: config.title.page.clone(),
+            brand: config.title.bar.clone(),
         },
         board: board(ctx, major),
         sides: side_map,
@@ -666,7 +663,8 @@ pub fn classic_page(root: &[crate::model::ClassicNode]) -> Result<ir::PageClassi
 
 pub fn plain_page(plain: &crate::model::PlainPage) -> Result<ir::PagePlain, String> {
     Ok(ir::PagePlain {
-        title: plain.title.clone(),
+        title: plain.title.page.clone(),
+        bar: plain.title.bar.clone(),
         intro: ir::PlainIntro {
             title: plain.intro.title.clone(),
             text_md: plain.intro.text.clone(),

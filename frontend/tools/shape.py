@@ -95,10 +95,7 @@ def footer_links(shared: list[dict], config: dict) -> list[dict]:
 
 
 def page_titles(config: dict) -> tuple[str, str]:
-    entries = config["title"]
-    page = next(entry["page"] for entry in entries if "page" in entry)
-    bar = next(entry["bar"] for entry in entries if "bar" in entry)
-    return page, bar
+    return config["title"]["page"], config["title"]["bar"]
 
 
 def shape(plain: dict, tool: dict) -> tuple[dict, dict, dict]:
@@ -213,7 +210,8 @@ def shape(plain: dict, tool: dict) -> tuple[dict, dict, dict]:
     plain_handlist = handlist_min.load(BASE / "data/pages/tool-plain.handlist")
     page_plain = {
         "kind": "plain",
-        "title": plain_handlist["title"],
+        "title": plain_handlist["title"]["page"],
+        "bar": plain_handlist["title"]["bar"],
         "intro": {
             "title": plain_handlist["intro"]["title"],
             "text_md": plain_handlist["intro"]["text"],

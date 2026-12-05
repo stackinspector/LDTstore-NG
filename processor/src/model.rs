@@ -266,84 +266,46 @@ pub struct CategoryItem {
 #[derive(Debug, Deserialize, JsonSchema)]
 pub struct Consts {
     pub copyright: String,
-    pub routes: Vec<Route>,
-    pub link_titles: Vec<LinkTitleLabel>,
+    pub routes: Routes,
+    pub link_titles: LinkTitles,
     pub mirror_title: String,
 }
 
-/// One `routes:` entry; the lists keep the authored order.
+/// URL prefixes from `public/consts.handlist`.
 #[derive(Debug, Deserialize, JsonSchema)]
-#[serde(untagged)]
-pub enum Route {
-    Icon { icon: String },
-    ToolIcon { tool_icon: String },
-    R { r: String },
-    R2 { r2: String },
-    Mirror { mirror: String },
+pub struct Routes {
+    pub icon: String,
+    pub tool_icon: String,
+    pub r: String,
+    pub r2: String,
+    pub mirror: String,
 }
 
-impl Route {
-    pub fn key(&self) -> &'static str {
-        match self {
-            Route::Icon { .. } => "icon",
-            Route::ToolIcon { .. } => "tool_icon",
-            Route::R { .. } => "r",
-            Route::R2 { .. } => "r2",
-            Route::Mirror { .. } => "mirror",
-        }
-    }
-
-    pub fn value(&self) -> &str {
-        match self {
-            Route::Icon { icon } => icon,
-            Route::ToolIcon { tool_icon } => tool_icon,
-            Route::R { r } => r,
-            Route::R2 { r2 } => r2,
-            Route::Mirror { mirror } => mirror,
-        }
-    }
-}
-
-/// One `link_titles:` entry, keyed by the link title variant.
+/// Link labels from `public/consts.handlist`, keyed by the title variant.
 #[derive(Debug, Deserialize, JsonSchema)]
-#[serde(untagged)]
-pub enum LinkTitleLabel {
-    Official { official: String },
-    Link { link: String },
-    PageLink { page_link: String },
-    Unofficial { unofficial: String },
+pub struct LinkTitles {
+    pub official: String,
+    pub link: String,
+    pub page_link: String,
+    pub unofficial: String,
 }
 
-impl LinkTitleLabel {
-    pub fn key(&self) -> &'static str {
-        match self {
-            LinkTitleLabel::Official { .. } => "official",
-            LinkTitleLabel::Link { .. } => "link",
-            LinkTitleLabel::PageLink { .. } => "page_link",
-            LinkTitleLabel::Unofficial { .. } => "unofficial",
-        }
-    }
-
-    pub fn value(&self) -> &str {
-        match self {
-            LinkTitleLabel::Official { official } => official,
-            LinkTitleLabel::Link { link } => link,
-            LinkTitleLabel::PageLink { page_link } => page_link,
-            LinkTitleLabel::Unofficial { unofficial } => unofficial,
+impl LinkTitles {
+    pub fn get(&self, kind: LinkTitleType) -> &str {
+        match kind {
+            LinkTitleType::Official => &self.official,
+            LinkTitleType::Link => &self.link,
+            LinkTitleType::PageLink => &self.page_link,
+            LinkTitleType::Unofficial => &self.unofficial,
         }
     }
 }
 
-impl LinkTitleType {
-    /// The key used by `public/consts.handlist` for this title.
-    pub fn key(self) -> &'static str {
-        match self {
-            LinkTitleType::Official => "official",
-            LinkTitleType::Link => "link",
-            LinkTitleType::PageLink => "page_link",
-            LinkTitleType::Unofficial => "unofficial",
-        }
-    }
+/// `title:` of a page config: the document title and the heading text.
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct PageTitles {
+    pub page: String,
+    pub bar: String,
 }
 
 /// One `public/footer.handlist` or page `footer:` entry.
@@ -364,39 +326,9 @@ pub enum FooterAction {
 /// One `pages/*.handlist`: the page title and its extra footer entries.
 #[derive(Debug, Deserialize, JsonSchema)]
 pub struct PageConfig {
-    pub title: Vec<PageTitle>,
+    pub title: PageTitles,
     #[serde(default)]
     pub footer: Option<Vec<FooterItem>>,
-}
-
-/// `title:` is authored as a list of single-key entries.
-#[derive(Debug, Deserialize, JsonSchema)]
-#[serde(untagged)]
-pub enum PageTitle {
-    Page { page: String },
-    Bar { bar: String },
-}
-
-impl PageConfig {
-    pub fn page_title(&self) -> &str {
-        self.title
-            .iter()
-            .find_map(|title| match title {
-                PageTitle::Page { page } => Some(page.as_str()),
-                PageTitle::Bar { .. } => None,
-            })
-            .expect("page config needs a `page` title")
-    }
-
-    pub fn bar_title(&self) -> &str {
-        self.title
-            .iter()
-            .find_map(|title| match title {
-                PageTitle::Bar { bar } => Some(bar.as_str()),
-                PageTitle::Page { .. } => None,
-            })
-            .expect("page config needs a `bar` title")
-    }
 }
 
 // ---------------------------------------------------------------------------
@@ -405,7 +337,7 @@ impl PageConfig {
 
 #[derive(Debug, Deserialize, JsonSchema)]
 pub struct PlainPage {
-    pub title: String,
+    pub title: PageTitles,
     pub intro: PlainIntro,
 }
 

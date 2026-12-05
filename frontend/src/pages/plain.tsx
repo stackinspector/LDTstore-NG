@@ -122,7 +122,7 @@ export function PlainPage(props: { content: Content; page: PagePlain; css: strin
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="referrer" content="never" />
-        <title>{page.title} · LaodiTeachTips</title>
+        <title>{page.title}</title>
         <link rel="icon" type="image/png" href="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" />
         <link rel="shortcut icon" href="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" />
         <link rel="apple-touch-icon" href="//s0.ldt.pc.wiki/image/shared/laodi-512px.png" />
@@ -141,7 +141,7 @@ export function PlainPage(props: { content: Content; page: PagePlain; css: strin
 
         <div class="page">
           <header class="page-header">
-            <h1>{page.title}</h1>
+            <h1>{page.bar}</h1>
           </header>
 
           <section class="page-intro">

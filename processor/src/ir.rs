@@ -287,7 +287,10 @@ pub struct PageHome {
 #[derive(Debug, Clone, Serialize, TS)]
 #[ts(export, export_to = "types.ts")]
 pub struct PagePlain {
+    /// document title (`title.page`)
     pub title: String,
+    /// heading text (`title.bar`)
+    pub bar: String,
     pub intro: PlainIntro,
 }
 

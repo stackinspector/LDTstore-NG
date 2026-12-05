@@ -112,18 +112,17 @@ handlist = { git = "https://github.com/Berylsoft/handlist", rev = "23d0b60" }
 `data/pages/*.handlist` 的形状：
 
 ```yaml
-title:                 # 列表里每项一个键：页面的 <title> 与页头文字
-  - page: LDTools - LaodiTeachTips
-  - bar: LDTools
+title:                 # page: 文档标题；bar: 页面上的标题文字
+  page: LDTools - LaodiTeachTips
+  bar: LDTools
 footer:                # 追加在 shared footer 之后（home 没有这一项）
   - text: LDTools站点说明
     action: side       # side -> side 面板；href -> 普通链接
     target: ldtools-about
 ```
 
-`title`、`routes`、`link_titles` 都是"单键映射的列表"（作者用列表表达有序键值对），
-类型里用 untagged enum 建模；如果更想要普通映射，把 `- page: x` 写成 `page: x` 即可，
-类型只需改回结构体，逻辑不变。
+`plain` 的配置形状相同：`title`（page/bar）+ `intro`（title/text），
+`page` 直接作为文档标题，`bar` 作为页面上的标题，不再由前端拼接后缀。
 
 ## 待定 / 未实现
 
