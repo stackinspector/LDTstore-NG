@@ -163,7 +163,8 @@ pub fn content(
                     category_name.clone(),
                     category_titles
                         .get(category_name.as_str())
-                        .map(|t| t.to_string())
+                        .copied()
+                        .map(|t| t.to_owned())
                         .unwrap_or_else(|| category_name.clone()),
                     vec![tool.name.clone()],
                 )),
@@ -253,25 +254,25 @@ fn link(route: &str, target: &str, label: &str, icon: ir::LinkIcon) -> ir::Link 
     };
     ir::Link {
         href,
-        label_md: label.to_string(),
+        label_md: label.to_owned(),
         icon,
         route: match route {
             "r" => ir::LinkRoute::R,
             "r2" => ir::LinkRoute::R2,
             _ => ir::LinkRoute::Mirror,
         },
-        target: target.to_string(),
+        target: target.to_owned(),
     }
 }
 
-fn website_label(title: &model::LinkTitle) -> String {
+fn website_label(title: &model::LinkTitle) -> &str {
     use model::LinkTitleType as Type;
     match title {
-        model::LinkTitle::Text(text) => text.clone(),
-        model::LinkTitle::Type(Type::Official) => "官方网站".into(),
-        model::LinkTitle::Type(Type::Link) => "首发链接".into(),
-        model::LinkTitle::Type(Type::PageLink) => "网页链接".into(),
-        model::LinkTitle::Type(Type::Unofficial) => "**非官方**页面".into(),
+        model::LinkTitle::Text(text) => text,
+        model::LinkTitle::Type(Type::Official) => "官方网站",
+        model::LinkTitle::Type(Type::Link) => "首发链接",
+        model::LinkTitle::Type(Type::PageLink) => "网页链接",
+        model::LinkTitle::Type(Type::Unofficial) => "**非官方**页面",
     }
 }
 
@@ -282,7 +283,7 @@ fn tool_links(tool: &model::Tool) -> Vec<ir::Link> {
         links.push(link(
             "r2",
             name,
-            &website_label(website),
+            website_label(website),
             ir::LinkIcon::Link,
         ));
     }
@@ -290,7 +291,7 @@ fn tool_links(tool: &model::Tool) -> Vec<ir::Link> {
         links.push(link(
             "r2",
             &format!("{name}-{key}"),
-            &website_label(title),
+            website_label(title),
             ir::LinkIcon::Link,
         ));
     }
@@ -359,14 +360,14 @@ fn action_of(
     };
     let target = |kind| ir::TileAction {
         kind,
-        target: Some(name.to_string()),
+        target: Some(name.to_owned()),
     };
     match action {
         In::R => (Some(router_url("r", name)), none),
         In::R2 => (Some(router_url("r2", name)), none),
         In::Mirror => (Some(router_url("mirror", name)), none),
         In::Path => (
-            Some(path.expect("path action needs a path").to_string()),
+            Some(path.expect("path action needs a path").to_owned()),
             none,
         ),
         In::Subdomain => (
@@ -492,7 +493,7 @@ fn side_tile(tile: &model::SideTile) -> ir::SideTile {
     );
     ir::SideTile {
         id: if title.is_empty() {
-            name.to_string()
+            name.to_owned()
         } else {
             title.clone()
         },
@@ -512,7 +513,7 @@ const COPYRIGHT: &str = "© 老弟一号工作室 × [Berylsoft](//r.ldt.pc.wiki
 
 fn footer(copyright: &str, links: Vec<ir::FooterLink>) -> ir::Footer {
     ir::Footer {
-        copyright_md: copyright.to_string(),
+        copyright_md: copyright.to_owned(),
         links,
     }
 }
