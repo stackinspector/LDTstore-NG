@@ -91,8 +91,7 @@ fn run(data: &Path, out: &Path) -> Result<(), String> {
 }
 
 fn to_json<T: serde::Serialize>(value: &T) -> Result<String, String> {
-    let text = serde_json::to_string_pretty(value).map_err(|e| e.to_string())?;
-    Ok(text + "\n")
+    serde_json::to_string_pretty(value).map_err(|e| e.to_string())
 }
 
 fn load<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T, String> {
@@ -133,7 +132,7 @@ fn write_schemas(dir: &Path) -> Result<(), String> {
     ];
     for (name, text) in schemas {
         let path = dir.join(name);
-        std::fs::write(&path, text + "\n").map_err(|e| format!("{}: {e}", path.display()))?;
+        std::fs::write(&path, text).map_err(|e| format!("{}: {e}", path.display()))?;
         println!("  {name}");
     }
     Ok(())
