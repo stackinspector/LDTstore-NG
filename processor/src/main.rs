@@ -109,10 +109,10 @@ fn run(data: &Path, out: &Path) -> Result<(), String> {
     let plain: model::PlainPage = load(&data.join("public/plain.handlist"))?;
 
     let content = content(&tools, &tool_category, &tool_sides, &public_sides)?;
-    let page_tool = tool_page(&tool_major, &tool_category)?;
-    let page_home = home_page(&home_major, &home_sides, &public_sides)?;
-    let page_classic = classic_page(&classic)?;
-    let page_plain = plain_page(&plain)?;
+    let page_tool = ir::Page::Tool(tool_page(&tool_major, &tool_category)?);
+    let page_home = ir::Page::Home(home_page(&home_major, &home_sides, &public_sides)?);
+    let page_classic = ir::Page::Classic(classic_page(&classic)?);
+    let page_plain = ir::Page::Plain(plain_page(&plain)?);
 
     std::fs::create_dir_all(out).map_err(|e| format!("{}: {e}", out.display()))?;
     for (name, value) in [

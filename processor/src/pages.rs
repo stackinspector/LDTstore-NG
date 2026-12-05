@@ -280,12 +280,7 @@ fn tool_links(tool: &model::Tool) -> Vec<ir::Link> {
     let name = &tool.name;
     let mut links = Vec::new();
     if let Some(website) = &tool.website {
-        links.push(link(
-            "r2",
-            name,
-            website_label(website),
-            ir::LinkIcon::Link,
-        ));
+        links.push(link("r2", name, website_label(website), ir::LinkIcon::Link));
     }
     for (key, title) in tool.websites.iter().flatten() {
         links.push(link(
@@ -523,7 +518,6 @@ pub fn tool_page(
     category: &model::Category,
 ) -> Result<ir::PageTool, String> {
     Ok(ir::PageTool {
-        kind: ir::ToolPageKind::Tool,
         page: ir::AppPage {
             title: "LDTools - LaodiTeachTips".into(),
             brand: "LDTools".into(),
@@ -558,7 +552,6 @@ pub fn home_page(
         side_map.insert(side.name.clone(), side_ir(side));
     }
     Ok(ir::PageHome {
-        kind: ir::HomePageKind::Home,
         page: ir::AppPage {
             title: "LaodiTeachTips".into(),
             brand: "LaodiTeachTips".into(),
@@ -620,7 +613,6 @@ fn classic_node(node: &model::ClassicNode) -> ir::ClassicNode {
 
 pub fn classic_page(root: &[model::ClassicNode]) -> Result<ir::PageClassic, String> {
     Ok(ir::PageClassic {
-        kind: ir::ClassicPageKind::Classic,
         title: "LaodiTeachTips".into(),
         nodes: root.iter().map(classic_node).collect(),
     })

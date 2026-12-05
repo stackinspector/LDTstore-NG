@@ -264,17 +264,9 @@ pub struct Footer {
     pub links: Vec<FooterLink>,
 }
 
-#[derive(Debug, Clone, Copy, Serialize, TS)]
-#[serde(rename_all = "lowercase")]
-#[ts(export, export_to = "types.ts")]
-pub enum ToolPageKind {
-    Tool,
-}
-
 #[derive(Debug, Clone, Serialize, TS)]
 #[ts(export, export_to = "types.ts")]
 pub struct PageTool {
-    pub kind: ToolPageKind,
     pub page: AppPage,
     pub board: Vec<BoardGroup>,
     #[ts(type = "Record<string, CategoryTab>")]
@@ -282,17 +274,9 @@ pub struct PageTool {
     pub footer: Footer,
 }
 
-#[derive(Debug, Clone, Copy, Serialize, TS)]
-#[serde(rename_all = "lowercase")]
-#[ts(export, export_to = "types.ts")]
-pub enum HomePageKind {
-    Home,
-}
-
 #[derive(Debug, Clone, Serialize, TS)]
 #[ts(export, export_to = "types.ts")]
 pub struct PageHome {
-    pub kind: HomePageKind,
     pub page: AppPage,
     pub board: Vec<BoardGroup>,
     #[ts(type = "Record<string, Side>")]
@@ -314,6 +298,17 @@ pub struct PlainIntro {
     pub text_md: String,
 }
 
+/// Every page document; `kind` is the discriminant of this enum.
+#[derive(Debug, Clone, Serialize, TS)]
+#[serde(tag = "kind", rename_all = "lowercase")]
+#[ts(export, export_to = "types.ts")]
+pub enum Page {
+    Tool(PageTool),
+    Home(PageHome),
+    Classic(PageClassic),
+    Plain(PagePlain),
+}
+
 /// What the tool page island fetches: page layout plus shared content.
 #[allow(dead_code)] // exported to TS, built by the frontend
 #[derive(Debug, Clone, Serialize, TS)]
@@ -327,7 +322,7 @@ pub struct ToolRuntime {
 
 #[allow(dead_code, clippy::large_enum_variant)]
 #[derive(Debug, Clone, Serialize, TS)]
-#[serde(untagged)]
+#[serde(tag = "kind", rename_all = "lowercase")]
 #[ts(export, export_to = "types.ts")]
 pub enum AppRuntime {
     Tool(ToolRuntime),
@@ -384,17 +379,9 @@ pub struct ClassicList {
     pub content: Vec<ClassicSubNode>,
 }
 
-#[derive(Debug, Clone, Copy, Serialize, TS)]
-#[serde(rename_all = "lowercase")]
-#[ts(export, export_to = "types.ts")]
-pub enum ClassicPageKind {
-    Classic,
-}
-
 #[derive(Debug, Clone, Serialize, TS)]
 #[ts(export, export_to = "types.ts")]
 pub struct PageClassic {
-    pub kind: ClassicPageKind,
     pub title: String,
     pub nodes: Vec<ClassicNode>,
 }

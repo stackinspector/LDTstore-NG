@@ -188,6 +188,7 @@ def shape(plain: dict, tool: dict) -> tuple[dict, dict, dict]:
     # the plain page config is authored in handlist now, same as the processor reads it
     plain_handlist = handlist_min.load(BASE / "data/public/plain.handlist")
     page_plain = {
+        "kind": "plain",
         "title": plain_handlist["title"],
         "intro": {
             "title": plain_handlist["intro"]["title"],

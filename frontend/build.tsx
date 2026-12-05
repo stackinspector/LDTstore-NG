@@ -15,13 +15,13 @@ import { AppPage } from "./src/pages/app-page.tsx";
 import { ClassicPage } from "./src/pages/classic.tsx";
 import { PlainPage } from "./src/pages/plain.tsx";
 import type {
+  AppRuntime,
   Content,
   Icp,
   PageClassic,
   PageHome,
   PagePlain,
   PageTool,
-  ToolRuntime,
 } from "../build/types.ts";
 
 const root = new URL("./", import.meta.url);
@@ -127,13 +127,16 @@ export async function build(): Promise<Map<string, Bytes>> {
 
   const pageTool: PageTool = JSON.parse(await text(`${ir}page.tool.json`));
   const pageHome: PageHome = JSON.parse(await text(`${ir}page.home.json`));
-  const tool: ToolRuntime = { ...content, ...pageTool };
+  // `kind` is the discriminant of the generated AppRuntime union, so it is
+  // added explicitly here instead of living in the page payloads.
+  const tool: AppRuntime = { kind: "tool", ...content, ...pageTool };
+  const home: AppRuntime = { kind: "home", ...pageHome };
   const appCss = minifyCss(await text("src/styles/tool.css"));
 
   // CSS is a shared, cacheable file (the builder will hash the name later).
   files.set("assets/app.css", encoder.encode(appCss));
 
-  const pages: { dir: string; payload: ToolRuntime | PageHome; noscript: string }[] = [
+  const pages: { dir: string; payload: AppRuntime; noscript: string }[] = [
     {
       dir: "tool",
       payload: tool,
@@ -142,7 +145,7 @@ export async function build(): Promise<Map<string, Bytes>> {
     },
     {
       dir: "home",
-      payload: pageHome,
+      payload: home,
       noscript: "这是 LDTstore 首页，需要 JavaScript 才能打开面板。",
     },
   ];
