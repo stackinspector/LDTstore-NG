@@ -15,8 +15,8 @@ data/*.handlist ──► processor ──► build/ir/{content,page.tool,page.h
 
 | 位置 | 内容 | 派生 |
 |---|---|---|
-| `src/model.rs` | handlist 的输入模型（serde + schemars） | `data/schema/*.schema.json`（`handlist check --schema` 用） |
-| `src/ir.rs` | 内容 IR（serde + ts-rs） | `frontend/src/types.ts` |
+| `src/model.rs` | handlist 的输入模型（serde + schemars） | 校验时在内存里生成 schema（不落盘） |
+| `src/ir.rs` | 内容 IR（serde + ts-rs） | `ldtstore-ng/build/types.ts`（构建产物目录） |
 | `src/vocab.rs` | 两侧共用的词汇表（目前是 `TileSize`） | 同时进入 schema 与 `types.ts` |
 
 尺寸、动作、镜像状态、图标类型等都是 Rust 枚举（`TileSize` / `TileAction` /
@@ -29,29 +29,21 @@ data/*.handlist ──► processor ──► build/ir/{content,page.tool,page.h
 
 ```bash
 cd ldtstore-ng/processor
-cargo run --release -- -s ../data/schema        # 重新生成 JSON Schema
-TS_RS_EXPORT_DIR=../frontend/src cargo test      # 重新生成 frontend/src/types.ts
+cargo run --release -- check      # 用 handlist 的 schema 支持校验全部数据
+cargo test                        # 导出 build/types.ts（路径见 .cargo/config.toml）
 ```
 
 JSON Schema 与 TypeScript 类型都不再手写：改 Rust 结构体 → 重新生成即可。
+schema 默认不落盘；确实需要文件时用 `schema <dir>` 子命令，目录必须显式给出。
 
 ## 用法
 
 ```bash
 cd ldtstore-ng/processor
-cargo run --release                 # 默认 -d ../data -o ../build/ir
-cargo run --release -- -d <data> -o <out>
-```
-
-校验数据（用 Rust 生成的 schema）：
-
-```bash
-handlist check --schema ../data/schema/tools.schema.json    ../data/tool/tools.handlist
-handlist check --schema ../data/schema/tiles.schema.json    ../data/tool/major.handlist ../data/home/major.handlist
-handlist check --schema ../data/schema/sides.schema.json    ../data/tool/sides.handlist ../data/home/sides.handlist ../data/public/sides.handlist
-handlist check --schema ../data/schema/category.schema.json ../data/tool/category.handlist
-handlist check --schema ../data/schema/classic.schema.json  ../data/legacy/classic.handlist
-handlist check --schema ../data/schema/plain.schema.json    ../data/public/plain.handlist
+cargo run --release                       # build：默认 -d ../data -o ../build/ir
+cargo run --release -- -d <data> -o <out> # 指定目录
+cargo run --release -- check              # 校验数据
+cargo run --release -- schema <dir>       # 需要 schema 文件时显式输出
 ```
 
 `handlist` 不打算发布到 crates.io，因此依赖**锁定到具体 commit**：

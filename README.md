@@ -31,8 +31,9 @@ builder/         编排、打包成 tar、生成 manifest（Rust，待建）
 
 ```bash
 cd frontend
+deno task types    # 由 processor/src/ir.rs 生成 ../build/types.ts（产物，不入库）
 deno task dev      # http://127.0.0.1:8000/
-deno task build    # -> ../build/dist/plain.html
+deno task build    # -> ../build/dist/
 deno task check    # 类型检查
 deno task lint
 deno task fmt
@@ -52,7 +53,7 @@ python3 frontend/tools/check-parity.py
 
 `frontend/mock/*.json` 是在 data-processor 存在之前，从旧版产物反推出来的**内容 IR
 （第一版）**：`content.json` + 每页的 `page.*.json`。它既是前端现在的输入，也是 data-processor
-将来要产出的形状（`frontend/src/types.ts` 是对应的契约）。抽取过程中的半成品写在
+将来要产出的形状（`build/types.ts` 是对应的契约，由 processor 生成）。抽取过程中的半成品写在
 `build/raw/`（gitignore），那只是逆向脚手架，**不是** processor 的输出格式。
 
 ## 约定
@@ -62,7 +63,7 @@ python3 frontend/tools/check-parity.py
 2. **页面尽量零 JS**：plain 页 0 字节脚本；图形页只在"岛屿"里水合。
 3. **内容格式是 handlist**，不是 YAML/JSON；手写数据只进 `data/`。
 4. **产物只从 `build/` 出**，`build/` 不进版本库。
-5. **IR 要归一化**：URL 预先拼好、枚举带判别字段、有序结构用数组（详见 `frontend/src/types.ts`）。
+5. **IR 要归一化**：URL 预先拼好、枚举带判别字段、有序结构用数组（详见生成的 `build/types.ts`）。
 6. **可复现优先**：依赖锁定 commit/版本，构建产物的文件名用内容哈希。
 
 ## 文档

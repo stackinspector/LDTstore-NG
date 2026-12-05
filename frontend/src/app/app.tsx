@@ -22,7 +22,7 @@ import type {
   Tile,
   TileLike,
   Tool,
-} from "../types.ts";
+} from "../../../build/types.ts";
 import { Markdown, MarkdownInline } from "../components/Markdown.tsx";
 import { Icon } from "../components/Sprite.tsx";
 import { hue, layoutBoard, packGroup } from "../lib/board.ts";

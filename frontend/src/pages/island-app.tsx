@@ -1,7 +1,7 @@
 /** Hydration entry shared by every app page: fetch the payload, read the ICP, hydrate. */
 import { hydrate } from "preact";
 import { App } from "../app/app.tsx";
-import type { AppRuntime, Icp } from "../types.ts";
+import type { AppRuntime, Icp } from "../../../build/types.ts";
 
 const root = document.getElementById("app");
 

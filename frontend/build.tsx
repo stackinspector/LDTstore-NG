@@ -22,7 +22,7 @@ import type {
   PagePlain,
   PageTool,
   ToolRuntime,
-} from "./src/types.ts";
+} from "../build/types.ts";
 
 const root = new URL("./", import.meta.url);
 const encoder = new TextEncoder();

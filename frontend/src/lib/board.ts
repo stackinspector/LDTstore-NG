@@ -9,7 +9,7 @@
  * Computed here (rather than with CSS grid) so the packing is deterministic and
  * identical in the prerender and in the hydrated island.
  */
-import type { BoardGroup, Tile, TileSize } from "../types.ts";
+import type { BoardGroup, Tile, TileSize } from "../../../build/types.ts";
 
 /** A column is four standard tiles wide. */
 export const COLUMNS = 4;

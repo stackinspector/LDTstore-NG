@@ -7,7 +7,7 @@
  */
 import { App } from "../app/app.tsx";
 import { Sprite } from "../components/Sprite.tsx";
-import type { AppRuntime, Icp } from "../types.ts";
+import type { AppRuntime, Icp } from "../../../build/types.ts";
 
 export interface AppPageProps {
   content: AppRuntime;

@@ -10,7 +10,7 @@
  * `<body>`, each next to its own label, so the document stays readable with no
  * stylesheet at all.
  */
-import type { Content, Link, PagePlain, Tool, ToolList } from "../types.ts";
+import type { Content, Link, PagePlain, Tool, ToolList } from "../../../build/types.ts";
 import { Markdown, MarkdownInline } from "../components/Markdown.tsx";
 
 const ROLE_HINT = {

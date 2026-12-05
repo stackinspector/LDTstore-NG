@@ -35,7 +35,7 @@
 
 - [ ] **R3 data-processor**：Rust，handlist → 校验 → 归一化 IR（含 `ts-rs` 导出 TS 类型）。
       验收：把一个类型写错/引用不存在的名字，能拿到带行列与"你是不是想写 X"的诊断；
-      IR 与 `frontend/src/types.ts` 的差异由编译器而非人眼发现。
+      IR 与生成类型（`build/types.ts`）的差异由编译器而非人眼发现。
 
 - [ ] **R4 图形页前端**：首页 / LDTools 主屏 / 分类 / 搜索，岛屿化水合。
       验收：禁用 JS 仍能看到全部内容；首屏 HTML 不再内联 153 张卡片（改为按需）。
@@ -85,7 +85,7 @@
 | 首页数据 | `data/home/major.handlist` 改为"每项一列、`tile` 即尺寸"的新格式；`sides.handlist` 的尺寸同步为 small/wide |
 | data-processor | 第一版完成：`processor/` 读 `data/*.handlist`，产出 `build/ir/*.json`；与 `frontend/mock/` 语义一致，前端两种来源构建产物逐字节相同 |
 | 移除 `columns` | 旧字段用于把长链接列表排成两列；显示内部名称后无法这样排版，已从 handlist 与 `model::Tool` 移除 |
-| 类型单一来源 | handlist 输入模型在 `processor/src/model.rs`（serde + schemars → `data/schema/*.json`），IR 在 `processor/src/ir.rs`（serde + ts-rs → `frontend/src/types.ts`）；TypeScript 类型与 JSON Schema 均不再手写 |
+| 类型单一来源 | handlist 输入模型在 `processor/src/model.rs`（serde + schemars，校验时内存生成 schema），IR 在 `processor/src/ir.rs`（serde + ts-rs → `build/types.ts`）；TypeScript 类型与 JSON Schema 均不再手写，也不入库 |
 | IR 来源 | 构建读 `IR_DIR`（默认 `mock/`）；data-processor 输出到 `build/ir/` 后只需改环境变量，`mock/` 降级为快照测试的期望值 |
 | handlist 内容 | 数据文件里**不再有 HTML**，全部 Markdown；换行即换行（不走 CommonMark 软换行），空行分段。迁移脚本 `tools/html-to-md.py` |
 | 内部名称 | 统一由开关控制：工具行 id、分类行 id、**链接的 `[r2] xxx` 路由标签**、plain 页的链接标签 |

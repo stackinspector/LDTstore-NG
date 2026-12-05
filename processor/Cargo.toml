@@ -6,7 +6,7 @@ description = "Turn the authored handlist data into the content IR the frontend 
 
 [dependencies]
 # handlist is not on crates.io; pin the commit (Cargo.lock records the hash).
-handlist = { git = "https://github.com/Berylsoft/handlist", rev = "23d0b60" }
+handlist = { git = "https://github.com/Berylsoft/handlist", rev = "23d0b60", features = ["schema"] }
 indexmap = { version = "2", features = ["serde"] }
 schemars = { version = "0.8", features = ["indexmap2"] }
 serde = { version = "1", features = ["derive"] }

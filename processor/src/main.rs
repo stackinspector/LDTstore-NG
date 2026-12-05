@@ -4,8 +4,15 @@
 //! Output: `ldtstore-ng/build/ir/{content,page.tool,page.home,page.classic,page.plain}.json`
 //!
 //! Both directions are typed: the handlist files deserialize into [`model`],
-//! the JSON is serialized from [`ir`]. `--schema` prints the JSON Schema derived
-//! from [`model`], and `cargo test` exports `frontend/src/types.ts` from [`ir`].
+//! the JSON is serialized from [`ir`].
+//!
+//! Commands:
+//! - `build` (default): write `build/ir/*.json`
+//! - `check`: validate every handlist file against the schema derived from
+//!   [`model`] (via the handlist crate's schema support — no schema files stored)
+//! - `schema <dir>`: write the schemas, but only to an explicit directory
+//!
+//! `cargo test` exports `build/types.ts` from [`ir`] (see `.cargo/config.toml`).
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -23,31 +30,43 @@ fn main() -> ExitCode {
         .expect("processor sits inside ldtstore-ng");
     let mut data = base.join("data");
     let mut out = base.join("build/ir");
-    let mut schema: Option<PathBuf> = None;
+    let mut positionals: Vec<String> = Vec::new();
 
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         match arg.as_str() {
-            "-d" | "--data" => data = args.next().map(PathBuf::from).unwrap_or(data),
-            "-o" | "--out" => out = args.next().map(PathBuf::from).unwrap_or(out),
-            "-s" | "--schema" => {
-                schema = Some(
-                    args.next()
-                        .map(PathBuf::from)
-                        .unwrap_or_else(|| base.join("data/schema")),
-                )
+            "-d" | "--data" => {
+                data = args
+                    .next()
+                    .map(PathBuf::from)
+                    .unwrap_or_else(|| data.clone())
             }
-            other => {
-                eprintln!("unknown argument: {other}");
-                eprintln!("usage: ldtstore-data-processor [-d data] [-o out] [-s schema-dir]");
-                return ExitCode::FAILURE;
+            "-o" | "--out" => {
+                out = args
+                    .next()
+                    .map(PathBuf::from)
+                    .unwrap_or_else(|| out.clone())
             }
+            other if other.starts_with('-') => {
+                eprintln!("unknown option: {other}");
+                return usage();
+            }
+            other => positionals.push(other.to_string()),
         }
     }
 
-    let result = match schema {
-        Some(dir) => write_schemas(&dir),
-        None => run(&data, &out),
+    let result = match positionals.first().map(String::as_str) {
+        None | Some("build") if positionals.len() <= 1 => run(&data, &out),
+        Some("check") if positionals.len() == 1 => check(&data),
+        Some("schema") => match positionals.get(1) {
+            // the output directory is mandatory: schemas are not stored in the repo
+            Some(dir) if positionals.len() == 2 => write_schemas(Path::new(dir)),
+            _ => {
+                eprintln!("error: `schema` requires an explicit output directory");
+                return usage();
+            }
+        },
+        _ => return usage(),
     };
     match result {
         Ok(()) => ExitCode::SUCCESS,
@@ -56,6 +75,14 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
+}
+
+fn usage() -> ExitCode {
+    eprintln!("usage:");
+    eprintln!("  ldtstore-data-processor [build] [-d data] [-o out]");
+    eprintln!("  ldtstore-data-processor check [-d data]");
+    eprintln!("  ldtstore-data-processor schema <dir>");
+    ExitCode::FAILURE
 }
 
 fn run(data: &Path, out: &Path) -> Result<(), String> {
@@ -97,6 +124,83 @@ fn to_json<T: serde::Serialize>(value: &T) -> Result<String, String> {
 fn load<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T, String> {
     let source = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
     handlist::from_str(&source).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+/// Validate every handlist file against the schema derived from `model`.
+fn check(data: &Path) -> Result<(), String> {
+    let mut files = 0;
+    let mut errors = 0;
+
+    let checks: Vec<(&str, Vec<PathBuf>)> = vec![
+        ("tools", vec![data.join("tool/tools.handlist")]),
+        (
+            "tiles",
+            vec![
+                data.join("tool/major.handlist"),
+                data.join("home/major.handlist"),
+            ],
+        ),
+        ("category", vec![data.join("tool/category.handlist")]),
+        (
+            "sides",
+            vec![
+                data.join("tool/sides.handlist"),
+                data.join("home/sides.handlist"),
+                data.join("public/sides.handlist"),
+            ],
+        ),
+        ("classic", vec![data.join("legacy/classic.handlist")]),
+        ("plain", vec![data.join("public/plain.handlist")]),
+    ];
+
+    // one validator per file kind, sharing the schema-building code with `schema`
+    fn validate_group<T: schemars::JsonSchema>(
+        paths: &[PathBuf],
+        files: &mut usize,
+        errors: &mut usize,
+    ) -> Result<(), String> {
+        let schema = schema_text::<T>()?;
+        for path in paths {
+            *files += 1;
+            let source =
+                std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+            let report = handlist::validate_json_schema(&source, &schema)
+                .map_err(|e| format!("{}: {e}", path.display()))?;
+            for error in report.errors() {
+                *errors += 1;
+                eprintln!(
+                    "{}:{}: {}",
+                    path.display(),
+                    error.instance_path(),
+                    error.message()
+                );
+            }
+        }
+        Ok(())
+    }
+
+    for (kind, paths) in checks {
+        match kind {
+            "tools" => validate_group::<Vec<model::ToolGroup>>(&paths, &mut files, &mut errors)?,
+            "tiles" => validate_group::<Vec<model::TileGroup>>(&paths, &mut files, &mut errors)?,
+            "category" => validate_group::<model::Category>(&paths, &mut files, &mut errors)?,
+            "sides" => validate_group::<Vec<model::Side>>(&paths, &mut files, &mut errors)?,
+            "classic" => {
+                validate_group::<Vec<model::ClassicNode>>(&paths, &mut files, &mut errors)?
+            }
+            _ => validate_group::<model::PlainPage>(&paths, &mut files, &mut errors)?,
+        }
+    }
+
+    if errors > 0 {
+        return Err(format!("{files} file(s), {errors} error(s)"));
+    }
+    println!("checked {files} file(s), valid against schema");
+    Ok(())
+}
+
+fn schema_text<T: schemars::JsonSchema>() -> Result<String, String> {
+    serde_json::to_string(&schemars::schema_for!(T)).map_err(|e| e.to_string())
 }
 
 /// Write the JSON Schema of every input file, derived from `model`.
