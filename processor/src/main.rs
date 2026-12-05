@@ -24,49 +24,69 @@ mod public;
 
 use pages::{classic_page, content, home_page, plain_page, tool_page};
 
+/// Build the content IR from the authored handlist data.
+#[derive(argh::FromArgs)]
+struct Args {
+    #[argh(subcommand)]
+    command: Option<Command>,
+}
+
+#[derive(argh::FromArgs)]
+#[argh(subcommand)]
+enum Command {
+    Build(BuildArgs),
+    Check(CheckArgs),
+    Schema(SchemaArgs),
+}
+
+#[derive(argh::FromArgs, Default)]
+#[argh(subcommand, name = "build")]
+/// Write build/ir/*.json (the default when no subcommand is given).
+struct BuildArgs {
+    /// data directory (default: ldtstore-ng/data)
+    #[argh(option, short = 'd')]
+    data: Option<PathBuf>,
+    /// output directory (default: ldtstore-ng/build/ir)
+    #[argh(option, short = 'o')]
+    out: Option<PathBuf>,
+}
+
+#[derive(argh::FromArgs, Default)]
+#[argh(subcommand, name = "check")]
+/// Validate every handlist file against the schema derived from the model.
+struct CheckArgs {
+    /// data directory (default: ldtstore-ng/data)
+    #[argh(option, short = 'd')]
+    data: Option<PathBuf>,
+}
+
+#[derive(argh::FromArgs)]
+#[argh(subcommand, name = "schema")]
+/// Write the JSON Schema of every input file; the output directory is required.
+struct SchemaArgs {
+    /// destination directory (mandatory: schemas are not stored in the repo)
+    #[argh(positional)]
+    dir: PathBuf,
+}
+
 fn main() -> ExitCode {
     let base = Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
         .expect("processor sits inside ldtstore-ng");
-    let mut data = base.join("data");
-    let mut out = base.join("build/ir");
-    let mut positionals: Vec<String> = Vec::new();
+    let args: Args = argh::from_env();
 
-    let mut args = std::env::args().skip(1);
-    while let Some(arg) = args.next() {
-        match arg.as_str() {
-            "-d" | "--data" => {
-                data = args
-                    .next()
-                    .map(PathBuf::from)
-                    .unwrap_or_else(|| data.clone())
-            }
-            "-o" | "--out" => {
-                out = args
-                    .next()
-                    .map(PathBuf::from)
-                    .unwrap_or_else(|| out.clone())
-            }
-            other if other.starts_with('-') => {
-                eprintln!("unknown option: {other}");
-                return usage();
-            }
-            other => positionals.push(other.to_string()),
+    // no subcommand means "build", which keeps `cargo run --release` working
+    let result = match args.command.unwrap_or(Command::Build(BuildArgs::default())) {
+        Command::Build(args) => {
+            let data = args.data.unwrap_or_else(|| base.join("data"));
+            let out = args.out.unwrap_or_else(|| base.join("build/ir"));
+            run(&data, &out)
         }
-    }
-
-    let result = match positionals.first().map(String::as_str) {
-        None | Some("build") if positionals.len() <= 1 => run(&data, &out),
-        Some("check") if positionals.len() == 1 => check(&data),
-        Some("schema") => match positionals.get(1) {
-            // the output directory is mandatory: schemas are not stored in the repo
-            Some(dir) if positionals.len() == 2 => write_schemas(Path::new(dir)),
-            _ => {
-                eprintln!("error: `schema` requires an explicit output directory");
-                return usage();
-            }
-        },
-        _ => return usage(),
+        Command::Check(args) => {
+            let data = args.data.unwrap_or_else(|| base.join("data"));
+            check(&data)
+        }
+        Command::Schema(args) => write_schemas(&args.dir),
     };
     match result {
         Ok(()) => ExitCode::SUCCESS,
@@ -75,14 +95,6 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
-}
-
-fn usage() -> ExitCode {
-    eprintln!("usage:");
-    eprintln!("  ldtstore-data-processor [build] [-d data] [-o out]");
-    eprintln!("  ldtstore-data-processor check [-d data]");
-    eprintln!("  ldtstore-data-processor schema <dir>");
-    ExitCode::FAILURE
 }
 
 fn run(data: &Path, out: &Path) -> Result<(), String> {

@@ -40,11 +40,13 @@ schema 默认不落盘；确实需要文件时用 `schema <dir>` 子命令，目
 
 ```bash
 cd ldtstore-ng/processor
-cargo run --release                       # build：默认 -d ../data -o ../build/ir
-cargo run --release -- -d <data> -o <out> # 指定目录
-cargo run --release -- check              # 校验数据
-cargo run --release -- schema <dir>       # 需要 schema 文件时显式输出
+cargo run --release                        # build（无子命令时的默认行为）
+cargo run --release -- build -d <data> -o <out>   # 指定目录
+cargo run --release -- check               # 校验数据
+cargo run --release -- schema <dir>        # 需要 schema 文件时显式输出
 ```
+
+CLI 用 `argh` 定义（`Args` / `Command` 的 `FromArgs` 派生），`--help` 即用法说明。
 
 `handlist` 不打算发布到 crates.io，因此依赖**锁定到具体 commit**：
 
