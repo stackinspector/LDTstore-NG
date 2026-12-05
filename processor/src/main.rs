@@ -17,12 +17,13 @@
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
+mod consts;
 mod ir;
 mod model;
 mod pages;
 mod public;
 
-use pages::{classic_page, content, home_page, plain_page, tool_page, Ctx};
+use pages::{classic_page, content, home_page, plain_page, tool_page};
 
 /// Build the content IR from the authored handlist data.
 #[derive(argh::FromArgs)]
@@ -112,17 +113,15 @@ fn run(data: &Path, out: &Path) -> Result<(), String> {
     let tool_config: model::PageConfig = load(&data.join("pages/tool.handlist"))?;
     let home_config: model::PageConfig = load(&data.join("pages/home.handlist"))?;
 
-    let ctx = Ctx::new(&consts);
-    let content = content(&ctx, &tools, &tool_category, &tool_sides, &public_sides)?;
+    consts::init(consts);
+    let content = content(&tools, &tool_category, &tool_sides, &public_sides)?;
     let page_tool = ir::Page::Tool(tool_page(
-        &ctx,
         &tool_major,
         &tool_category,
         &tool_config,
         &shared_footer,
     )?);
     let page_home = ir::Page::Home(home_page(
-        &ctx,
         &home_major,
         &home_sides,
         &public_sides,

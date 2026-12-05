@@ -17,7 +17,8 @@ data/*.handlist ──► processor ──► build/ir/{content,page.tool,page.h
 |---|---|---|
 | `src/model.rs` | handlist 的输入模型（serde + schemars） | 校验时在内存里生成 schema（不落盘） |
 | `src/ir.rs` | 内容 IR（serde + ts-rs） | `ldtstore-ng/build/types.ts`（构建产物目录） |
-| `src/vocab.rs` | 两侧共用的词汇表（目前是 `TileSize`） | 同时进入 schema 与 `types.ts` |
+| `src/public.rs` | 两侧共用的词汇表（目前是 `TileSize`） | 同时进入 schema 与 `types.ts` |
+| `src/consts.rs` | 运行时共享配置（`OnceLock<Consts>`，启动时初始化一次） | 构建器通过 `shared::*` 直接读取，不再逐层传参 |
 
 尺寸、动作、镜像状态、图标类型等都是 Rust 枚举（`TileSize` / `TileAction` /
 `MirrorType` / `IconType` / `TemplateKind`），schema 里因此是字符串枚举，

@@ -2,50 +2,9 @@
 
 use indexmap::IndexMap;
 
+use crate::consts as shared;
 use crate::ir;
-use crate::model::{Consts, FooterAction, FooterItem, LinkTitle, LinkTitleType, PageConfig};
-
-/// URL prefixes and labels come from `public/consts.handlist`.
-pub struct Ctx<'a> {
-    consts: &'a Consts,
-}
-
-impl<'a> Ctx<'a> {
-    pub fn new(consts: &'a Consts) -> Self {
-        Self { consts }
-    }
-
-    fn route(&self, key: &str) -> &str {
-        match key {
-            "icon" => &self.consts.routes.icon,
-            "tool_icon" => &self.consts.routes.tool_icon,
-            "r" => &self.consts.routes.r,
-            "r2" => &self.consts.routes.r2,
-            "mirror" => &self.consts.routes.mirror,
-            other => panic!("consts has no `{other}` route"),
-        }
-    }
-
-    fn icon_url(&self, name: &str) -> String {
-        format!("{}{name}.webp", self.route("icon"))
-    }
-
-    fn tool_icon_url(&self, name: &str) -> String {
-        format!("{}{name}.webp", self.route("tool_icon"))
-    }
-
-    fn router_url(&self, action: &str, name: &str) -> String {
-        format!("{}{name}/", self.route(action))
-    }
-
-    fn link_label(&self, title: LinkTitleType) -> String {
-        self.consts.link_titles.get(title).to_string()
-    }
-
-    fn mirror_title(&self) -> &str {
-        &self.consts.mirror_title
-    }
-}
+use crate::model::{FooterAction, FooterItem, LinkTitle, PageConfig};
 
 // ---------------------------------------------------------------------------
 // content
@@ -88,7 +47,6 @@ fn groups(groups: &[crate::model::ToolGroup]) -> Vec<Group<'_>> {
 }
 
 pub fn content(
-    ctx: &Ctx,
     tools: &[crate::model::ToolGroup],
     category: &crate::model::Category,
     tool_sides: &[crate::model::Side],
@@ -219,11 +177,13 @@ pub fn content(
                     title: tool.title.clone(),
                     description_md: tool.description.clone().unwrap_or_default(),
                     notice_md: tool.notice.clone(),
-                    links: tool_links(ctx, tool),
+                    links: tool_links(tool),
                     icon: if no_icon {
                         None
                     } else {
-                        Some(ctx.tool_icon_url(tool.icon.as_deref().unwrap_or(&tool.name)))
+                        Some(shared::tool_icon_url(
+                            tool.icon.as_deref().unwrap_or(&tool.name),
+                        ))
                     },
                     no_icon: no_icon.then_some(true),
                     link_layout: tool.templated_tiles.as_ref().map(|_| ir::LinkLayout::Tiles),
@@ -248,7 +208,7 @@ pub fn content(
 
     let mut sides = IndexMap::new();
     for side in tool_sides.iter().chain(public_sides.iter()) {
-        sides.insert(side.name.clone(), side_ir(ctx, side));
+        sides.insert(side.name.clone(), side_ir(side));
     }
 
     Ok(ir::Content {
@@ -264,11 +224,11 @@ pub fn content(
 // links
 // ---------------------------------------------------------------------------
 
-fn link(ctx: &Ctx, route: &str, target: &str, label: &str, icon: ir::LinkIcon) -> ir::Link {
+fn link(route: &str, target: &str, label: &str, icon: ir::LinkIcon) -> ir::Link {
     let href = match route {
-        "r" => format!("{}{target}", ctx.route("r")),
-        "r2" => format!("{}{target}", ctx.route("r2")),
-        "mirror" => format!("{}{target}", ctx.route("mirror")),
+        "r" => format!("{}{target}", shared::route_base("r")),
+        "r2" => format!("{}{target}", shared::route_base("r2")),
+        "mirror" => format!("{}{target}", shared::route_base("mirror")),
         other => panic!("unknown route {other}"),
     };
     ir::Link {
@@ -284,37 +244,34 @@ fn link(ctx: &Ctx, route: &str, target: &str, label: &str, icon: ir::LinkIcon) -
     }
 }
 
-fn website_label(ctx: &Ctx, title: &LinkTitle) -> String {
+fn website_label(title: &LinkTitle) -> String {
     match title {
         LinkTitle::Text(text) => text.clone(),
-        LinkTitle::Type(kind) => ctx.link_label(*kind),
+        LinkTitle::Type(kind) => shared::link_label(*kind),
     }
 }
 
-fn tool_links(ctx: &Ctx, tool: &crate::model::Tool) -> Vec<ir::Link> {
+fn tool_links(tool: &crate::model::Tool) -> Vec<ir::Link> {
     let name = &tool.name;
     let mut links = Vec::new();
     if let Some(website) = &tool.website {
         links.push(link(
-            ctx,
             "r2",
             name,
-            &website_label(ctx, website),
+            &website_label(website),
             ir::LinkIcon::Link,
         ));
     }
     for (key, title) in tool.websites.iter().flatten() {
         links.push(link(
-            ctx,
             "r2",
             &format!("{name}-{key}"),
-            &website_label(ctx, title),
+            &website_label(title),
             ir::LinkIcon::Link,
         ));
     }
     for (key, title) in tool.downloads.iter().flatten() {
         links.push(link(
-            ctx,
             "r2",
             &format!("{name}-d-{key}"),
             title,
@@ -323,16 +280,14 @@ fn tool_links(ctx: &Ctx, tool: &crate::model::Tool) -> Vec<ir::Link> {
     }
     if tool.mirror.is_some() {
         links.push(link(
-            ctx,
             "mirror",
             name,
-            ctx.mirror_title(),
+            shared::mirror_title(),
             ir::LinkIcon::Download,
         ));
     }
     for (key, title) in tool.mirrors.iter().flatten() {
         links.push(link(
-            ctx,
             "mirror",
             &format!("{name}-{key}"),
             title,
@@ -347,7 +302,6 @@ fn tool_links(ctx: &Ctx, tool: &crate::model::Tool) -> Vec<ir::Link> {
         };
         for (id, title) in template_tiles(&block.tiles) {
             links.push(link(
-                ctx,
                 route,
                 &format!("{name}-{id}"),
                 title.as_deref().unwrap_or(""),
@@ -374,7 +328,6 @@ fn template_tiles(tiles: &crate::model::TemplateTiles) -> Vec<(String, Option<St
 // ---------------------------------------------------------------------------
 
 fn action_of(
-    ctx: &Ctx,
     action: crate::model::TileAction,
     name: &str,
     path: Option<&str>,
@@ -390,9 +343,9 @@ fn action_of(
         target: Some(name.to_string()),
     };
     match action {
-        In::R => (Some(ctx.router_url("r", name)), none),
-        In::R2 => (Some(ctx.router_url("r2", name)), none),
-        In::Mirror => (Some(ctx.router_url("mirror", name)), none),
+        In::R => (Some(shared::router_url("r", name)), none),
+        In::R2 => (Some(shared::router_url("r2", name)), none),
+        In::Mirror => (Some(shared::router_url("mirror", name)), none),
         In::Path => (
             Some(path.expect("path action needs a path").to_string()),
             none,
@@ -411,9 +364,8 @@ fn action_of(
     }
 }
 
-fn tile_action(ctx: &Ctx, tile: &crate::model::Tile) -> (Option<String>, ir::TileAction) {
+fn tile_action(tile: &crate::model::Tile) -> (Option<String>, ir::TileAction) {
     action_of(
-        ctx,
         tile.action,
         tile.name.as_deref().unwrap_or_default(),
         tile.path.as_deref(),
@@ -421,47 +373,43 @@ fn tile_action(ctx: &Ctx, tile: &crate::model::Tile) -> (Option<String>, ir::Til
     )
 }
 
-fn board_tile(ctx: &Ctx, tile: &crate::model::Tile) -> ir::Tile {
+fn board_tile(tile: &crate::model::Tile) -> ir::Tile {
     let title = tile.title.clone().unwrap_or_default();
     let name = tile.name.clone().unwrap_or_else(|| title.clone());
-    let (href, action) = tile_action(ctx, tile);
+    let (href, action) = tile_action(tile);
     ir::Tile {
         id: title.clone(),
         title,
-        icon: Some(ctx.icon_url(tile.icon.as_deref().unwrap_or(&name))),
+        icon: Some(shared::icon_url(tile.icon.as_deref().unwrap_or(&name))),
         size: tile.tile,
         href,
         action,
     }
 }
 
-fn board(ctx: &Ctx, groups: &[crate::model::TileGroup]) -> Vec<ir::BoardGroup> {
+fn board(groups: &[crate::model::TileGroup]) -> Vec<ir::BoardGroup> {
     groups
         .iter()
         .map(|group| ir::BoardGroup {
             title: group.title.clone(),
-            tiles: group
-                .tiles
-                .iter()
-                .map(|tile| board_tile(ctx, tile))
-                .collect(),
+            tiles: group.tiles.iter().map(board_tile).collect(),
         })
         .collect()
 }
 
-fn category_item(ctx: &Ctx, item: &crate::model::CategoryItem) -> ir::TileLike {
+fn category_item(item: &crate::model::CategoryItem) -> ir::TileLike {
     let title = item.title.clone();
     let name = item.name.clone().unwrap_or_else(|| title.clone());
-    let (href, action) = action_of(ctx, item.action, &name, None, item.subdomain.as_deref());
+    let (href, action) = action_of(item.action, &name, None, item.subdomain.as_deref());
     ir::TileLike {
         title,
-        icon: Some(ctx.icon_url(item.icon.as_deref().unwrap_or(&name))),
+        icon: Some(shared::icon_url(item.icon.as_deref().unwrap_or(&name))),
         href,
         action,
     }
 }
 
-fn category_tab(ctx: &Ctx, tab: &crate::model::CategoryTab) -> ir::CategoryTab {
+fn category_tab(tab: &crate::model::CategoryTab) -> ir::CategoryTab {
     ir::CategoryTab {
         title: tab.title.clone(),
         groups: tab
@@ -469,20 +417,16 @@ fn category_tab(ctx: &Ctx, tab: &crate::model::CategoryTab) -> ir::CategoryTab {
             .iter()
             .map(|group| ir::CategoryGroup {
                 title: group.title.clone(),
-                items: group
-                    .content
-                    .iter()
-                    .map(|item| category_item(ctx, item))
-                    .collect(),
+                items: group.content.iter().map(category_item).collect(),
             })
             .collect(),
     }
 }
 
-fn views(ctx: &Ctx, category: &crate::model::Category) -> IndexMap<String, ir::CategoryTab> {
+fn views(category: &crate::model::Category) -> IndexMap<String, ir::CategoryTab> {
     let mut out = IndexMap::new();
-    out.insert("tool".into(), category_tab(ctx, &category.tool));
-    out.insert("link".into(), category_tab(ctx, &category.link));
+    out.insert("tool".into(), category_tab(&category.tool));
+    out.insert("link".into(), category_tab(&category.link));
     out
 }
 
@@ -490,18 +434,13 @@ fn views(ctx: &Ctx, category: &crate::model::Category) -> IndexMap<String, ir::C
 // sides
 // ---------------------------------------------------------------------------
 
-fn side_ir(ctx: &Ctx, side: &crate::model::Side) -> ir::Side {
-    let mut tiles: Vec<ir::SideTile> = side
-        .tiles
-        .iter()
-        .flatten()
-        .map(|tile| side_tile(ctx, tile))
-        .collect();
+fn side_ir(side: &crate::model::Side) -> ir::Side {
+    let mut tiles: Vec<ir::SideTile> = side.tiles.iter().flatten().map(side_tile).collect();
     if let Some(block) = &side.templated_tiles {
         let template = &block.template;
         for (id, title) in template_tiles(&block.tiles) {
             let title = title.unwrap_or_default();
-            let (href, action) = action_of(ctx, template.action, &id, None, None);
+            let (href, action) = action_of(template.action, &id, None, None);
             tiles.push(ir::SideTile {
                 id: if title.is_empty() {
                     id.clone()
@@ -509,7 +448,7 @@ fn side_ir(ctx: &Ctx, side: &crate::model::Side) -> ir::Side {
                     title.clone()
                 },
                 title,
-                icon: Some(ctx.icon_url(template.icon.as_deref().unwrap_or(&id))),
+                icon: Some(shared::icon_url(template.icon.as_deref().unwrap_or(&id))),
                 size: template.tile,
                 href,
                 action,
@@ -523,11 +462,10 @@ fn side_ir(ctx: &Ctx, side: &crate::model::Side) -> ir::Side {
     }
 }
 
-fn side_tile(ctx: &Ctx, tile: &crate::model::SideTile) -> ir::SideTile {
+fn side_tile(tile: &crate::model::SideTile) -> ir::SideTile {
     let title = tile.title.clone().unwrap_or_default();
     let name = tile.name.as_deref().unwrap_or_default();
     let (href, action) = action_of(
-        ctx,
         tile.action,
         name,
         tile.path.as_deref(),
@@ -540,7 +478,7 @@ fn side_tile(ctx: &Ctx, tile: &crate::model::SideTile) -> ir::SideTile {
             title.clone()
         },
         title,
-        icon: Some(ctx.icon_url(tile.icon.as_deref().unwrap_or(name))),
+        icon: Some(shared::icon_url(tile.icon.as_deref().unwrap_or(name))),
         size: tile.tile,
         href,
         action,
@@ -551,7 +489,7 @@ fn side_tile(ctx: &Ctx, tile: &crate::model::SideTile) -> ir::SideTile {
 // pages
 // ---------------------------------------------------------------------------
 
-fn footer(ctx: &Ctx, shared: &[FooterItem], page: Option<&Vec<FooterItem>>) -> ir::Footer {
+fn footer(shared: &[FooterItem], page: Option<&Vec<FooterItem>>) -> ir::Footer {
     let links = shared
         .iter()
         .chain(page.into_iter().flatten())
@@ -562,13 +500,12 @@ fn footer(ctx: &Ctx, shared: &[FooterItem], page: Option<&Vec<FooterItem>>) -> i
         })
         .collect();
     ir::Footer {
-        copyright_md: ctx.consts.copyright.clone(),
+        copyright_md: shared::copyright().to_string(),
         links,
     }
 }
 
 pub fn tool_page(
-    ctx: &Ctx,
     major: &[crate::model::TileGroup],
     category: &crate::model::Category,
     config: &PageConfig,
@@ -579,14 +516,13 @@ pub fn tool_page(
             title: config.title.page.clone(),
             brand: config.title.bar.clone(),
         },
-        board: board(ctx, major),
-        views: views(ctx, category),
-        footer: footer(ctx, shared_footer, config.footer.as_ref()),
+        board: board(major),
+        views: views(category),
+        footer: footer(shared_footer, config.footer.as_ref()),
     })
 }
 
 pub fn home_page(
-    ctx: &Ctx,
     major: &[crate::model::TileGroup],
     sides: &[crate::model::Side],
     public_sides: &[crate::model::Side],
@@ -595,16 +531,16 @@ pub fn home_page(
 ) -> Result<ir::PageHome, String> {
     let mut side_map = IndexMap::new();
     for side in sides.iter().chain(public_sides.iter()) {
-        side_map.insert(side.name.clone(), side_ir(ctx, side));
+        side_map.insert(side.name.clone(), side_ir(side));
     }
     Ok(ir::PageHome {
         page: ir::AppPage {
             title: config.title.page.clone(),
             brand: config.title.bar.clone(),
         },
-        board: board(ctx, major),
+        board: board(major),
         sides: side_map,
-        footer: footer(ctx, shared_footer, config.footer.as_ref()),
+        footer: footer(shared_footer, config.footer.as_ref()),
     })
 }
 
