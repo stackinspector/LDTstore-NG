@@ -102,12 +102,27 @@ def main() -> int:
     for entry in handlist_min.load(BASE / "data/public/sides.handlist"):
         sides.setdefault(entry["name"], side_of(entry))
 
+    consts = handlist_min.load(BASE / "data/public/consts.handlist")
+    shared_footer = handlist_min.load(BASE / "data/public/footer.handlist")
+    config = handlist_min.load(BASE / "data/pages/home.handlist")
+    entries = config["title"]
+    page_title = next(e["page"] for e in entries if "page" in e)
+    bar_title = next(e["bar"] for e in entries if "bar" in e)
+    links = []
+    for item in list(shared_footer) + list(config.get("footer") or []):
+        link = {"label_md": item["text"]}
+        if item["action"] == "side":
+            link["side"] = item["target"]
+        else:
+            link["href"] = item["target"]
+        links.append(link)
+
     payload = {
         "kind": "home",
-        "page": {"title": "LaodiTeachTips", "brand": "LaodiTeachTips"},
+        "page": {"title": page_title, "brand": bar_title},
         "board": board,
         "sides": sides,
-        "footer": FOOTER,
+        "footer": {"copyright_md": consts["copyright"], "links": links},
     }
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

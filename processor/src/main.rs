@@ -22,7 +22,7 @@ mod model;
 mod pages;
 mod public;
 
-use pages::{classic_page, content, home_page, plain_page, tool_page};
+use pages::{classic_page, content, home_page, plain_page, tool_page, Ctx};
 
 /// Build the content IR from the authored handlist data.
 #[derive(argh::FromArgs)]
@@ -106,11 +106,29 @@ fn run(data: &Path, out: &Path) -> Result<(), String> {
     let home_sides: Vec<model::Side> = load(&data.join("home/sides.handlist"))?;
     let public_sides: Vec<model::Side> = load(&data.join("public/sides.handlist"))?;
     let classic: Vec<model::ClassicNode> = load(&data.join("legacy/classic.handlist"))?;
-    let plain: model::PlainPage = load(&data.join("public/plain.handlist"))?;
+    let plain: model::PlainPage = load(&data.join("pages/tool-plain.handlist"))?;
+    let consts: model::Consts = load(&data.join("public/consts.handlist"))?;
+    let shared_footer: Vec<model::FooterItem> = load(&data.join("public/footer.handlist"))?;
+    let tool_config: model::PageConfig = load(&data.join("pages/tool.handlist"))?;
+    let home_config: model::PageConfig = load(&data.join("pages/home.handlist"))?;
 
-    let content = content(&tools, &tool_category, &tool_sides, &public_sides)?;
-    let page_tool = ir::Page::Tool(tool_page(&tool_major, &tool_category)?);
-    let page_home = ir::Page::Home(home_page(&home_major, &home_sides, &public_sides)?);
+    let ctx = Ctx::new(&consts);
+    let content = content(&ctx, &tools, &tool_category, &tool_sides, &public_sides)?;
+    let page_tool = ir::Page::Tool(tool_page(
+        &ctx,
+        &tool_major,
+        &tool_category,
+        &tool_config,
+        &shared_footer,
+    )?);
+    let page_home = ir::Page::Home(home_page(
+        &ctx,
+        &home_major,
+        &home_sides,
+        &public_sides,
+        &home_config,
+        &shared_footer,
+    )?);
     let page_classic = ir::Page::Classic(classic_page(&classic)?);
     let page_plain = ir::Page::Plain(plain_page(&plain)?);
 
@@ -162,7 +180,16 @@ fn check(data: &Path) -> Result<(), String> {
             ],
         ),
         ("classic", vec![data.join("legacy/classic.handlist")]),
-        ("plain", vec![data.join("public/plain.handlist")]),
+        ("plain", vec![data.join("pages/tool-plain.handlist")]),
+        ("consts", vec![data.join("public/consts.handlist")]),
+        ("footer", vec![data.join("public/footer.handlist")]),
+        (
+            "pages",
+            vec![
+                data.join("pages/tool.handlist"),
+                data.join("pages/home.handlist"),
+            ],
+        ),
     ];
 
     // one validator per file kind, sharing the schema-building code with `schema`
@@ -200,7 +227,10 @@ fn check(data: &Path) -> Result<(), String> {
             "classic" => {
                 validate_group::<Vec<model::ClassicNode>>(&paths, &mut files, &mut errors)?
             }
-            _ => validate_group::<model::PlainPage>(&paths, &mut files, &mut errors)?,
+            "plain" => validate_group::<model::PlainPage>(&paths, &mut files, &mut errors)?,
+            "consts" => validate_group::<model::Consts>(&paths, &mut files, &mut errors)?,
+            "footer" => validate_group::<Vec<model::FooterItem>>(&paths, &mut files, &mut errors)?,
+            _ => validate_group::<model::PageConfig>(&paths, &mut files, &mut errors)?,
         }
     }
 
@@ -220,7 +250,7 @@ fn write_schemas(dir: &Path) -> Result<(), String> {
     use schemars::schema_for;
 
     std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
-    let schemas: [(&str, String); 6] = [
+    let schemas: [(&str, String); 9] = [
         (
             "tools.schema.json",
             serde_json::to_string_pretty(&schema_for!(Vec<model::ToolGroup>)).unwrap(),
@@ -244,6 +274,18 @@ fn write_schemas(dir: &Path) -> Result<(), String> {
         (
             "plain.schema.json",
             serde_json::to_string_pretty(&schema_for!(model::PlainPage)).unwrap(),
+        ),
+        (
+            "consts.schema.json",
+            serde_json::to_string_pretty(&schema_for!(model::Consts)).unwrap(),
+        ),
+        (
+            "footer.schema.json",
+            serde_json::to_string_pretty(&schema_for!(Vec<model::FooterItem>)).unwrap(),
+        ),
+        (
+            "pages.schema.json",
+            serde_json::to_string_pretty(&schema_for!(model::PageConfig)).unwrap(),
         ),
     ];
     for (name, text) in schemas {

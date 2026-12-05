@@ -63,12 +63,15 @@ handlist = { git = "https://github.com/Berylsoft/handlist", rev = "23d0b60" }
 |---|---|
 | `tool/tools.handlist` | `content.json`：`lists`、`group_order`、`tools`、`search` |
 | `tool/sides.handlist` + `public/sides.handlist` | `content.json.sides` |
+| `public/consts.handlist` | 版权、URL 前缀（`icon`/`tool_icon`/`r`/`r2`/`mirror`）、链接标题、镜像标题 |
+| `public/footer.handlist` | 各页共用的页脚条目 |
+| `pages/tool.handlist` / `pages/home.handlist` | 页面标题（`page` / `bar`）与页面专属页脚条目 |
 | `tool/major.handlist` | `page.tool.json.board` |
 | `tool/category.handlist` | `page.tool.json.views` |
 | `home/major.handlist` | `page.home.json.board` |
 | `home/sides.handlist` + `public/sides.handlist` | `page.home.json.sides` |
-| `legacy/classic.handlist` | `page.classic.json.nodes` |
-| `public/plain.handlist` | `page.plain.json` |
+| `legacy/classic.handlist` | `page.classic.json.nodes`（标题暂用默认值，classic 还没有 page 配置） |
+| `pages/tool-plain.handlist` | `page.plain.json` |
 
 ## 与旧 codegen 的逻辑对照
 
@@ -95,7 +98,7 @@ handlist = { git = "https://github.com/Berylsoft/handlist", rev = "23d0b60" }
 1. **隐藏组是一等公民**：`lists` 带 `hidden` 字段，`group_order` 包含它。
 2. **磁贴矩阵不再复制链接**：`templated_tiles` 只生成 `links` + `link_layout`。
 3. **`text.footer` 可选**、**列表不可嵌套**（对比 `ldtstore/build/build.ts` 的原始类型）。
-4. 简单版页面配置移入 `data/public/plain.handlist`（旧版从旧 HTML 里提取）。
+4. 简单版页面配置移入 `data/pages/tool-plain.handlist`（旧版从旧 HTML 里提取）。
 
 ## 移除的旧字段
 
@@ -103,6 +106,24 @@ handlist = { git = "https://github.com/Berylsoft/handlist", rev = "23d0b60" }
   把链接多的工具（如 Cinebench）排成两列。现在每条链接都会显示内部名称
   （`[r2] target`），两列排不下，前端也没有移植该样式，因此字段从 handlist 与
   `model::Tool` 中一并删除（`Cargo.lock`/schema 随之更新）。
+
+## 页面配置
+
+`data/pages/*.handlist` 的形状：
+
+```yaml
+title:                 # 列表里每项一个键：页面的 <title> 与页头文字
+  - page: LDTools - LaodiTeachTips
+  - bar: LDTools
+footer:                # 追加在 shared footer 之后（home 没有这一项）
+  - text: LDTools站点说明
+    action: side       # side -> side 面板；href -> 普通链接
+    target: ldtools-about
+```
+
+`title`、`routes`、`link_titles` 都是"单键映射的列表"（作者用列表表达有序键值对），
+类型里用 untagged enum 建模；如果更想要普通映射，把 `- page: x` 写成 `page: x` 即可，
+类型只需改回结构体，逻辑不变。
 
 ## 待定 / 未实现
 

@@ -259,6 +259,147 @@ pub struct CategoryItem {
 }
 
 // ---------------------------------------------------------------------------
+// shared constants and page configuration
+// ---------------------------------------------------------------------------
+
+/// `public/consts.handlist`: copyright, URL prefixes and link labels.
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct Consts {
+    pub copyright: String,
+    pub routes: Vec<Route>,
+    pub link_titles: Vec<LinkTitleLabel>,
+    pub mirror_title: String,
+}
+
+/// One `routes:` entry; the lists keep the authored order.
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(untagged)]
+pub enum Route {
+    Icon { icon: String },
+    ToolIcon { tool_icon: String },
+    R { r: String },
+    R2 { r2: String },
+    Mirror { mirror: String },
+}
+
+impl Route {
+    pub fn key(&self) -> &'static str {
+        match self {
+            Route::Icon { .. } => "icon",
+            Route::ToolIcon { .. } => "tool_icon",
+            Route::R { .. } => "r",
+            Route::R2 { .. } => "r2",
+            Route::Mirror { .. } => "mirror",
+        }
+    }
+
+    pub fn value(&self) -> &str {
+        match self {
+            Route::Icon { icon } => icon,
+            Route::ToolIcon { tool_icon } => tool_icon,
+            Route::R { r } => r,
+            Route::R2 { r2 } => r2,
+            Route::Mirror { mirror } => mirror,
+        }
+    }
+}
+
+/// One `link_titles:` entry, keyed by the link title variant.
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(untagged)]
+pub enum LinkTitleLabel {
+    Official { official: String },
+    Link { link: String },
+    PageLink { page_link: String },
+    Unofficial { unofficial: String },
+}
+
+impl LinkTitleLabel {
+    pub fn key(&self) -> &'static str {
+        match self {
+            LinkTitleLabel::Official { .. } => "official",
+            LinkTitleLabel::Link { .. } => "link",
+            LinkTitleLabel::PageLink { .. } => "page_link",
+            LinkTitleLabel::Unofficial { .. } => "unofficial",
+        }
+    }
+
+    pub fn value(&self) -> &str {
+        match self {
+            LinkTitleLabel::Official { official } => official,
+            LinkTitleLabel::Link { link } => link,
+            LinkTitleLabel::PageLink { page_link } => page_link,
+            LinkTitleLabel::Unofficial { unofficial } => unofficial,
+        }
+    }
+}
+
+impl LinkTitleType {
+    /// The key used by `public/consts.handlist` for this title.
+    pub fn key(self) -> &'static str {
+        match self {
+            LinkTitleType::Official => "official",
+            LinkTitleType::Link => "link",
+            LinkTitleType::PageLink => "page_link",
+            LinkTitleType::Unofficial => "unofficial",
+        }
+    }
+}
+
+/// One `public/footer.handlist` or page `footer:` entry.
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct FooterItem {
+    pub text: String,
+    pub action: FooterAction,
+    pub target: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, JsonSchema)]
+#[serde(rename_all = "lowercase")]
+pub enum FooterAction {
+    Side,
+    Href,
+}
+
+/// One `pages/*.handlist`: the page title and its extra footer entries.
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct PageConfig {
+    pub title: Vec<PageTitle>,
+    #[serde(default)]
+    pub footer: Option<Vec<FooterItem>>,
+}
+
+/// `title:` is authored as a list of single-key entries.
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(untagged)]
+pub enum PageTitle {
+    Page { page: String },
+    Bar { bar: String },
+}
+
+impl PageConfig {
+    pub fn page_title(&self) -> &str {
+        self.title
+            .iter()
+            .find_map(|title| match title {
+                PageTitle::Page { page } => Some(page.as_str()),
+                PageTitle::Bar { .. } => None,
+            })
+            .expect("page config needs a `page` title")
+    }
+
+    pub fn bar_title(&self) -> &str {
+        self.title
+            .iter()
+            .find_map(|title| match title {
+                PageTitle::Bar { bar } => Some(bar.as_str()),
+                PageTitle::Page { .. } => None,
+            })
+            .expect("page config needs a `bar` title")
+    }
+}
+
+// ---------------------------------------------------------------------------
 // plain page
 // ---------------------------------------------------------------------------
 

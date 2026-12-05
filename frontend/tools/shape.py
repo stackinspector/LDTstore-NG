@@ -77,6 +77,30 @@ def md(source: str | None) -> str:
     return text.strip()
 
 
+def page_config(name: str) -> dict:
+    return handlist_min.load(BASE / f"data/pages/{name}.handlist")
+
+
+def footer_links(shared: list[dict], config: dict) -> list[dict]:
+    items = list(shared) + list(config.get("footer") or [])
+    links = []
+    for item in items:
+        link = {"label_md": item["text"]}
+        if item["action"] == "side":
+            link["side"] = item["target"]
+        else:
+            link["href"] = item["target"]
+        links.append(link)
+    return links
+
+
+def page_titles(config: dict) -> tuple[str, str]:
+    entries = config["title"]
+    page = next(entry["page"] for entry in entries if "page" in entry)
+    bar = next(entry["bar"] for entry in entries if "bar" in entry)
+    return page, bar
+
+
 def shape(plain: dict, tool: dict) -> tuple[dict, dict, dict]:
     sections = {section["id"]: section for section in plain["sections"]}
     lists: dict[str, dict] = {}
@@ -186,7 +210,7 @@ def shape(plain: dict, tool: dict) -> tuple[dict, dict, dict]:
     }
 
     # the plain page config is authored in handlist now, same as the processor reads it
-    plain_handlist = handlist_min.load(BASE / "data/public/plain.handlist")
+    plain_handlist = handlist_min.load(BASE / "data/pages/tool-plain.handlist")
     page_plain = {
         "kind": "plain",
         "title": plain_handlist["title"],
@@ -196,17 +220,19 @@ def shape(plain: dict, tool: dict) -> tuple[dict, dict, dict]:
         },
     }
 
+    consts = handlist_min.load(BASE / "data/public/consts.handlist")
+    shared_footer = handlist_min.load(BASE / "data/public/footer.handlist")
+    tool_config = page_config("tool")
+    tool_title, tool_bar = page_titles(tool_config)
+
     page_tool = {
         "kind": "tool",
-        "page": {"title": "LDTools - LaodiTeachTips", "brand": "LDTools"},
+        "page": {"title": tool_title, "brand": tool_bar},
         "board": tool["board"],
         "views": tool["views"],
         "footer": {
-            "copyright_md": "© 老弟一号工作室 × [Berylsoft](//r.ldt.pc.wiki/r/poweredby-1)",
-            "links": [
-                {"label_md": "关于本站", "side": "about"},
-                {"label_md": "LDTools站点说明", "side": "ldtools-about"},
-            ],
+            "copyright_md": consts["copyright"],
+            "links": footer_links(shared_footer, tool_config),
         },
     }
 
