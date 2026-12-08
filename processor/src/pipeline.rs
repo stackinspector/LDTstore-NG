@@ -10,7 +10,7 @@ use crate::pages::{classic_page, content, home_page, plain_page, tool_page};
 use crate::report::{Problem, Source};
 use crate::validate;
 
-pub const FILE_COUNT: usize = 13;
+pub const FILE_COUNT: usize = 14;
 
 /// The IR produced from one data directory.
 pub struct Output {
@@ -19,8 +19,10 @@ pub struct Output {
     pub home: ir::PageHome,
     pub classic: ir::PageClassic,
     pub plain: ir::PagePlain,
-    /// Build-time values (registration records, `<noscript>` texts).
+    /// Build-time values (registration records, `<noscript>` texts, roots).
     pub consts: ir::BuildConsts,
+    /// The tar layout (`public/build.handlist`).
+    pub manifest: model::BuildManifest,
 }
 
 // ---------------------------------------------------------------------------
@@ -69,6 +71,7 @@ data_files! {
     shared_footer: "public/footer.handlist",
     tool_config: "pages/tool.handlist",
     home_config: "pages/home.handlist",
+    manifest: "public/build.handlist",
 }
 
 struct Dataset {
@@ -85,6 +88,7 @@ struct Dataset {
     shared_footer: Vec<model::FooterItem>,
     tool_config: model::PageConfig,
     home_config: model::PageConfig,
+    manifest: model::BuildManifest,
 }
 
 fn load_dataset(data: &Path) -> Result<Dataset, Vec<Problem>> {
@@ -106,6 +110,7 @@ fn load_dataset(data: &Path) -> Result<Dataset, Vec<Problem>> {
     ));
     problems.extend(schema_problems::<model::PageConfig>(&files.tool_config));
     problems.extend(schema_problems::<model::PageConfig>(&files.home_config));
+    problems.extend(schema_problems::<model::BuildManifest>(&files.manifest));
     if !problems.is_empty() {
         return Err(problems);
     }
@@ -124,6 +129,7 @@ fn load_dataset(data: &Path) -> Result<Dataset, Vec<Problem>> {
         shared_footer: parse(&files.shared_footer)?,
         tool_config: parse(&files.tool_config)?,
         home_config: parse(&files.home_config)?,
+        manifest: parse(&files.manifest)?,
     };
 
     let problems = validate::check(&validate::Data {
@@ -141,6 +147,8 @@ fn load_dataset(data: &Path) -> Result<Dataset, Vec<Problem>> {
         home_sides: &dataset.home_sides,
         category_source: &files.tool_category,
         category: &dataset.tool_category,
+        manifest_source: &files.manifest,
+        manifest: &dataset.manifest,
     });
     if problems.is_empty() {
         Ok(dataset)
@@ -286,5 +294,6 @@ pub fn build(data: &Path) -> Result<Output, Vec<Problem>> {
         classic: page_classic,
         plain: page_plain,
         consts: build_consts,
+        manifest: dataset.manifest,
     })
 }

@@ -13,6 +13,8 @@ export interface AppPageProps {
   content: AppRuntime;
   icp: Icp | null;
   cssHref: string;
+  /** Absolute or root-relative URL of the island bundle. */
+  jsSrc: string;
   /** Runtime payload for the island; the prerender used the same object. */
   dataSrc: string;
   /** Shown when the island is unavailable (e.g. `file://`). */
@@ -48,7 +50,7 @@ export function AppPage(props: AppPageProps) {
           }}
         />
         {/* TODO(builder): hashed filename from the content digest. */}
-        <script type="module" src="/assets/app.js" />
+        <script type="module" src={props.jsSrc} />
       </head>
       <body>
         <Sprite />

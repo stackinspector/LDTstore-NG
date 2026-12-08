@@ -22,6 +22,8 @@ pub struct Data<'a> {
     pub home_sides: &'a [Side],
     pub category_source: &'a Source,
     pub category: &'a Category,
+    pub manifest_source: &'a Source,
+    pub manifest: &'a crate::model::BuildManifest,
 }
 
 struct Targets<'a> {
@@ -114,7 +116,66 @@ pub fn check(data: &Data<'_>) -> Vec<Problem> {
             categories: &categories,
         },
     );
+    check_manifest(&mut problems, data.manifest_source, data.manifest);
     problems
+}
+
+// ---------------------------------------------------------------------------
+// build manifest
+// ---------------------------------------------------------------------------
+
+fn check_manifest(
+    problems: &mut Vec<Problem>,
+    source: &Source,
+    manifest: &crate::model::BuildManifest,
+) {
+    use crate::model::{CodeKind, PageKind};
+
+    let mut app_pages = 0usize;
+    let mut code_app_domains: Vec<&str> = Vec::new();
+
+    for (domain, config) in manifest {
+        let base = format!("/{}", escape_pointer(domain));
+        for (path, kind) in &config.page {
+            let pointer = format!("{base}/page/{}", escape_pointer(path));
+            if path.is_empty() || path.starts_with('/') || path.contains("..") {
+                problems.push(source.at(&pointer, "page path must be a relative path"));
+            }
+            if matches!(kind, PageKind::Home | PageKind::Tool) {
+                app_pages += 1;
+            }
+        }
+        for stem in config.code.keys() {
+            let pointer = format!("{base}/code/{}", escape_pointer(stem));
+            if stem.is_empty() || stem.starts_with('/') || stem.contains("..") {
+                problems.push(source.at(&pointer, "code path must be a relative path"));
+            }
+        }
+        for name in &config.static_files {
+            let pointer = format!("{base}/static");
+            if name.is_empty() || name.starts_with('/') || name.contains("..") {
+                problems.push(source.at(
+                    &pointer,
+                    format!("static file `{name}` must be a file name relative to static/"),
+                ));
+            }
+        }
+        if config.code.values().any(|kind| *kind == CodeKind::App) {
+            code_app_domains.push(domain);
+        }
+    }
+
+    if app_pages > 0 && code_app_domains.is_empty() {
+        problems.push(source.at("", "no domain provides `code: app`"));
+    } else if code_app_domains.len() > 1 {
+        problems.push(source.at(
+            "",
+            format!(
+                "`code: app` is provided by more than one domain: {}",
+                code_app_domains.join(", ")
+            ),
+        ));
+    }
 }
 
 // ---------------------------------------------------------------------------

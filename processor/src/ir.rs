@@ -250,6 +250,7 @@ pub struct SiteRoots {
 }
 
 /// One SSR job sent to `frontend/render.tsx` by the builder.
+#[allow(clippy::large_enum_variant)] // serialization protocol, never stored in bulk
 #[derive(Debug, Clone, Serialize, TS)]
 #[serde(tag = "page", rename_all = "lowercase")]
 #[ts(export, export_to = "types.ts")]
@@ -259,6 +260,7 @@ pub enum RenderJob {
         runtime: AppRuntime,
         icp: Option<Icp>,
         css_href: String,
+        js_src: String,
         data_src: String,
         noscript: String,
     },

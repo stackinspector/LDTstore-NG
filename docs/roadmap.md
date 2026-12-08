@@ -79,7 +79,7 @@
 | 富文本 | Markdown 子集；复制按钮写成 `[📋](copy:…)`，渲染成 `<button data-copy>`，无 JS 时降级为文本 |
 | classic 类型 | 沿用 `ldtstore/build/build.ts` 的 button/text/list；`text.footer` 改为可选，`list.content` 限定 `(button\|text)[]`（禁止嵌套列表，生成器强制）；两种变更记录在 handlist 注释与 `processor/README.md` 里 |
 | classic 页 | 纯 HTML（0 脚本）：button / text / list 三种节点，list 用原生 `<details>` 展开（旧版是 `onclick="detail()"`）；样式沿用旧版蓝色按钮；两版 HTML，有备案版用 `ldtstore.com.cn` 的 `鲁ICP备2021014114号` |
-| 多页面共用一套 JS | `assets/app.js` 同时服务 LDTools 与 LDTstore 首页，只有 `data/{tool,home}.json` 不同；`content.kind` 决定外壳（顶栏/分类/搜索只在 tool 出现） |
+| 多页面共用一套 JS | 同一份 app.js（由 `build.handlist` 的 `code` 条目放到资产域名）服务 LDTools 与 LDTstore 首页，只有各域名下的 `data/{tool,home}.json` 不同；`content.kind` 决定外壳（顶栏/分类/搜索只在 tool 出现） |
 | LDTstore 首页 | 与 LDTools 完全同一套布局规则：**一个分组「首页」**、11 块磁贴（large 4 / wide 5 / small 2）、4 格宽一列（横屏两列，竖屏顺次）；页头只有图标 + `LaodiTeachTips`，没有分类/搜索 |
 | 磁贴板对齐 | 严格向上对齐（设计稿如此），不做竖直居中；跨列分组的后续段不带标题，与上一列标题齐平 |
 | 分组跨列 | 组从新行开始；一列装不下时折到下一列，标题只跟随第一段（首页只有一个分组，因此标题只出现一次） |
@@ -101,7 +101,7 @@
 | 图标覆盖 | 遵循 handlist 的 `icon` 字段（如 `guide-*` 复用 `pctool` 的图标），修掉教程组图片 404 |
 | 分类外链 | `返回主站` 等条目按 `<a href>` 渲染，新标签页打开 `//ldt.pc.wiki/` |
 | 竖屏 | 侧边留白 28px、列间距 34px，分组之间不再贴在一起 |
-| 磁贴板 | 顺序、分组、每块尺寸（`tile: small\|wide\|large`）只写在 `data/tool/major.handlist`；构建按"一列 4 行、组不跨列"自动分列，构建按数据分列，没有硬编码表 |
+| 磁贴板 | 顺序、分组、每块尺寸（`tile: small\|wide\|large`）只写在 `data/tool/major.handlist`；构建按"一列 4 行、组不跨列"自动分列，没有硬编码表，顺序和尺寸全部来自数据 |
 | 磁贴基准尺寸 | `--u` 同时受宽高约束（`min(10vw-9px, (100vh-300px)/4)`，上限 128px），保证"一屏放得下就不出滚动条" |
 | 类型检查 | `deno.json` 打开 `noUnusedLocals` / `noUnusedParameters`；`deno task check` 覆盖 `src` 与 `render.tsx`（builder 调用的 `deno bundle` 本身不做类型检查） |
 | 顶栏 | 「主页 / 分类」，搜索图标、设置齿轮、返回首页（旧 `icon-home`） |
@@ -109,6 +109,7 @@
 | 页脚 | 版权（@CarrotGeball / Berylsoft）+ 关于本站 / 站点说明 + ICP（按 hostname 运行时填充，同旧 `icpreg.ts`） |
 | 首页按钮 | 顶栏右上角，旧 `icon-home` 图形，新标签页打开 `//ldt.pc.wiki/` |
 | 构建 | 正式流程在 `builder/`：processor 作为库、lightningcss 压缩 CSS、`deno bundle` + `render.tsx` 生成页面、确定性 tar。旧的 Deno 构建与 mock 管线已删除；favicon 使用 CDN 的 64/512 png |
+| tar 布局 | `data/public/build.handlist` 定义每个域名的一级目录：`page`（页面类型）/ `static`（复制的静态文件）/ `code`（css+js 组合）；生产由 taroot 按域名路由，预览走 `/{域名}/...` 并改写链接 |
 | 预览 | `builder` 的 `serve` binary：构建一次后把 tar 读进内存，轮询数据/前端源文件，用 `builder --stdout` 子进程重建；`/` 是 tar 内 HTML 的索引 |
 | plain 页降级 | 三个开关的 `<input>` 与 `<label>` 成对出现在 `<body>` 开头，去掉 CSS 仍是可读文档 |
 | 内部名称 | 图形页默认隐藏，设置菜单里开启（`html[data-internal]`）；plain 页保留开关且默认显示（供手工拼链接） |

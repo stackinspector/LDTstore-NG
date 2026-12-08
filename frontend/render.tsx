@@ -27,6 +27,7 @@ for (const job of input.jobs) {
           content={job.runtime}
           icp={job.icp}
           cssHref={job.css_href}
+          jsSrc={job.js_src}
           dataSrc={job.data_src}
           noscript={job.noscript}
         />,

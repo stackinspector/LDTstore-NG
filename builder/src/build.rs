@@ -1,20 +1,18 @@
-//! Build every artifact in memory.
+//! Build the tar in memory, following `data/public/build.handlist`.
+//!
+//! Every domain becomes a top-level directory: its pages (rendered by the SSR
+//! script), its `static/` copies, its code bundles and the runtime data the app
+//! pages fetch.
 
 use std::collections::BTreeMap;
 use std::path::Path;
 
 use ldtstore_data_processor::ir;
+use ldtstore_data_processor::model::{CodeKind, PageKind};
 use ldtstore_data_processor::report::Problem;
 
 use crate::deno;
 use crate::tar;
-
-/// The domain whose registration record is baked into the served pages. The
-/// records themselves come from `data/public/consts.handlist`.
-pub const REGISTRY: &str = "pc.wiki";
-
-/// The classic page belongs to the legacy domain, so it carries that record.
-pub const CLASSIC_REGISTRY: &str = "ldtstore.com.cn";
 
 /// Build all artifacts; the entries are ready for [`crate::tar::write`].
 pub fn build(root: &Path, data: &Path) -> Result<Vec<tar::Entry>, String> {
@@ -27,58 +25,98 @@ pub fn build(root: &Path, data: &Path) -> Result<Vec<tar::Entry>, String> {
 
     let app_js = deno::bundle(&frontend.join("src/pages/island-app.tsx"), &frontend)?;
 
-    let icp = |registry: &str| -> Option<ir::Icp> {
-        output
-            .consts
-            .icpreg
-            .table
-            .get(registry)
-            .map(|text| ir::Icp {
-                text: text.clone(),
-                href: output.consts.icpreg.href.clone(),
-            })
-    };
+    // Where the app bundle lives (`s0.ldt.pc.wiki` in the authored manifest).
+    let (code_domain, code_stem) = app_code_provider(&output.manifest)?;
+    let css_href = format!("//{code_domain}/{code_stem}.css");
+    let js_src = format!("//{code_domain}/{code_stem}.js");
 
+    let tool_data = encode(&ir::AppRuntime::Tool(output.tool.clone()))?;
+    let home_data = encode(&ir::AppRuntime::Home(output.home.clone()))?;
+
+    let mut entries = Vec::new();
     let mut jobs = Vec::new();
-    let app_pages = [
-        (
-            "tool",
-            ir::AppRuntime::Tool(output.tool.clone()),
-            output.consts.noscript.tool.clone(),
-        ),
-        (
-            "home",
-            ir::AppRuntime::Home(output.home.clone()),
-            output.consts.noscript.home.clone(),
-        ),
-    ];
-    for (dir, runtime, noscript) in app_pages {
-        for (suffix, record) in [("", icp(REGISTRY)), ("-noreg", None)] {
-            jobs.push(ir::RenderJob::App {
-                out: format!("{dir}/index{suffix}.html"),
-                runtime: runtime.clone(),
-                icp: record,
-                css_href: "/assets/app.css".to_owned(),
-                data_src: format!("/data/{dir}.json"),
-                noscript: noscript.clone(),
-            });
+
+    for (domain, config) in &output.manifest {
+        for (stem, code) in &config.code {
+            match code {
+                CodeKind::App => {
+                    entries.push(entry(
+                        &format!("{domain}/{stem}.css"),
+                        app_css.clone().into_bytes(),
+                    ));
+                    entries.push(entry(&format!("{domain}/{stem}.js"), app_js.clone()));
+                }
+            }
         }
-    }
-    jobs.push(ir::RenderJob::Plain {
-        out: "plain.html".to_owned(),
-        content: output.tool.content.clone(),
-        page_data: output.plain.clone(),
-        css: plain_css,
-        roots: output.consts.roots.clone(),
-    });
-    for (suffix, record) in [("", icp(CLASSIC_REGISTRY)), ("-noreg", None)] {
-        jobs.push(ir::RenderJob::Classic {
-            out: format!("classic/index{suffix}.html"),
-            page_data: output.classic.clone(),
-            icp: record,
-            css: classic_css.clone(),
-            roots: output.consts.roots.clone(),
-        });
+
+        for name in &config.static_files {
+            let source = root.join("static").join(name);
+            let bytes =
+                std::fs::read(&source).map_err(|error| format!("{}: {error}", source.display()))?;
+            entries.push(entry(&format!("{domain}/static/{name}"), bytes));
+        }
+
+        let icp = icp_for(domain, &output.consts);
+        let mut needs_tool_data = false;
+        let mut needs_home_data = false;
+
+        for (path, page) in &config.page {
+            let out = format!("{domain}/{path}");
+            match page {
+                PageKind::Home => {
+                    needs_home_data = true;
+                    jobs.push(ir::RenderJob::App {
+                        out,
+                        runtime: ir::AppRuntime::Home(output.home.clone()),
+                        icp: icp.clone(),
+                        css_href: css_href.clone(),
+                        js_src: js_src.clone(),
+                        data_src: "/data/home.json".to_owned(),
+                        noscript: output.consts.noscript.home.clone(),
+                    });
+                }
+                PageKind::Tool => {
+                    needs_tool_data = true;
+                    jobs.push(ir::RenderJob::App {
+                        out,
+                        runtime: ir::AppRuntime::Tool(output.tool.clone()),
+                        icp: icp.clone(),
+                        css_href: css_href.clone(),
+                        js_src: js_src.clone(),
+                        data_src: "/data/tool.json".to_owned(),
+                        noscript: output.consts.noscript.tool.clone(),
+                    });
+                }
+                PageKind::ToolPlain => jobs.push(ir::RenderJob::Plain {
+                    out,
+                    content: output.tool.content.clone(),
+                    page_data: output.plain.clone(),
+                    css: plain_css.clone(),
+                    roots: output.consts.roots.clone(),
+                }),
+                PageKind::Classic => jobs.push(ir::RenderJob::Classic {
+                    out,
+                    page_data: output.classic.clone(),
+                    icp: icp.clone(),
+                    css: classic_css.clone(),
+                    roots: output.consts.roots.clone(),
+                }),
+            }
+        }
+
+        // The island fetches these root-relative, so each app domain owns a copy.
+        if needs_tool_data {
+            entries.push(entry(
+                &format!("{domain}/data/tool.json"),
+                tool_data.clone(),
+            ));
+        }
+        if needs_home_data {
+            entries.push(entry(
+                &format!("{domain}/data/home.json"),
+                home_data.clone(),
+            ));
+        }
     }
 
     let input = ir::RenderInput { jobs };
@@ -89,26 +127,49 @@ pub fn build(root: &Path, data: &Path) -> Result<Vec<tar::Entry>, String> {
     )?;
     let rendered: BTreeMap<String, String> = serde_json::from_slice(&stdout)
         .map_err(|error| format!("cannot parse renderer output: {error}"))?;
-
-    let tool_runtime = ir::AppRuntime::Tool(output.tool.clone());
-    let home_runtime = ir::AppRuntime::Home(output.home.clone());
-
-    let mut entries = vec![
-        entry("assets/app.css", app_css.into_bytes()),
-        entry("assets/app.js", app_js),
-        entry(
-            "data/tool.json",
-            serde_json::to_vec(&tool_runtime).map_err(|error| error.to_string())?,
-        ),
-        entry(
-            "data/home.json",
-            serde_json::to_vec(&home_runtime).map_err(|error| error.to_string())?,
-        ),
-    ];
     for (path, html) in rendered {
         entries.push(entry(&path, html.into_bytes()));
     }
     Ok(entries)
+}
+
+/// Find the one domain that provides the `app` code bundle.
+fn app_code_provider(
+    manifest: &ldtstore_data_processor::model::BuildManifest,
+) -> Result<(&str, &str), String> {
+    let mut found: Vec<(&str, &str)> = Vec::new();
+    for (domain, config) in manifest {
+        for (stem, code) in &config.code {
+            if *code == CodeKind::App {
+                found.push((domain.as_str(), stem.as_str()));
+            }
+        }
+    }
+    match found.as_slice() {
+        [(domain, stem)] => Ok((domain, stem)),
+        [] => Err("no domain provides `code: app`".to_owned()),
+        _ => Err(format!(
+            "`code: app` is provided by more than one domain: {}",
+            found
+                .iter()
+                .map(|(domain, _)| *domain)
+                .collect::<Vec<_>>()
+                .join(", ")
+        )),
+    }
+}
+
+/// Legacy ICP matching: the first table key that suffixes the hostname wins.
+fn icp_for(domain: &str, consts: &ir::BuildConsts) -> Option<ir::Icp> {
+    consts
+        .icpreg
+        .table
+        .iter()
+        .find(|(key, _)| domain.ends_with(key.as_str()))
+        .map(|(_, text)| ir::Icp {
+            text: text.clone(),
+            href: consts.icpreg.href.clone(),
+        })
 }
 
 fn entry(path: &str, data: Vec<u8>) -> tar::Entry {
@@ -116,6 +177,10 @@ fn entry(path: &str, data: Vec<u8>) -> tar::Entry {
         path: path.to_owned(),
         data,
     }
+}
+
+fn encode<T: serde::Serialize>(value: &T) -> Result<Vec<u8>, String> {
+    serde_json::to_vec(value).map_err(|error| error.to_string())
 }
 
 fn read(path: &Path) -> Result<String, String> {

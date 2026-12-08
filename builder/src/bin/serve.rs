@@ -72,6 +72,7 @@ fn watch(root: &Path, data: &Path, state: State, builder: PathBuf) {
         root.join("frontend/render.tsx"),
         root.join("frontend/deno.json"),
         root.join("build/types.ts"),
+        root.join("static"),
     ];
     let data = data.to_path_buf();
     std::thread::spawn(move || {
@@ -203,43 +204,143 @@ fn handle(mut stream: TcpStream, state: &State) -> std::io::Result<()> {
     let target = parts.next().unwrap_or("/");
     let path = target.split(['?', '#']).next().unwrap_or("/");
 
-    let (status, content_type, body) = if method != "GET" && method != "HEAD" {
-        (
+    if method != "GET" && method != "HEAD" {
+        return respond(
+            &mut stream,
+            method,
             405,
-            "text/plain; charset=utf-8",
-            b"method not allowed".to_vec(),
+            "Method Not Allowed",
+            "method not allowed",
+        );
+    }
+
+    let entries = state.read().expect("state lock");
+    let domains = domains(&entries);
+
+    // `/domain` -> `/domain/` so relative URLs and the preview rewriting have a base.
+    if path != "/" && !path.ends_with('/') {
+        let key = path.trim_start_matches('/');
+        let domain = key.split('/').next().unwrap_or_default();
+        if domains.iter().any(|known| known == domain)
+            && entries
+                .iter()
+                .any(|entry| entry.path == format!("{key}/index.html"))
+        {
+            drop(entries);
+            write!(
+                stream,
+                "HTTP/1.1 301 Moved Permanently\r\nLocation: /{key}/\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+            )?;
+            return Ok(());
+        }
+    }
+
+    let (status, reason, content_type, body) = if path == "/" {
+        (
+            200,
+            "OK",
+            "text/html; charset=utf-8",
+            index(&domains).into_bytes(),
         )
     } else {
-        let entries = state.read().expect("state lock");
-        if path == "/" {
-            (
-                200,
-                "text/html; charset=utf-8",
-                index(&entries).into_bytes(),
-            )
-        } else {
-            match lookup(&entries, path) {
-                Some(entry) => (200, content_type(&entry.path), entry.data.clone()),
-                None => (404, "text/plain; charset=utf-8", b"not found".to_vec()),
+        match lookup(&entries, path) {
+            Some(entry) => {
+                let content_type = content_type(&entry.path);
+                let body = if entry.path.ends_with(".html") {
+                    let domain = entry.path.split('/').next().unwrap_or_default();
+                    rewrite_html(&entry.data, domain, &domains)
+                } else {
+                    entry.data.clone()
+                };
+                (200, "OK", content_type, body)
             }
+            None => (
+                404,
+                "Not Found",
+                "text/plain; charset=utf-8",
+                b"not found".to_vec(),
+            ),
         }
     };
+    drop(entries);
 
-    let reason = match status {
-        200 => "OK",
-        404 => "Not Found",
-        405 => "Method Not Allowed",
-        _ => "",
-    };
-    write!(
-        stream,
+    let head = format!(
         "HTTP/1.1 {status} {reason}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
         body.len()
-    )?;
+    );
+    stream.write_all(head.as_bytes())?;
     if method != "HEAD" {
         stream.write_all(&body)?;
     }
     Ok(())
+}
+
+fn respond(
+    stream: &mut TcpStream,
+    method: &str,
+    status: u16,
+    reason: &str,
+    body: &str,
+) -> std::io::Result<()> {
+    write!(
+        stream,
+        "HTTP/1.1 {status} {reason}\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
+        body.len()
+    )?;
+    if method != "HEAD" {
+        stream.write_all(body.as_bytes())?;
+    }
+    Ok(())
+}
+
+/// Top-level tar directories, i.e. the domains.
+fn domains(entries: &[tar::Entry]) -> Vec<String> {
+    let mut domains: Vec<String> = entries
+        .iter()
+        .filter_map(|entry| entry.path.split('/').next())
+        .filter(|domain| !domain.is_empty())
+        .map(str::to_owned)
+        .collect();
+    domains.sort();
+    domains.dedup();
+    domains
+}
+
+/// Preview rewriting: production links assume real hosts and absolute roots,
+/// but the preview serves everything under `/<domain>/`.
+fn rewrite_html(data: &[u8], domain: &str, domains: &[String]) -> Vec<u8> {
+    let mut html = String::from_utf8_lossy(data).into_owned();
+    // Root-relative first: cross-domain URLs are still protocol-relative at this
+    // point, so they are not mistaken for site paths.
+    for attr in ["href", "src", "data-src"] {
+        html = prefix_root_relative(&html, attr, domain);
+    }
+    for other in domains {
+        html = html.replace(&format!("//{other}/"), &format!("/{other}/"));
+    }
+    html.into_bytes()
+}
+
+/// Prefix `attr="/…"` with `/<domain>` unless it is protocol-relative (`//…`).
+fn prefix_root_relative(html: &str, attr: &str, domain: &str) -> String {
+    let needle = format!("{attr}=\"/");
+    let replacement = format!("{attr}=\"/{domain}/");
+    let mut out = String::with_capacity(html.len() + 64);
+    let mut rest = html;
+    while let Some(position) = rest.find(&needle) {
+        out.push_str(&rest[..position]);
+        let after = &rest[position + needle.len()..];
+        // `data-src` contains `src=`; leave that one to its own attribute pass.
+        let prefixed_attr = position > 0 && rest.as_bytes()[position - 1] == b'-';
+        if prefixed_attr || after.starts_with('/') {
+            out.push_str(&needle);
+        } else {
+            out.push_str(&replacement);
+        }
+        rest = after;
+    }
+    out.push_str(rest);
+    out
 }
 
 fn lookup<'a>(entries: &'a [tar::Entry], path: &str) -> Option<&'a tar::Entry> {
@@ -255,16 +356,10 @@ fn lookup<'a>(entries: &'a [tar::Entry], path: &str) -> Option<&'a tar::Entry> {
         .find_map(|candidate| entries.iter().find(|entry| entry.path == *candidate))
 }
 
-fn index(entries: &[tar::Entry]) -> String {
-    let mut paths: Vec<&str> = entries
+fn index(domains: &[String]) -> String {
+    let items = domains
         .iter()
-        .map(|entry| entry.path.as_str())
-        .filter(|path| path.ends_with(".html"))
-        .collect();
-    paths.sort();
-    let items = paths
-        .iter()
-        .map(|path| format!("<li><a href=\"/{path}\">{path}</a></li>"))
+        .map(|domain| format!("<li><a href=\"/{domain}/\">{domain}/</a></li>"))
         .collect::<String>();
     format!("<!DOCTYPE html><meta charset=\"utf-8\"><title>LDTstore build</title><ul>{items}</ul>")
 }

@@ -348,6 +348,43 @@ pub enum FooterAction {
     Href,
 }
 
+// ---------------------------------------------------------------------------
+// build manifest (`public/build.handlist`)
+// ---------------------------------------------------------------------------
+
+/// The tar layout: one top-level directory per domain.
+pub type BuildManifest = IndexMap<String, DomainBuild>;
+
+/// One domain directory in the tar.
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct DomainBuild {
+    /// URL path inside the domain -> page kind.
+    #[serde(default)]
+    pub page: IndexMap<String, PageKind>,
+    /// Files copied from `<repo>/static/` into `<domain>/static/`.
+    #[serde(default, rename = "static")]
+    pub static_files: Vec<String>,
+    /// URL path stem -> code bundle (`app` = `<stem>.css` + `<stem>.js`).
+    #[serde(default)]
+    pub code: IndexMap<String, CodeKind>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, JsonSchema)]
+#[serde(rename_all = "kebab-case")]
+pub enum PageKind {
+    Home,
+    Tool,
+    ToolPlain,
+    Classic,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, JsonSchema)]
+#[serde(rename_all = "lowercase")]
+pub enum CodeKind {
+    App,
+}
+
 /// One `pages/*.handlist`: the page title and its extra footer entries.
 #[derive(Debug, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
