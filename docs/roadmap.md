@@ -50,7 +50,8 @@
       taroot 用 manifest 决定 `Cache-Control`（HTML `no-cache`，assets `immutable`）。
       验收：一条命令上线，失败自动回滚。
 
-- [ ] **R7 把校验接入 CI**：`deno check`、`deno lint`、`cargo test`、tar 幂等检查。
+- [ ] **R7 把校验接入 CI**：`deno check`、`deno lint`、`cargo test`、tar 幂等检查、
+      `redirect-check --dry-run`（重定向表与 handlist 引用一致）。
 
 ## 已定的决策
 

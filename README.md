@@ -50,6 +50,14 @@ deno task fmt
 构建与预览只走 `builder`；前端源文件（页面组件、`render.tsx`、样式）由它直接消费，
 旧的 Deno 构建和 mock 管线已经删除。
 
+## 维护脚本
+
+```bash
+cargo run -p ldtstore-scripts --bin redirect-check -- --dry-run   # 重定向表一致性检查
+```
+
+详见 [`scripts/README.md`](scripts/README.md)。
+
 ## 约定
 
 1. **不产生 `node_modules`**：依赖走 `npm:` 说明符 + `deno.lock`（含 integrity），

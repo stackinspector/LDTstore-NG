@@ -665,6 +665,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "ldtstore-scripts"
+version = "0.1.0"
+dependencies = [
+ "ldtstore-data-processor",
+]
+
+[[package]]
 name = "libc"
 version = "0.2.191"
 source = "registry+https://github.com/rust-lang/crates.io-index"

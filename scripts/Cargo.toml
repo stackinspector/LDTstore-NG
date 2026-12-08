@@ -1,0 +1,11 @@
+[package]
+name = "ldtstore-scripts"
+version = "0.1.0"
+edition = "2021"
+description = "Repository maintenance scripts"
+
+[dependencies]
+ldtstore-data-processor = { path = "../processor" }
+
+[[bin]]
+name = "redirect-check"
