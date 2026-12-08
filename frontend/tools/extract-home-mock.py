@@ -21,7 +21,9 @@ BASE = FRONTEND.parent
 OUT = FRONTEND / "mock/page.home.json"
 
 ROUTER = "//r.ldt.pc.wiki/r/{name}/"
-ICON = "//s0.ldt.pc.wiki/image/icon/{name}.webp"
+CONSTS = handlist_min.load(BASE / "data/public/consts.handlist")
+IMAGE_ROOT = CONSTS["image_root"]
+ICON = f"{IMAGE_ROOT}icon/{{name}}.webp"
 
 # The footer is page chrome rather than tile content; the processor will move it
 # into a page-level handlist once the page model exists.
@@ -118,7 +120,11 @@ def main() -> int:
 
     payload = {
         "kind": "home",
-        "page": {"title": page_title, "brand": bar_title},
+        "page": {
+            "title": page_title,
+            "brand": bar_title,
+            "image_root": consts["image_root"],
+        },
         "board": board,
         "sides": sides,
         "footer": {"copyright_md": consts["copyright"], "links": links},

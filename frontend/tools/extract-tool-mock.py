@@ -22,6 +22,13 @@ FRONTEND = HERE.parent
 BASE = FRONTEND.parent
 DEFAULT_INPUT = FRONTEND.parents[1] / "snapshot/prod/tool/index.html"
 RAW = FRONTEND / "../build/raw"
+IMAGE_ROOT = handlist_min.load(BASE / "data/public/consts.handlist")["image_root"]
+
+
+def image_url(src: str) -> str:
+    """Rewrite a legacy snapshot image URL onto the current `image_root`."""
+    match = re.search(r"/image/(.*)$", src)
+    return f"{IMAGE_ROOT}{match.group(1)}" if match else src
 DEFAULT_OUTPUT = RAW / "tool.json"
 
 VOID = {"br", "hr", "img", "input", "link", "meta", "use", "source", "col"}
@@ -178,7 +185,7 @@ def main(argv: list[str]) -> int:
                 items.append(
                     {
                         "title": item.text(),
-                        "icon": img.attrs.get("src") if img else None,
+                        "icon": image_url(img.attrs.get("src")) if img else None,
                         "href": wrapping_href(item),
                         "action": action_of(item),
                     }
@@ -216,7 +223,7 @@ def main(argv: list[str]) -> int:
             tiles.append({
                 "id": item["title"],
                 "title": item["title"],
-                "icon": f"//s0.ldt.pc.wiki/image/icon/{icon}.webp",
+                "icon": f"{IMAGE_ROOT}icon/{icon}.webp",
                 "size": item["tile"],
                 "href": href,
                 "action": resolved,
@@ -262,7 +269,7 @@ def main(argv: list[str]) -> int:
             no_icon.add(tid)
         icon_m = re.search(r'<div class="item-title">.*?<img src="([^"]+)"', body, re.S)
         if icon_m:
-            tool_icons[tid] = icon_m.group(1)
+            tool_icons[tid] = image_url(icon_m.group(1))
 
     # `templated_tiles`: the tool's links are rendered as a 3-column matrix.
     # The authored list lives in data/tool/tools.handlist; only the template
@@ -274,7 +281,7 @@ def main(argv: list[str]) -> int:
             if not isinstance(item, dict):
                 continue
             if item.get("icon"):
-                icons[item["name"]] = f"//s0.ldt.pc.wiki/image/icon-tool/{item['icon']}.webp"
+                icons[item["name"]] = f"{IMAGE_ROOT}icon-tool/{item['icon']}.webp"
             block = item.get("templated_tiles")
             if not block:
                 continue

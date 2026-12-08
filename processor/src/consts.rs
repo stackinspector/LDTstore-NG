@@ -30,6 +30,10 @@ pub fn mirror_title() -> &'static str {
     &get().mirror_title
 }
 
+pub fn image_root() -> &'static str {
+    &get().image_root
+}
+
 /// The prefix of a route (`r`, `r2`, `mirror`) or an icon route.
 pub fn route_base(key: &str) -> &'static str {
     let routes = &get().routes;

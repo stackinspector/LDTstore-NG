@@ -58,8 +58,10 @@ function NodeView(props: { node: ClassicNode }) {
   );
 }
 
-export function ClassicPage(props: { page: PageClassic; icp: Icp | null; css: string }) {
-  const { page, icp } = props;
+export function ClassicPage(
+  props: { page: PageClassic; icp: Icp | null; css: string; imageRoot: string },
+) {
+  const { page, icp, imageRoot } = props;
   // the notice sits right under the heading, outside the 300px button column
   const notices = page.nodes.filter((node) => node.type === "text" && node.notice);
   const body = page.nodes.filter((node) => !(node.type === "text" && node.notice));
@@ -71,14 +73,14 @@ export function ClassicPage(props: { page: PageClassic; icp: Icp | null; css: st
         <meta name="color-scheme" content="light" />
         <meta name="referrer" content="never" />
         <title>{page.title}</title>
-        <link rel="icon" type="image/png" href="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" />
-        <link rel="shortcut icon" href="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" />
-        <link rel="apple-touch-icon" href="//s0.ldt.pc.wiki/image/shared/laodi-512px.png" />
+        <link rel="icon" type="image/png" href={`${imageRoot}shared/laodi-64px.png`} />
+        <link rel="shortcut icon" href={`${imageRoot}shared/laodi-64px.png`} />
+        <link rel="apple-touch-icon" href={`${imageRoot}shared/laodi-512px.png`} />
         <style dangerouslySetInnerHTML={{ __html: props.css }} />
       </head>
       <body>
         <h1>
-          <img class="logo" src="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" alt={page.title} />
+          <img class="logo" src={`${imageRoot}shared/laodi-64px.png`} alt={page.title} />
           <span>{page.title}</span>
         </h1>
 

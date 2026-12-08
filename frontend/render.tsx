@@ -22,8 +22,22 @@ type Job =
     dataSrc: string;
     noscript: string;
   }
-  | { out: string; page: "plain"; content: Content; pageData: PagePlain; css: string }
-  | { out: string; page: "classic"; pageData: PageClassic; icp: Icp | null; css: string };
+  | {
+    out: string;
+    page: "plain";
+    content: Content;
+    pageData: PagePlain;
+    css: string;
+    imageRoot: string;
+  }
+  | {
+    out: string;
+    page: "classic";
+    pageData: PageClassic;
+    icp: Icp | null;
+    css: string;
+    imageRoot: string;
+  };
 
 const doc = (html: string) => "<!DOCTYPE html>\n" + html + "\n";
 
@@ -45,11 +59,25 @@ for (const job of input.jobs) {
     );
   } else if (job.page === "plain") {
     out[job.out] = doc(
-      renderToString(<PlainPage content={job.content} page={job.pageData} css={job.css} />),
+      renderToString(
+        <PlainPage
+          content={job.content}
+          page={job.pageData}
+          css={job.css}
+          imageRoot={job.imageRoot}
+        />,
+      ),
     );
   } else {
     out[job.out] = doc(
-      renderToString(<ClassicPage page={job.pageData} icp={job.icp} css={job.css} />),
+      renderToString(
+        <ClassicPage
+          page={job.pageData}
+          icp={job.icp}
+          css={job.css}
+          imageRoot={job.imageRoot}
+        />,
+      ),
     );
   }
 }

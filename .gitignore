@@ -3,3 +3,5 @@ node_modules/
 .DS_Store
 __pycache__/
 target/
+# ts-rs default export dir (only used when cargo test runs outside processor/)
+bindings/

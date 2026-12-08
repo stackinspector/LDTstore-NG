@@ -20,6 +20,7 @@ export interface AppPageProps {
 }
 
 export function AppPage(props: AppPageProps) {
+  const imageRoot = props.content.page.image_root;
   return (
     <html lang="zh" data-page={props.content.kind}>
       <head>
@@ -28,9 +29,9 @@ export function AppPage(props: AppPageProps) {
         <meta name="color-scheme" content="dark" />
         <meta name="referrer" content="never" />
         <title>{props.content.page.title}</title>
-        <link rel="icon" type="image/png" href="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" />
-        <link rel="shortcut icon" href="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" />
-        <link rel="apple-touch-icon" href="//s0.ldt.pc.wiki/image/shared/laodi-512px.png" />
+        <link rel="icon" type="image/png" href={`${imageRoot}shared/laodi-64px.png`} />
+        <link rel="shortcut icon" href={`${imageRoot}shared/laodi-64px.png`} />
+        <link rel="apple-touch-icon" href={`${imageRoot}shared/laodi-512px.png`} />
         {
           /* CSS is an external, cacheable file; the inline sprite below is what
             has to stay in the document (the <use> references resolve locally). */
@@ -43,7 +44,7 @@ export function AppPage(props: AppPageProps) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(()=>{var d=new Date().getDay();document.documentElement.style.setProperty('--wallpaper','url(//s0.ldt.pc.wiki/image/bg/'+d+'.webp)')})()",
+              `(()=>{var d=new Date().getDay();document.documentElement.style.setProperty('--wallpaper','url(${imageRoot}bg/'+d+'.webp)')})()`,
           }}
         />
         {/* TODO(builder): hashed filename from the content digest. */}

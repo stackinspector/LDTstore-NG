@@ -99,7 +99,7 @@ handlist = { git = "https://github.com/Berylsoft/handlist", rev = "23d0b60" }
 |---|---|
 | `tool/tools.handlist` | `content.json`：`lists`、`group_order`、`tools`、`search` |
 | `tool/sides.handlist` + `public/sides.handlist` | `content.json.sides` |
-| `public/consts.handlist` | 版权、URL 前缀（`icon`/`tool_icon`/`r`/`r2`/`mirror`）、链接标题、镜像标题、备案号表（`icpreg`）、`noscript` 文案；后两项同时输出到 `consts.json` 供构建使用 |
+| `public/consts.handlist` | 版权、`image_root`（favicon/logo/壁纸前缀）、URL 前缀（`icon`/`tool_icon`/`r`/`r2`/`mirror`）、链接标题、镜像标题、备案号表（`icpreg`）、`noscript` 文案；后两项同时输出到 `consts.json` 供构建使用 |
 | `public/footer.handlist` | 各页共用的页脚条目 |
 | `pages/tool.handlist` / `pages/home.handlist` | 页面标题（`page` / `bar`）与页面专属页脚条目 |
 | `tool/major.handlist` | `page.tool.json.board` |

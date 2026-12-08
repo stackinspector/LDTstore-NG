@@ -277,6 +277,8 @@ pub struct CategoryItem {
 #[serde(deny_unknown_fields)]
 pub struct Consts {
     pub copyright: String,
+    /// Base URL for non-icon images (favicons, logos, wallpapers).
+    pub image_root: String,
     pub routes: Routes,
     pub link_titles: LinkTitles,
     pub mirror_title: String,

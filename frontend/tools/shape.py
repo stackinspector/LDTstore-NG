@@ -239,7 +239,11 @@ def shape(plain: dict, tool: dict) -> tuple[dict, dict, dict]:
 
     page_tool = {
         "kind": "tool",
-        "page": {"title": tool_title, "brand": tool_bar},
+        "page": {
+            "title": tool_title,
+            "brand": tool_bar,
+            "image_root": consts["image_root"],
+        },
         "board": tool["board"],
         "views": views,
         "footer": {
@@ -270,6 +274,7 @@ def build_consts() -> dict:
             "home": consts["noscript"]["home"],
             "tool": consts["noscript"]["tool"],
         },
+        "image_root": consts["image_root"],
     }
 
 

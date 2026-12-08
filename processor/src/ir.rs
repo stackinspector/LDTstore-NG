@@ -244,6 +244,7 @@ pub struct CategoryTab {
 pub struct BuildConsts {
     pub icpreg: IcpReg,
     pub noscript: Noscript,
+    pub image_root: String,
 }
 
 /// Registration records per domain, plus the common registration link.
@@ -272,6 +273,8 @@ pub struct Noscript {
 pub struct AppPage {
     pub title: String,
     pub brand: String,
+    /// Base URL for the site images (`data/public/consts.handlist: image_root`).
+    pub image_root: String,
 }
 
 #[derive(Debug, Clone, Serialize, TS)]

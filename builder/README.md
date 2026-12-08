@@ -54,7 +54,8 @@ cargo run --release --bin serve -- --port 8000
 ## 构建期常量
 
 - `REGISTRY = "pc.wiki"`：图形页烘焙的备案域名；classic 用 `ldtstore.com.cn`；
-- 备案号表、`noscript` 文案来自 `data/public/consts.handlist`（IR 中的 `consts.json`）。
+- 备案号表、`noscript` 文案与 `image_root` 来自 `data/public/consts.handlist`
+  （IR 中的 `consts.json`；`image_root` 同时写进页面的 `page.image_root`）。
 
 ## 依赖
 

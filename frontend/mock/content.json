@@ -584,7 +584,7 @@
      "target": "tbtool"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/tbtool.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/tbtool.webp"
   },
   "kbtool": {
    "id": "kbtool",
@@ -600,7 +600,7 @@
      "target": "kbtool"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/kbtool.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/kbtool.webp"
   },
   "dismxx": {
    "id": "dismxx",
@@ -630,7 +630,7 @@
      "target": "dismxx"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/dismxx.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/dismxx.webp"
   },
   "techpowerup": {
    "id": "techpowerup",
@@ -646,7 +646,7 @@
      "target": "techpowerup"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/techpowerup.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/techpowerup.webp"
   },
   "geeks3d": {
    "id": "geeks3d",
@@ -662,7 +662,7 @@
      "target": "geeks3d"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/geeks3d.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/geeks3d.webp"
   },
   "guru3d": {
    "id": "guru3d",
@@ -678,7 +678,7 @@
      "target": "guru3d"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/guru3d.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/guru3d.webp"
   },
   "itellyou": {
    "id": "itellyou",
@@ -701,7 +701,7 @@
      "target": "itellyou-old"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/itellyou.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/itellyou.webp"
   },
   "techbench": {
    "id": "techbench",
@@ -724,7 +724,7 @@
      "target": "techbench-store"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/techbench.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/techbench.webp"
   },
   "rank-cpu-qdy": {
    "id": "rank-cpu-qdy",
@@ -740,7 +740,7 @@
      "target": "rank-cpu-qdy"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-cpu-qdy.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rank-cpu-qdy.webp"
   },
   "rank-gpu-qdy": {
    "id": "rank-gpu-qdy",
@@ -756,7 +756,7 @@
      "target": "rank-gpu-qdy"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-gpu-qdy.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rank-gpu-qdy.webp"
   },
   "rank-expreview": {
    "id": "rank-expreview",
@@ -772,7 +772,7 @@
      "target": "rank-expreview"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-expreview.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rank-expreview.webp"
   },
   "rank-passmark": {
    "id": "rank-passmark",
@@ -802,7 +802,7 @@
      "target": "rank-passmark-ssd"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-passmark.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rank-passmark.webp"
   },
   "rank-techpowerup": {
    "id": "rank-techpowerup",
@@ -818,7 +818,7 @@
      "target": "rank-techpowerup"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/techpowerup.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/techpowerup.webp"
   },
   "rank-toms": {
    "id": "rank-toms",
@@ -841,7 +841,7 @@
      "target": "rank-toms-gpu"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-toms.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rank-toms.webp"
   },
   "rank-socpk": {
    "id": "rank-socpk",
@@ -857,7 +857,7 @@
      "target": "rank-socpk"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-socpk.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rank-socpk.webp"
   },
   "rank-p-laptop": {
    "id": "rank-p-laptop",
@@ -880,7 +880,7 @@
      "target": "rank-p-laptop-gpu"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-p-laptop.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rank-p-laptop.webp"
   },
   "rank-p-supergsg": {
    "id": "rank-p-supergsg",
@@ -896,7 +896,7 @@
      "target": "rank-p-supergsg-v2"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-p-supergsg.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rank-p-supergsg.webp"
   },
   "rank-fcp": {
    "id": "rank-fcp",
@@ -912,7 +912,7 @@
      "target": "rank-fcp"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-fcp.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rank-fcp.webp"
   },
   "data-cw": {
    "id": "data-cw",
@@ -928,7 +928,7 @@
      "target": "data-cw"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/data-cw.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/data-cw.webp"
   },
   "rank-versus": {
    "id": "rank-versus",
@@ -944,7 +944,7 @@
      "target": "rank-versus"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-versus.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rank-versus.webp"
   },
   "data-cpumonkey": {
    "id": "data-cpumonkey",
@@ -960,7 +960,7 @@
      "target": "data-cpumonkey"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/data-cpumonkey.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/data-cpumonkey.webp"
   },
   "data-panelook": {
    "id": "data-panelook",
@@ -976,7 +976,7 @@
      "target": "data-panelook"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/data-panelook.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/data-panelook.webp"
   },
   "rank-p-mem": {
    "id": "rank-p-mem",
@@ -992,7 +992,7 @@
      "target": "rank-p-mem"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-p-mem.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rank-p-mem.webp"
   },
   "rank-p-pccomp": {
    "id": "rank-p-pccomp",
@@ -1008,7 +1008,7 @@
      "target": "rank-p-pccomp"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-p-pccomp.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rank-p-pccomp.webp"
   },
   "rank-kkj": {
    "id": "rank-kkj",
@@ -1024,7 +1024,7 @@
      "target": "rank-kkj"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-kkj.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rank-kkj.webp"
   },
   "rank-zol": {
    "id": "rank-zol",
@@ -1040,7 +1040,7 @@
      "target": "rank-zol"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-zol.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rank-zol.webp"
   },
   "data-ark": {
    "id": "data-ark",
@@ -1056,7 +1056,7 @@
      "target": "data-ark"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/data-ark.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/data-ark.webp"
   },
   "rank-octanebench": {
    "id": "rank-octanebench",
@@ -1072,7 +1072,7 @@
      "target": "rank-octanebench"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-octanebench.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rank-octanebench.webp"
   },
   "rank-keyshot": {
    "id": "rank-keyshot",
@@ -1088,7 +1088,7 @@
      "target": "rank-keyshot"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rank-keyshot.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rank-keyshot.webp"
   },
   "aida64": {
    "id": "aida64",
@@ -1111,7 +1111,7 @@
      "target": "aida64"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/aida64.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/aida64.webp"
   },
   "hwinfo": {
    "id": "hwinfo",
@@ -1127,7 +1127,7 @@
      "target": "hwinfo"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/hwinfo.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/hwinfo.webp"
   },
   "logviewer": {
    "id": "logviewer",
@@ -1150,7 +1150,7 @@
      "target": "logviewer"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/logviewer.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/logviewer.webp"
   },
   "speccy": {
    "id": "speccy",
@@ -1166,7 +1166,7 @@
      "target": "speccy"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/speccy.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/speccy.webp"
   },
   "hwmon": {
    "id": "hwmon",
@@ -1189,7 +1189,7 @@
      "target": "hwmon"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/hwmon.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/hwmon.webp"
   },
   "coretemp": {
    "id": "coretemp",
@@ -1205,7 +1205,7 @@
      "target": "coretemp"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/coretemp.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/coretemp.webp"
   },
   "traffic-monitor": {
    "id": "traffic-monitor",
@@ -1228,7 +1228,7 @@
      "target": "traffic-monitor"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/traffic-monitor.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/traffic-monitor.webp"
   },
   "cpuz": {
    "id": "cpuz",
@@ -1251,7 +1251,7 @@
      "target": "cpuz"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/cpuz.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/cpuz.webp"
   },
   "cinebench": {
    "id": "cinebench",
@@ -1302,7 +1302,7 @@
      "target": "cinebench-r115"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/cinebench.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/cinebench.webp"
   },
   "fritz-chess": {
    "id": "fritz-chess",
@@ -1325,7 +1325,7 @@
      "target": "fritz-chess"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/fritz-chess.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/fritz-chess.webp"
   },
   "superpi": {
    "id": "superpi",
@@ -1348,7 +1348,7 @@
      "target": "superpi"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/superpi.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/superpi.webp"
   },
   "wprime": {
    "id": "wprime",
@@ -1364,7 +1364,7 @@
      "target": "wprime"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/wprime.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/wprime.webp"
   },
   "geekbench": {
    "id": "geekbench",
@@ -1380,7 +1380,7 @@
      "target": "geekbench"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/geekbench.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/geekbench.webp"
   },
   "baiyan": {
    "id": "baiyan",
@@ -1396,7 +1396,7 @@
      "target": "baiyan"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/baiyan.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/baiyan.webp"
   },
   "blender-test": {
    "id": "blender-test",
@@ -1412,7 +1412,7 @@
      "target": "blender-test"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/blender-test.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/blender-test.webp"
   },
   "vray": {
    "id": "vray",
@@ -1428,7 +1428,7 @@
      "target": "vray"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/vray.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/vray.webp"
   },
   "intel-xtu": {
    "id": "intel-xtu",
@@ -1444,7 +1444,7 @@
      "target": "intel-xtu"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/intel-xtu.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/intel-xtu.webp"
   },
   "amd-ryzen-master": {
    "id": "amd-ryzen-master",
@@ -1460,7 +1460,7 @@
      "target": "amd-ryzen-master"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/amd-ryzen-master.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/amd-ryzen-master.webp"
   },
   "throttle-stop": {
    "id": "throttle-stop",
@@ -1476,7 +1476,7 @@
      "target": "throttle-stop"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/throttle-stop.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/throttle-stop.webp"
   },
   "ryzen-controller": {
    "id": "ryzen-controller",
@@ -1499,7 +1499,7 @@
      "target": "ryzen-controller"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/ryzen-controller.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/ryzen-controller.webp"
   },
   "ctr": {
    "id": "ctr",
@@ -1522,7 +1522,7 @@
      "target": "ctr"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/ctr.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/ctr.webp"
   },
   "intel-burntest": {
    "id": "intel-burntest",
@@ -1538,7 +1538,7 @@
      "target": "intel-burntest"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/intel-burntest.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/intel-burntest.webp"
   },
   "hydra": {
    "id": "hydra",
@@ -1554,7 +1554,7 @@
      "target": "hydra"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/hydra.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/hydra.webp"
   },
   "rmtp": {
    "id": "rmtp",
@@ -1577,7 +1577,7 @@
      "target": "rmtp"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rmtp.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rmtp.webp"
   },
   "memtest": {
    "id": "memtest",
@@ -1600,7 +1600,7 @@
      "target": "memtest"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/memtest.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/memtest.webp"
   },
   "tm5": {
    "id": "tm5",
@@ -1637,7 +1637,7 @@
      "target": "tm5-config"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/tm5.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/tm5.webp"
   },
   "zentimings": {
    "id": "zentimings",
@@ -1660,7 +1660,7 @@
      "target": "zentimings"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/zentimings.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/zentimings.webp"
   },
   "thaiphoon": {
    "id": "thaiphoon",
@@ -1676,7 +1676,7 @@
      "target": "thaiphoon"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/thaiphoon.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/thaiphoon.webp"
   },
   "intel-mlc": {
    "id": "intel-mlc",
@@ -1699,7 +1699,7 @@
      "target": "intel-mlc"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/intel-mlc.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/intel-mlc.webp"
   },
   "gpuz": {
    "id": "gpuz",
@@ -1722,7 +1722,7 @@
      "target": "gpuz"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/gpuz.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/gpuz.webp"
   },
   "ddu": {
    "id": "ddu",
@@ -1745,7 +1745,7 @@
      "target": "ddu"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/ddu.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/ddu.webp"
   },
   "msi-afterburner": {
    "id": "msi-afterburner",
@@ -1761,7 +1761,7 @@
      "target": "msi-afterburner"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/msi-afterburner.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/msi-afterburner.webp"
   },
   "gpucaps": {
    "id": "gpucaps",
@@ -1784,7 +1784,7 @@
      "target": "gpucaps"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/gpucaps.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/gpucaps.webp"
   },
   "nvidia-inspector": {
    "id": "nvidia-inspector",
@@ -1807,7 +1807,7 @@
      "target": "nvidia-inspector-profile"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/nvidia-inspector.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/nvidia-inspector.webp"
   },
   "vgabios": {
    "id": "vgabios",
@@ -1823,7 +1823,7 @@
      "target": "vgabios"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/vgabios.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/vgabios.webp"
   },
   "gpuinfo": {
    "id": "gpuinfo",
@@ -1846,7 +1846,7 @@
      "target": "gpuinfo"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/gpuinfo.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/gpuinfo.webp"
   },
   "easymats": {
    "id": "easymats",
@@ -1862,7 +1862,7 @@
      "target": "easymats"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/easymats.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/easymats.webp"
   },
   "diskgen": {
    "id": "diskgen",
@@ -1878,7 +1878,7 @@
      "target": "diskgen"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/diskgen.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/diskgen.webp"
   },
   "asssd": {
    "id": "asssd",
@@ -1901,7 +1901,7 @@
      "target": "asssd"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/asssd.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/asssd.webp"
   },
   "cdm": {
    "id": "cdm",
@@ -1924,7 +1924,7 @@
      "target": "cdm"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/cdm.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/cdm.webp"
   },
   "atto": {
    "id": "atto",
@@ -1947,7 +1947,7 @@
      "target": "atto"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/atto.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/atto.webp"
   },
   "cdi": {
    "id": "cdi",
@@ -1970,7 +1970,7 @@
      "target": "cdi"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/cdi.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/cdi.webp"
   },
   "hdtune": {
    "id": "hdtune",
@@ -1986,7 +1986,7 @@
      "target": "hdtune"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/hdtune.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/hdtune.webp"
   },
   "partassist": {
    "id": "partassist",
@@ -2002,7 +2002,7 @@
      "target": "partassist"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/partassist.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/partassist.webp"
   },
   "txbench": {
    "id": "txbench",
@@ -2025,7 +2025,7 @@
      "target": "txbench"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/txbench.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/txbench.webp"
   },
   "anvil": {
    "id": "anvil",
@@ -2041,7 +2041,7 @@
      "target": "anvil"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/anvil.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/anvil.webp"
   },
   "urwtest": {
    "id": "urwtest",
@@ -2064,7 +2064,7 @@
      "target": "urwtest"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/urwtest.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/urwtest.webp"
   },
   "mydisktest": {
    "id": "mydisktest",
@@ -2087,7 +2087,7 @@
      "target": "mydisktest"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/mydisktest.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/mydisktest.webp"
   },
   "h2testw": {
    "id": "h2testw",
@@ -2110,7 +2110,7 @@
      "target": "h2testw"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/h2testw.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/h2testw.webp"
   },
   "ssdz": {
    "id": "ssdz",
@@ -2126,7 +2126,7 @@
      "target": "ssdz"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/ssdz.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/ssdz.webp"
   },
   "victoria": {
    "id": "victoria",
@@ -2149,7 +2149,7 @@
      "target": "victoria"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/victoria.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/victoria.webp"
   },
   "llf": {
    "id": "llf",
@@ -2165,7 +2165,7 @@
      "target": "llf"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/llf.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/llf.webp"
   },
   "iometer": {
    "id": "iometer",
@@ -2181,7 +2181,7 @@
      "target": "iometer"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/iometer.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/iometer.webp"
   },
   "hdsentinel": {
    "id": "hdsentinel",
@@ -2204,7 +2204,7 @@
      "target": "hdsentinel-zh"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/hdsentinel.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/hdsentinel.webp"
   },
   "rstudio": {
    "id": "rstudio",
@@ -2220,7 +2220,7 @@
      "target": "rstudio"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rstudio.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rstudio.webp"
   },
   "recuva": {
    "id": "recuva",
@@ -2236,7 +2236,7 @@
      "target": "recuva"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/recuva.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/recuva.webp"
   },
   "ssd-fresh": {
    "id": "ssd-fresh",
@@ -2252,7 +2252,7 @@
      "target": "ssd-fresh"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/ssd-fresh.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/ssd-fresh.webp"
   },
   "rufus": {
    "id": "rufus",
@@ -2275,7 +2275,7 @@
      "target": "rufus"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/rufus.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/rufus.webp"
   },
   "ventoy": {
    "id": "ventoy",
@@ -2298,7 +2298,7 @@
      "target": "ventoy-bfsu"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/ventoy.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/ventoy.webp"
   },
   "winnt-setup": {
    "id": "winnt-setup",
@@ -2314,7 +2314,7 @@
      "target": "winnt-setup"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/winnt-setup.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/winnt-setup.webp"
   },
   "wmct": {
    "id": "wmct",
@@ -2337,7 +2337,7 @@
      "target": "wmct-11"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/wmct.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/wmct.webp"
   },
   "bootice": {
    "id": "bootice",
@@ -2353,7 +2353,7 @@
      "target": "bootice"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/bootice.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/bootice.webp"
   },
   "cmwtat": {
    "id": "cmwtat",
@@ -2376,7 +2376,7 @@
      "target": "cmwtat"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/cmwtat.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/cmwtat.webp"
   },
   "vcrt-latest": {
    "id": "vcrt-latest",
@@ -2406,7 +2406,7 @@
      "target": "vcrt-latest-d-ARM64"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/vcrtpack.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/vcrtpack.webp"
   },
   "vcrtpack": {
    "id": "vcrtpack",
@@ -2429,7 +2429,7 @@
      "target": "vcrtpack"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/vcrtpack.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/vcrtpack.webp"
   },
   "vcrtpack-ya": {
    "id": "vcrtpack-ya",
@@ -2445,7 +2445,7 @@
      "target": "vcrtpack-ya"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/vcrtpack-ya.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/vcrtpack-ya.webp"
   },
   "dx-repair": {
    "id": "dx-repair",
@@ -2461,7 +2461,7 @@
      "target": "dx-repair"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/dx-repair.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/dx-repair.webp"
   },
   "wtga": {
    "id": "wtga",
@@ -2477,7 +2477,7 @@
      "target": "wtga"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/wtga.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/wtga.webp"
   },
   "uui": {
    "id": "uui",
@@ -2493,7 +2493,7 @@
      "target": "uui"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/uui.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/uui.webp"
   },
   "easyu": {
    "id": "easyu",
@@ -2509,7 +2509,7 @@
      "target": "easyu"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/easyu.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/easyu.webp"
   },
   "wepe": {
    "id": "wepe",
@@ -2525,7 +2525,7 @@
      "target": "wepe"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/wepe.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/wepe.webp"
   },
   "edgeless": {
    "id": "edgeless",
@@ -2541,7 +2541,7 @@
      "target": "edgeless"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/edgeless.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/edgeless.webp"
   },
   "firpe": {
    "id": "firpe",
@@ -2557,7 +2557,7 @@
      "target": "firpe"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/firpe.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/firpe.webp"
   },
   "hotpe": {
    "id": "hotpe",
@@ -2573,7 +2573,7 @@
      "target": "hotpe"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/hotpe.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/hotpe.webp"
   },
   "intel-dsa": {
    "id": "intel-dsa",
@@ -2596,7 +2596,7 @@
      "target": "intel-dsa-access"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/intel-dsa.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/intel-dsa.webp"
   },
   "p95": {
    "id": "p95",
@@ -2619,7 +2619,7 @@
      "target": "p95"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/p95.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/p95.webp"
   },
   "furmark": {
    "id": "furmark",
@@ -2635,7 +2635,7 @@
      "target": "furmark"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/furmark.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/furmark.webp"
   },
   "cru": {
    "id": "cru",
@@ -2658,7 +2658,7 @@
      "target": "cru"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/cru.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/cru.webp"
   },
   "ufotest": {
    "id": "ufotest",
@@ -2674,7 +2674,7 @@
      "target": "ufotest"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/ufotest.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/ufotest.webp"
   },
   "monitorgamut": {
    "id": "monitorgamut",
@@ -2690,7 +2690,7 @@
      "target": "monitorgamut"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/monitorgamut.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/monitorgamut.webp"
   },
   "monitor-test": {
    "id": "monitor-test",
@@ -2706,7 +2706,7 @@
      "target": "monitor-test"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/monitor-test.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/monitor-test.webp"
   },
   "displayx": {
    "id": "displayx",
@@ -2722,7 +2722,7 @@
      "target": "displayx"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/displayx.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/displayx.webp"
   },
   "monitor-bdw": {
    "id": "monitor-bdw",
@@ -2738,7 +2738,7 @@
      "target": "monitor-bdw"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/monitor-bdw.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/monitor-bdw.webp"
   },
   "keyboard-trigger": {
    "id": "keyboard-trigger",
@@ -2754,7 +2754,7 @@
      "target": "keyboard-trigger"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/keyboard-trigger.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/keyboard-trigger.webp"
   },
   "keyboard-test": {
    "id": "keyboard-test",
@@ -2770,7 +2770,7 @@
      "target": "keyboard-test"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/keyboard-test.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/keyboard-test.webp"
   },
   "passmark-keytest": {
    "id": "passmark-keytest",
@@ -2793,7 +2793,7 @@
      "target": "passmark-keytest"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/passmark-keytest.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/passmark-keytest.webp"
   },
   "mouse-test-web": {
    "id": "mouse-test-web",
@@ -2809,7 +2809,7 @@
      "target": "mouse-test-web"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/mouse-test-web.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/mouse-test-web.webp"
   },
   "mouse-test": {
    "id": "mouse-test",
@@ -2825,7 +2825,7 @@
      "target": "mouse-test"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/mouse-test.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/mouse-test.webp"
   },
   "mouse-rate-checker": {
    "id": "mouse-rate-checker",
@@ -2841,7 +2841,7 @@
      "target": "mouse-rate-checker"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/mouse-rate-checker.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/mouse-rate-checker.webp"
   },
   "memes": {
    "id": "memes",
@@ -2857,7 +2857,7 @@
      "target": "memes-d-noncdn"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/memes.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/memes.webp"
   },
   "fancontrol": {
    "id": "fancontrol",
@@ -2880,7 +2880,7 @@
      "target": "fancontrol"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/fancontrol.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/fancontrol.webp"
   },
   "chipgenius": {
    "id": "chipgenius",
@@ -2903,7 +2903,7 @@
      "target": "chipgenius"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/chipgenius.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/chipgenius.webp"
   },
   "geekuninstaller": {
    "id": "geekuninstaller",
@@ -2919,7 +2919,7 @@
      "target": "geekuninstaller"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/geekuninstaller.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/geekuninstaller.webp"
   },
   "windbg": {
    "id": "windbg",
@@ -2935,7 +2935,7 @@
      "target": "windbg"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/windbg.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/windbg.webp"
   },
   "everything": {
    "id": "everything",
@@ -2951,7 +2951,7 @@
      "target": "everything"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/everything.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/everything.webp"
   },
   "windirstat": {
    "id": "windirstat",
@@ -2974,7 +2974,7 @@
      "target": "windirstat"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/windirstat.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/windirstat.webp"
   },
   "wiztree": {
    "id": "wiztree",
@@ -2997,7 +2997,7 @@
      "target": "wiztree"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/wiztree.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/wiztree.webp"
   },
   "spacesniffer": {
    "id": "spacesniffer",
@@ -3020,7 +3020,7 @@
      "target": "spacesniffer"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/spacesniffer.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/spacesniffer.webp"
   },
   "desktopok": {
    "id": "desktopok",
@@ -3043,7 +3043,7 @@
      "target": "desktopok"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/desktopok.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/desktopok.webp"
   },
   "ccleaner": {
    "id": "ccleaner",
@@ -3059,7 +3059,7 @@
      "target": "ccleaner"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/ccleaner.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/ccleaner.webp"
   },
   "7zip": {
    "id": "7zip",
@@ -3082,7 +3082,7 @@
      "target": "7zip"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/7zip.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/7zip.webp"
   },
   "nanazip": {
    "id": "nanazip",
@@ -3112,7 +3112,7 @@
      "target": "nanazip-bfsu"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/nanazip.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/nanazip.webp"
   },
   "bandizip": {
    "id": "bandizip",
@@ -3156,7 +3156,7 @@
      "target": "bandizip-d-v6-portable"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/bandizip.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/bandizip.webp"
   },
   "fastcopy": {
    "id": "fastcopy",
@@ -3179,7 +3179,7 @@
      "target": "fastcopy"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/fastcopy.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/fastcopy.webp"
   },
   "choeazycopy": {
    "id": "choeazycopy",
@@ -3202,7 +3202,7 @@
      "target": "choeazycopy"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/choeazycopy.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/choeazycopy.webp"
   },
   "freefilesync": {
    "id": "freefilesync",
@@ -3218,7 +3218,7 @@
      "target": "freefilesync"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/freefilesync.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/freefilesync.webp"
   },
   "softcnkiller": {
    "id": "softcnkiller",
@@ -3234,7 +3234,7 @@
      "target": "softcnkiller"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/softcnkiller.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/softcnkiller.webp"
   },
   "speedtest": {
    "id": "speedtest",
@@ -3250,7 +3250,7 @@
      "target": "speedtest"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/speedtest.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/speedtest.webp"
   },
   "speedtest-cn": {
    "id": "speedtest-cn",
@@ -3266,7 +3266,7 @@
      "target": "speedtest-cn"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/speedtest.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/speedtest.webp"
   },
   "powertoys": {
    "id": "powertoys",
@@ -3289,7 +3289,7 @@
      "target": "powertoys-bfsu"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/powertoys.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/powertoys.webp"
   },
   "autoruns": {
    "id": "autoruns",
@@ -3305,7 +3305,7 @@
      "target": "autoruns"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/autoruns.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/autoruns.webp"
   },
   "eartrumpet": {
    "id": "eartrumpet",
@@ -3328,7 +3328,7 @@
      "target": "eartrumpet-msstore"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/eartrumpet.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/eartrumpet.webp"
   },
   "quicklook": {
    "id": "quicklook",
@@ -3344,7 +3344,7 @@
      "target": "quicklook-msstore"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/quicklook.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/quicklook.webp"
   },
   "winaero-tweaker": {
    "id": "winaero-tweaker",
@@ -3360,7 +3360,7 @@
      "target": "winaero-tweaker"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/winaero-tweaker.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/winaero-tweaker.webp"
   },
   "utools": {
    "id": "utools",
@@ -3376,7 +3376,7 @@
      "target": "utools"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/utools.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/utools.webp"
   },
   "autosizer": {
    "id": "autosizer",
@@ -3392,7 +3392,7 @@
      "target": "autosizer"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/autosizer.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/autosizer.webp"
   },
   "guide-xtu": {
    "id": "guide-xtu",
@@ -3408,7 +3408,7 @@
      "target": "guide-xtu-1"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/intel-xtu.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/intel-xtu.webp"
   },
   "guide-amd-ryzen-master": {
    "id": "guide-amd-ryzen-master",
@@ -3424,7 +3424,7 @@
      "target": "guide-amd-ryzen-master-1"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/amd-ryzen-master.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/amd-ryzen-master.webp"
   },
   "guide-ctr": {
    "id": "guide-ctr",
@@ -3454,7 +3454,7 @@
      "target": "guide-ctr-3"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/ctr.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/ctr.webp"
   },
   "guide-ryzen-controller": {
    "id": "guide-ryzen-controller",
@@ -3470,7 +3470,7 @@
      "target": "guide-ryzen-controller-1"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/ryzen-controller.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/ryzen-controller.webp"
   },
   "guide-cpu-burning": {
    "id": "guide-cpu-burning",
@@ -3486,7 +3486,7 @@
      "target": "guide-cpu-burning-1"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/p95.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/p95.webp"
   },
   "guide-mem-overclock": {
    "id": "guide-mem-overclock",
@@ -3509,7 +3509,7 @@
      "target": "guide-mem-overclock-2"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/tm5.webp"
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/tm5.webp"
   },
   "drv": {
    "id": "drv",
@@ -3623,7 +3623,7 @@
      "target": "drv-onda"
     }
    ],
-   "icon": "//s0.ldt.pc.wiki/image/icon-tool/drv.webp",
+   "icon": "//s1.ldt.pc.wiki/image/icon-tool/drv.webp",
    "link_layout": "tiles",
    "tile_icon_type": "tool"
   },

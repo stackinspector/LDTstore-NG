@@ -9,5 +9,6 @@
  "noscript": {
   "home": "这是 LDTstore 首页，需要 JavaScript 才能打开面板。",
   "tool": "这是标准版页面，需要 JavaScript 才能打开工具详情。也可以使用简洁版（plain.html），它不需要 JavaScript。"
- }
+ },
+ "image_root": "//s1.ldt.pc.wiki/image/"
 }

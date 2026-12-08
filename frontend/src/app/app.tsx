@@ -38,10 +38,8 @@ type Sheet =
 const TABS: Tab[] = ["tool", "link"];
 
 /** Coloured 128×128 icons live under a separate path from the white tile icons. */
-const toolIcon = (id: string) => `//s0.ldt.pc.wiki/image/icon-tool/${id}.webp`;
-
-function ToolPlate(props: { tool: Tool }) {
-  const src = props.tool.icon ?? toolIcon(props.tool.id);
+function ToolPlate(props: { tool: Tool; imageRoot: string }) {
+  const src = props.tool.icon ?? `${props.imageRoot}icon-tool/${props.tool.id}.webp`;
   return (
     <span class="tool-plate">
       <img src={src} alt="" loading="lazy" width={1} height={1} />
@@ -225,6 +223,7 @@ function SearchResults(props: {
   tools: Record<string, Tool>;
   expanded: string | null;
   onToggle: (id: string) => void;
+  imageRoot: string;
 }) {
   const needle = props.query.trim().toLowerCase();
   const seen = new Set<string>();
@@ -254,6 +253,7 @@ function SearchResults(props: {
                 tool={tool}
                 open={props.expanded === id}
                 onToggle={() => props.onToggle(id)}
+                imageRoot={props.imageRoot}
               />
             );
           })}
@@ -263,8 +263,8 @@ function SearchResults(props: {
   );
 }
 
-function ToolDetail(props: { tool: Tool }) {
-  const { tool } = props;
+function ToolDetail(props: { tool: Tool; imageRoot: string }) {
+  const { tool, imageRoot } = props;
   return (
     <div class="tool-detail">
       {tool.description_md ? <Markdown md={tool.description_md} interactive /> : null}
@@ -274,7 +274,7 @@ function ToolDetail(props: { tool: Tool }) {
             {tool.links.map((link) => (
               <a class="link-tile" href={link.href} target="_blank" rel="noopener">
                 <img
-                  src={`//s0.ldt.pc.wiki/image/${
+                  src={`${imageRoot}${
                     tool.tile_icon_type === "tool" ? "icon-tool" : "icon"
                   }/${link.target}.webp`}
                   alt=""
@@ -322,17 +322,19 @@ function ToolDetail(props: { tool: Tool }) {
   );
 }
 
-function ToolRow(props: { tool: Tool; open: boolean; onToggle: () => void }) {
-  const { tool, open, onToggle } = props;
+function ToolRow(props: { tool: Tool; open: boolean; onToggle: () => void; imageRoot: string }) {
+  const { tool, open, onToggle, imageRoot } = props;
   return (
     <li class={`tool-row${open ? " open" : ""}`}>
       <button class="tool-head" type="button" aria-expanded={open} onClick={onToggle}>
-        {tool.no_icon ? <span class="tool-plate empty" /> : <ToolPlate tool={tool} />}
+        {tool.no_icon
+          ? <span class="tool-plate empty" />
+          : <ToolPlate tool={tool} imageRoot={imageRoot} />}
         <span class="tool-name">{tool.title}</span>
         <span class="tool-id">{tool.id}</span>
         <Icon name="expand-right" class="chev" />
       </button>
-      {open ? <ToolDetail tool={tool} /> : null}
+      {open ? <ToolDetail tool={tool} imageRoot={imageRoot} /> : null}
     </li>
   );
 }
@@ -416,7 +418,7 @@ export function App(props: { content: AppRuntime; icp: Icp | null }) {
     <>
       <header class="topbar">
         <a class="brand" href="/">
-          <img src="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" alt="" />
+          <img src={`${content.page.image_root}shared/laodi-64px.png`} alt="" />
           <span>{content.page.brand}</span>
         </a>
         {content.kind === "tool"
@@ -561,6 +563,7 @@ export function App(props: { content: AppRuntime; icp: Icp | null }) {
                     tools={content.tools}
                     expanded={expanded}
                     onToggle={(id) => setExpanded(expanded === id ? null : id)}
+                    imageRoot={content.page.image_root}
                   />
                 )
                 : null}
@@ -590,6 +593,7 @@ export function App(props: { content: AppRuntime; icp: Icp | null }) {
                       tool={tool}
                       open={expanded === id}
                       onToggle={() => setExpanded(expanded === id ? null : id)}
+                      imageRoot={content.page.image_root}
                     />
                   );
                 })}

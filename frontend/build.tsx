@@ -141,7 +141,16 @@ export async function build(): Promise<Map<string, Bytes>> {
   files.set(
     "plain.html",
     encoder.encode(
-      doc(renderToString(<PlainPage content={content} page={pagePlain} css={plainCss} />)),
+      doc(
+        renderToString(
+          <PlainPage
+            content={content}
+            page={pagePlain}
+            css={plainCss}
+            imageRoot={buildConsts.image_root}
+          />,
+        ),
+      ),
     ),
   );
 
@@ -213,7 +222,12 @@ export async function build(): Promise<Map<string, Bytes>> {
       encoder.encode(
         doc(
           renderToString(
-            <ClassicPage page={pageClassic} icp={variant.icp} css={classicCss} />,
+            <ClassicPage
+              page={pageClassic}
+              icp={variant.icp}
+              css={classicCss}
+              imageRoot={buildConsts.image_root}
+            />,
           ),
         ),
       ),

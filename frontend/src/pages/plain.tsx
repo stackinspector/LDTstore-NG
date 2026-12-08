@@ -112,8 +112,10 @@ function Section(
   );
 }
 
-export function PlainPage(props: { content: Content; page: PagePlain; css: string }) {
-  const { content, page } = props;
+export function PlainPage(
+  props: { content: Content; page: PagePlain; css: string; imageRoot: string },
+) {
+  const { content, page, imageRoot } = props;
   const usedIds = new Set<string>(["toc"]);
 
   return (
@@ -123,9 +125,9 @@ export function PlainPage(props: { content: Content; page: PagePlain; css: strin
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="referrer" content="never" />
         <title>{page.title}</title>
-        <link rel="icon" type="image/png" href="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" />
-        <link rel="shortcut icon" href="//s0.ldt.pc.wiki/image/shared/laodi-64px.png" />
-        <link rel="apple-touch-icon" href="//s0.ldt.pc.wiki/image/shared/laodi-512px.png" />
+        <link rel="icon" type="image/png" href={`${imageRoot}shared/laodi-64px.png`} />
+        <link rel="shortcut icon" href={`${imageRoot}shared/laodi-64px.png`} />
+        <link rel="apple-touch-icon" href={`${imageRoot}shared/laodi-512px.png`} />
         <style dangerouslySetInnerHTML={{ __html: props.css }} />
       </head>
       <body>
