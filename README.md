@@ -15,7 +15,7 @@ builder/         编排（lightningcss / deno bundle / SSR）、确定性 tar、
 ```
 
 上一代实现在 `../ldtstore-homepage`（`stackinspector/ldtstore-homepage`），
-其生产产物已冻结在 `../ldtstore-homepage/snapshot/` 作为对照基线。
+新仓库不再针对旧站做逐项基线校验。
 
 ## 现状
 
@@ -49,13 +49,6 @@ deno task fmt
 
 构建与预览只走 `builder`；前端源文件（页面组件、`render.tsx`、样式）由它直接消费，
 旧的 Deno 构建和 mock 管线已经删除。
-
-对照旧版页面（内容不许丢）：
-
-```bash
-tar -xOf build/dist.tar plain.html > build/plain.html
-python3 frontend/tools/check-parity.py
-```
 
 ## 约定
 

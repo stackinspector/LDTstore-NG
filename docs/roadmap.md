@@ -4,8 +4,8 @@
 
 ## 已完成
 
-- [x] **M0 黄金快照**：旧站生产产物冻结在 `../ldtstore-homepage/snapshot/`，
-      带 `meta.json` / `SHA256SUMS` / `verify.py`（SRI 归一化后比对）。
+- [x] **M0 黄金快照**：旧站生产产物冻结在 `../ldtstore-homepage/snapshot/`
+      （历史记录；新仓库不再做逐项基线校验）。
 - [x] **前端骨架**：Deno + Preact 11，无 `node_modules`，`deno.lock` 锁定依赖。
 - [x] **plain 页还原**：预渲染、86 KiB 单文件、0 字节脚本、纯 CSS 三开关、打印样式。
       验收：与旧版对照 `links=310 / headings=185` 全等，正文文本仅多出"简洁版"三字。
@@ -50,8 +50,7 @@
       taroot 用 manifest 决定 `Cache-Control`（HTML `no-cache`，assets `immutable`）。
       验收：一条命令上线，失败自动回滚。
 
-- [ ] **R7 把校验接入 CI**：`check-parity`、`snapshot/verify.py`、`deno check`、`deno lint`、
-      `cargo test`、tar 幂等检查。
+- [ ] **R7 把校验接入 CI**：`deno check`、`deno lint`、`cargo test`、tar 幂等检查。
 
 ## 已定的决策
 
@@ -90,7 +89,7 @@
 | 移除 `columns` | 旧字段用于把长链接列表排成两列；显示内部名称后无法这样排版，已从 handlist 与 `model::Tool` 移除 |
 | 类型单一来源 | handlist 输入模型在 `processor/src/model.rs`（serde + schemars，校验时内存生成 schema），IR 在 `processor/src/ir.rs`（serde + ts-rs → `build/types.ts`）；TypeScript 类型与 JSON Schema 均不再手写，也不入库 |
 | IR 来源 | 唯一来源是 processor：builder 以库形式调用它，IR 只在内存；`build/ir/` 仅是 CLI 的调试输出 |
-| handlist 内容 | 数据文件里**不再有 HTML**，全部 Markdown；换行即换行（不走 CommonMark 软换行），空行分段。迁移脚本 `tools/html-to-md.py` |
+| handlist 内容 | 数据文件里**不再有 HTML**，全部 Markdown；换行即换行（不走 CommonMark 软换行），空行分段（迁移已完成，脚本已删除） |
 | 内部名称 | 统一由开关控制：工具行 id、分类行 id、**链接的 `[r2] xxx` 路由标签**、plain 页的链接标签 |
 | URL 组装 | IR 只带名字与两个根（`image_root` / `redirect_root`），链接、图标、路由 URL 由前端拼装；避免在数据里重复几百次前缀（`data/tool.json` 从 92 KB 降到约 77 KB） |
 | 链接样式 | 全站链接（工具链接、页脚、侧栏正文）统一旧版暖色 `#ffe5be`，hover 0.35s 渐暗（`opacity: .75`），不再用下划线 |
