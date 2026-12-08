@@ -1,0 +1,38 @@
+"ldt.pc.wiki":
+  page:
+    "index.html": home
+  static:
+    - error.html
+    - robots.txt
+"tool.pc.wiki":
+  page:
+    "index.html": tool
+    "plain.html": tool-plain
+  static:
+    - error.html
+    - robots.txt
+"lab.ldt.tools":
+  page:
+    "index.html": tool
+    "plain.html": tool-plain
+  static:
+    - error.html
+    - robots.txt
+"s0.ldt.pc.wiki":
+  code:
+    app: app
+"ldtstore.com.cn":
+  page:
+    "index.html": classic
+  static:
+    - error.html
+"ldtstore.com":
+  page:
+    "index.html": classic
+  static:
+    - error.html
+"ldtstore.net":
+  page:
+    "index.html": classic
+  static:
+    - error.html
