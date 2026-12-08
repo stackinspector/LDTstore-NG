@@ -8,7 +8,7 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 use ldtstore_data_processor::ir;
-use ldtstore_data_processor::model::{CodeKind, PageKind};
+use ldtstore_data_processor::model::{CodeKind, DataKind, PageKind};
 use ldtstore_data_processor::report::Problem;
 
 use crate::deno;
@@ -30,6 +30,8 @@ pub fn build(root: &Path, data: &Path) -> Result<Vec<tar::Entry>, String> {
     let css_href = format!("//{code_domain}/{code_stem}.css");
     let js_src = format!("//{code_domain}/{code_stem}.js");
 
+    let (data_domain, data_stem) = app_data_provider(&output.manifest)?;
+
     let tool_data = encode(&ir::AppRuntime::Tool(output.tool.clone()))?;
     let home_data = encode(&ir::AppRuntime::Home(output.home.clone()))?;
 
@@ -49,44 +51,51 @@ pub fn build(root: &Path, data: &Path) -> Result<Vec<tar::Entry>, String> {
             }
         }
 
+        for (stem, data) in &config.data {
+            match data {
+                DataKind::App => {
+                    entries.push(entry(
+                        &format!("{domain}/{stem}/home.json"),
+                        home_data.clone(),
+                    ));
+                    entries.push(entry(
+                        &format!("{domain}/{stem}/tool.json"),
+                        tool_data.clone(),
+                    ));
+                }
+            }
+        }
+
         for name in &config.static_files {
             let source = root.join("static").join(name);
             let bytes =
                 std::fs::read(&source).map_err(|error| format!("{}: {error}", source.display()))?;
-            entries.push(entry(&format!("{domain}/static/{name}"), bytes));
+            entries.push(entry(&format!("{domain}/{name}"), bytes));
         }
 
         let icp = icp_for(domain, &output.consts);
-        let mut needs_tool_data = false;
-        let mut needs_home_data = false;
 
         for (path, page) in &config.page {
             let out = format!("{domain}/{path}");
             match page {
-                PageKind::Home => {
-                    needs_home_data = true;
-                    jobs.push(ir::RenderJob::App {
-                        out,
-                        runtime: ir::AppRuntime::Home(output.home.clone()),
-                        icp: icp.clone(),
-                        css_href: css_href.clone(),
-                        js_src: js_src.clone(),
-                        data_src: "/data/home.json".to_owned(),
-                        noscript: output.consts.noscript.home.clone(),
-                    });
-                }
-                PageKind::Tool => {
-                    needs_tool_data = true;
-                    jobs.push(ir::RenderJob::App {
-                        out,
-                        runtime: ir::AppRuntime::Tool(output.tool.clone()),
-                        icp: icp.clone(),
-                        css_href: css_href.clone(),
-                        js_src: js_src.clone(),
-                        data_src: "/data/tool.json".to_owned(),
-                        noscript: output.consts.noscript.tool.clone(),
-                    });
-                }
+                PageKind::Home => jobs.push(ir::RenderJob::App {
+                    out,
+                    runtime: ir::AppRuntime::Home(output.home.clone()),
+                    icp: icp.clone(),
+                    css_href: css_href.clone(),
+                    js_src: js_src.clone(),
+                    data_src: format!("//{data_domain}/{data_stem}/home.json"),
+                    noscript: output.consts.noscript.home.clone(),
+                }),
+                PageKind::Tool => jobs.push(ir::RenderJob::App {
+                    out,
+                    runtime: ir::AppRuntime::Tool(output.tool.clone()),
+                    icp: icp.clone(),
+                    css_href: css_href.clone(),
+                    js_src: js_src.clone(),
+                    data_src: format!("//{data_domain}/{data_stem}/tool.json"),
+                    noscript: output.consts.noscript.tool.clone(),
+                }),
                 PageKind::ToolPlain => jobs.push(ir::RenderJob::Plain {
                     out,
                     content: output.tool.content.clone(),
@@ -102,20 +111,6 @@ pub fn build(root: &Path, data: &Path) -> Result<Vec<tar::Entry>, String> {
                     roots: output.consts.roots.clone(),
                 }),
             }
-        }
-
-        // The island fetches these root-relative, so each app domain owns a copy.
-        if needs_tool_data {
-            entries.push(entry(
-                &format!("{domain}/data/tool.json"),
-                tool_data.clone(),
-            ));
-        }
-        if needs_home_data {
-            entries.push(entry(
-                &format!("{domain}/data/home.json"),
-                home_data.clone(),
-            ));
         }
     }
 
@@ -150,6 +145,32 @@ fn app_code_provider(
         [] => Err("no domain provides `code: app`".to_owned()),
         _ => Err(format!(
             "`code: app` is provided by more than one domain: {}",
+            found
+                .iter()
+                .map(|(domain, _)| *domain)
+                .collect::<Vec<_>>()
+                .join(", ")
+        )),
+    }
+}
+
+/// Find the one domain that provides the `app` data payloads.
+fn app_data_provider(
+    manifest: &ldtstore_data_processor::model::BuildManifest,
+) -> Result<(&str, &str), String> {
+    let mut found: Vec<(&str, &str)> = Vec::new();
+    for (domain, config) in manifest {
+        for (stem, data) in &config.data {
+            if *data == DataKind::App {
+                found.push((domain.as_str(), stem.as_str()));
+            }
+        }
+    }
+    match found.as_slice() {
+        [(domain, stem)] => Ok((domain, stem)),
+        [] => Err("no domain provides `data: app`".to_owned()),
+        _ => Err(format!(
+            "`data: app` is provided by more than one domain: {}",
             found
                 .iter()
                 .map(|(domain, _)| *domain)

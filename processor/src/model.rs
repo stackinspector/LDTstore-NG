@@ -368,6 +368,9 @@ pub struct DomainBuild {
     /// URL path stem -> code bundle (`app` = `<stem>.css` + `<stem>.js`).
     #[serde(default)]
     pub code: IndexMap<String, CodeKind>,
+    /// Runtime payload bundles: `app` = `<stem>/home.json` + `<stem>/tool.json`.
+    #[serde(default)]
+    pub data: IndexMap<String, DataKind>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, JsonSchema)]
@@ -382,6 +385,12 @@ pub enum PageKind {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, JsonSchema)]
 #[serde(rename_all = "lowercase")]
 pub enum CodeKind {
+    App,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, JsonSchema)]
+#[serde(rename_all = "lowercase")]
+pub enum DataKind {
     App,
 }
 

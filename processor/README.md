@@ -108,7 +108,7 @@ handlist = { git = "https://github.com/Berylsoft/handlist", rev = "23d0b60" }
 | `legacy/classic.handlist` | `page.classic.json.nodes`（标题暂用默认值，classic 还没有 page 配置） |
 | `pages/tool-plain.handlist` | `page.plain.json` |
 | `public/consts.handlist`（`icpreg` / `noscript`） | `consts.json`（构建期常量，不发给浏览器） |
-| `public/build.handlist` | tar 的域名目录布局（页面 / static / code），交给 builder，不产生 IR 文件 |
+| `public/build.handlist` | tar 的域名目录布局（`page` / `static` / `code` / `data`），交给 builder，不产生 IR 文件 |
 
 ## 与旧 codegen 的逻辑对照
 

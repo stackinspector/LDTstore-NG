@@ -129,10 +129,11 @@ fn check_manifest(
     source: &Source,
     manifest: &crate::model::BuildManifest,
 ) {
-    use crate::model::{CodeKind, PageKind};
+    use crate::model::{CodeKind, DataKind, PageKind};
 
     let mut app_pages = 0usize;
     let mut code_app_domains: Vec<&str> = Vec::new();
+    let mut data_app_domains: Vec<&str> = Vec::new();
 
     for (domain, config) in manifest {
         let base = format!("/{}", escape_pointer(domain));
@@ -151,6 +152,12 @@ fn check_manifest(
                 problems.push(source.at(&pointer, "code path must be a relative path"));
             }
         }
+        for stem in config.data.keys() {
+            let pointer = format!("{base}/data/{}", escape_pointer(stem));
+            if stem.is_empty() || stem.starts_with('/') || stem.contains("..") {
+                problems.push(source.at(&pointer, "data path must be a relative path"));
+            }
+        }
         for name in &config.static_files {
             let pointer = format!("{base}/static");
             if name.is_empty() || name.starts_with('/') || name.contains("..") {
@@ -163,6 +170,9 @@ fn check_manifest(
         if config.code.values().any(|kind| *kind == CodeKind::App) {
             code_app_domains.push(domain);
         }
+        if config.data.values().any(|kind| *kind == DataKind::App) {
+            data_app_domains.push(domain);
+        }
     }
 
     if app_pages > 0 && code_app_domains.is_empty() {
@@ -173,6 +183,18 @@ fn check_manifest(
             format!(
                 "`code: app` is provided by more than one domain: {}",
                 code_app_domains.join(", ")
+            ),
+        ));
+    }
+
+    if app_pages > 0 && data_app_domains.is_empty() {
+        problems.push(source.at("", "no domain provides `data: app`"));
+    } else if data_app_domains.len() > 1 {
+        problems.push(source.at(
+            "",
+            format!(
+                "`data: app` is provided by more than one domain: {}",
+                data_app_domains.join(", ")
             ),
         ));
     }

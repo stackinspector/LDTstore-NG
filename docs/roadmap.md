@@ -109,7 +109,7 @@
 | 页脚 | 版权（@CarrotGeball / Berylsoft）+ 关于本站 / 站点说明 + ICP（按 hostname 运行时填充，同旧 `icpreg.ts`） |
 | 首页按钮 | 顶栏右上角，旧 `icon-home` 图形，新标签页打开 `//ldt.pc.wiki/` |
 | 构建 | 正式流程在 `builder/`：processor 作为库、lightningcss 压缩 CSS、`deno bundle` + `render.tsx` 生成页面、确定性 tar。旧的 Deno 构建与 mock 管线已删除；favicon 使用 CDN 的 64/512 png |
-| tar 布局 | `data/public/build.handlist` 定义每个域名的一级目录：`page`（页面类型）/ `static`（复制的静态文件）/ `code`（css+js 组合）；生产由 taroot 按域名路由，预览走 `/{域名}/...` 并改写链接 |
+| tar 布局 | `data/public/build.handlist` 定义每个域名的一级目录：`page`（页面类型）/ `static`（复制到域名根目录的静态文件）/ `code`（css+js 组合）/ `data`（`/app/*.json` 运行时载荷，放在资产域名）；生产由 taroot 按域名路由，预览走 `/{域名}/...` 并改写链接 |
 | 预览 | `builder` 的 `serve` binary：构建一次后把 tar 读进内存，轮询数据/前端源文件，用 `builder --stdout` 子进程重建；`/` 是 tar 内 HTML 的索引 |
 | plain 页降级 | 三个开关的 `<input>` 与 `<label>` 成对出现在 `<body>` 开头，去掉 CSS 仍是可读文档 |
 | 内部名称 | 图形页默认隐藏，设置菜单里开启（`html[data-internal]`）；plain 页保留开关且默认显示（供手工拼链接） |

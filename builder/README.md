@@ -61,17 +61,19 @@ taroot 读取并按域名路由。
 "s0.ldt.pc.wiki":
   code:            # 代码组合：app -> /app.css + /app.js
     app: app
+  data:            # 运行时载荷：app -> /app/home.json + /app/tool.json
+    app: app
 ```
 
 | 路径 | 来源 |
 |---|---|
 | `<domain>/<page path>` | `page` 映射：`home` / `tool` / `tool-plain` / `classic`，由 SSR 生成 |
-| `<domain>/static/<name>` | `static` 列表，从 `<repo>/static/` 复制 |
+| `<domain>/<name>` | `static` 列表，从 `<repo>/static/` 复制到域名**根目录** |
 | `<domain>/<stem>.css` / `.js` | `code` 映射；目前只有 `app`，内容来自 lightningcss 与 `deno bundle` |
-| `<domain>/data/{tool,home}.json` | 该域名的 app 页面在运行时 fetch 的载荷（根相对路径） |
+| `<domain>/<stem>/{home,tool}.json` | `data` 映射；app 页面运行时 fetch 的载荷 |
 
-app 页面通过 `//<code 域名>/<stem>.css|js` 引用代码（当前是 `//s0.ldt.pc.wiki/app.*`）；
-`data-src` 是域名内的根相对路径。icpreg 用 `consts.handlist` 的域名表做**后缀匹配**
+app 页面通过 `//<code 域名>/<stem>.css|js` 引用代码，通过
+`//<data 域名>/<stem>/{home,tool}.json` 引用数据（当前都是 `//s0.ldt.pc.wiki/app/…`）。icpreg 用 `consts.handlist` 的域名表做**后缀匹配**
 （沿用旧站 `icpreg.ts` 的规则），匹配不到就不输出备案号。
 
 确定性：条目按路径排序，mode 0644、uid/gid 0；mtime 统一取**当前 HEAD 的提交时间**
