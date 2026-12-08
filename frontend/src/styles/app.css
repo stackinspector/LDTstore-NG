@@ -314,7 +314,7 @@ a {
 /* all apps */
 
 .view {
-  max-width: 1160px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 26px 20px 96px;
 }
@@ -347,6 +347,14 @@ a {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 24px 32px;
+}
+
+/* the category view goes to four columns from 1000px on; narrower windows keep
+   the auto-fill count (three, two or one) */
+@media (min-width: 1000px) {
+  .all {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .all-group h3 {
