@@ -619,7 +619,10 @@ a {
 
 .link-icon {
   flex: none;
-  margin-right: 0.45em;
+  /* an SVG has no text baseline: with `align-items: baseline` its bottom edge
+     sat on the baseline, which left the glyph ~1.7px above the text's optical
+     centre. Centre it in the line instead; the labels keep their baseline. */
+  align-self: center;
   font-size: 0.95em;
 }
 
