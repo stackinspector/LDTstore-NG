@@ -229,7 +229,8 @@ fn check(data: &Path) -> Result<(), String> {
             "plain" => validate_group::<model::PlainPage>(&paths, &mut files, &mut errors)?,
             "consts" => validate_group::<model::Consts>(&paths, &mut files, &mut errors)?,
             "footer" => validate_group::<Vec<model::FooterItem>>(&paths, &mut files, &mut errors)?,
-            _ => validate_group::<model::PageConfig>(&paths, &mut files, &mut errors)?,
+            "pages" => validate_group::<model::PageConfig>(&paths, &mut files, &mut errors)?,
+            _ => unreachable!(),
         }
     }
 

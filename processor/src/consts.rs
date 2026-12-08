@@ -56,6 +56,6 @@ pub fn router_url(action: &str, name: &str) -> String {
     format!("{}{name}/", route_base(action))
 }
 
-pub fn link_label(kind: LinkTitleType) -> String {
-    get().link_titles.get(kind).to_string()
+pub fn link_label(kind: LinkTitleType) -> &'static str {
+    get().link_titles.get(kind)
 }
