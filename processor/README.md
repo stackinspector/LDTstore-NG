@@ -108,6 +108,14 @@ handlist = { git = "https://github.com/Berylsoft/handlist", rev = "23d0b60" }
   （`[r2] target`），两列排不下，前端也没有移植该样式，因此字段从 handlist 与
   `model::Tool` 中一并删除（`Cargo.lock`/schema 随之更新）。
 
+## Rust 约定
+
+- `&str` / `Cow<str>` 转 `String` 一律用 `to_owned()`；`to_string()` 只用于非字符串类型
+  （错误、数字等）。`&&str` 用 `.copied()` / `.as_str()` / `(*s).to_owned()` 消掉。
+- 能借用就不克隆：中间结果返回 `&str`（如 `website_label`、`template_tiles`、
+  `shared::link_label`），只在写入 IR 结构体时才 `to_owned()`；参数尽量用 `&[T]`
+  而不是 `&Vec<T>`。
+
 ## 页面配置
 
 `data/pages/*.handlist` 的形状：

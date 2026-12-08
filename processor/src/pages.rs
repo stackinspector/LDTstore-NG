@@ -11,8 +11,8 @@ use crate::model::{FooterAction, FooterItem, LinkTitle, PageConfig};
 // ---------------------------------------------------------------------------
 
 struct Group<'a> {
-    id: String,
-    title: String,
+    id: &'a str,
+    title: &'a str,
     single: bool,
     hidden: bool,
     no_icon: bool,
@@ -25,13 +25,13 @@ fn groups(groups: &[crate::model::ToolGroup]) -> Vec<Group<'_>> {
         .iter()
         .map(|group| {
             let first = group.list.first();
-            let id = match &group.name {
-                Some(name) => name.clone(),
-                None => first.expect("unnamed group has a tool").name.clone(),
+            let id = match group.name.as_deref() {
+                Some(name) => name,
+                None => first.expect("unnamed group has a tool").name.as_str(),
             };
-            let title = match &group.title {
-                Some(title) => title.clone(),
-                None => first.expect("unnamed group has a tool").title.clone(),
+            let title = match group.title.as_deref() {
+                Some(title) => title,
+                None => first.expect("unnamed group has a tool").title.as_str(),
             };
             Group {
                 hidden: id == "non-index",
@@ -53,10 +53,6 @@ pub fn content(
     public_sides: &[crate::model::Side],
 ) -> Result<ir::Content, String> {
     let groups = groups(tools);
-    let all_tools: Vec<&crate::model::Tool> = groups
-        .iter()
-        .flat_map(|g| g.tools.iter().copied())
-        .collect();
 
     let mut cross: IndexMap<&str, Vec<String>> = IndexMap::new();
     let mut cross_top: IndexMap<&str, Vec<String>> = IndexMap::new();
@@ -73,11 +69,11 @@ pub fn content(
                 // the plain page bolded the target group's cross notice title
                 let rendered = match groups
                     .iter()
-                    .find(|g| g.id == *target)
+                    .find(|g| g.id == target)
                     .and_then(|g| g.cross_notice)
                 {
                     Some(title) => format!("**{title}**\n{text}"),
-                    None => text.clone(),
+                    None => text.to_owned(),
                 };
                 cross_notes
                     .entry(target)
@@ -96,23 +92,13 @@ pub fn content(
             key,
             ir::ToolList {
                 kind: ir::ListKind::Group,
-                title: group.title.clone(),
+                title: group.title.to_owned(),
                 single: Some(group.single),
                 hidden: Some(group.hidden),
                 ids: group.tools.iter().map(|t| t.name.clone()).collect(),
-                cross: Some(cross.get(group.id.as_str()).cloned().unwrap_or_default()),
-                cross_top: Some(
-                    cross_top
-                        .get(group.id.as_str())
-                        .cloned()
-                        .unwrap_or_default(),
-                ),
-                cross_notes: Some(
-                    cross_notes
-                        .get(group.id.as_str())
-                        .cloned()
-                        .unwrap_or_default(),
-                ),
+                cross: Some(cross.get(group.id).cloned().unwrap_or_default()),
+                cross_top: Some(cross_top.get(group.id).cloned().unwrap_or_default()),
+                cross_notes: Some(cross_notes.get(group.id).cloned().unwrap_or_default()),
             },
         );
     }
@@ -130,7 +116,7 @@ pub fn content(
         }
     }
     let mut categories: Vec<(String, String, Vec<String>)> = Vec::new();
-    for tool in &all_tools {
+    for tool in groups.iter().flat_map(|group| group.tools.iter().copied()) {
         for category_name in tool.category.iter().flatten() {
             match categories
                 .iter_mut()
@@ -183,7 +169,7 @@ pub fn content(
                         None
                     } else {
                         Some(shared::tool_icon_url(
-                            tool.icon.as_deref().unwrap_or(&tool.name),
+                            tool.icon.as_deref().unwrap_or(tool.name.as_str()),
                         ))
                     },
                     no_icon: no_icon.then_some(true),
@@ -196,11 +182,7 @@ pub fn content(
                 },
             );
             search.push(ir::SearchEntry {
-                text: format!(
-                    "{}{}",
-                    tool.title,
-                    tool.keywords.clone().unwrap_or_default()
-                ),
+                text: format!("{}{}", tool.title, tool.keywords.as_deref().unwrap_or("")),
                 tool: tool.name.clone(),
             });
         }
@@ -253,15 +235,10 @@ fn website_label(title: &LinkTitle) -> &str {
 }
 
 fn tool_links(tool: &crate::model::Tool) -> Vec<ir::Link> {
-    let name = &tool.name;
+    let name = tool.name.as_str();
     let mut links = Vec::new();
     if let Some(website) = &tool.website {
-        links.push(link(
-            "r2",
-            name,
-            website_label(website),
-            ir::LinkIcon::Link,
-        ));
+        links.push(link("r2", name, website_label(website), ir::LinkIcon::Link));
     }
     for (key, title) in tool.websites.iter().flatten() {
         links.push(link(
@@ -305,7 +282,7 @@ fn tool_links(tool: &crate::model::Tool) -> Vec<ir::Link> {
             links.push(link(
                 route,
                 &format!("{name}-{id}"),
-                title.as_deref().unwrap_or(""),
+                title.unwrap_or(""),
                 icon,
             ));
         }
@@ -314,12 +291,12 @@ fn tool_links(tool: &crate::model::Tool) -> Vec<ir::Link> {
 }
 
 /// A tile matrix lists ids (no captions) or id → caption pairs.
-fn template_tiles(tiles: &crate::model::TemplateTiles) -> Vec<(String, Option<String>)> {
+fn template_tiles(tiles: &crate::model::TemplateTiles) -> Vec<(&str, Option<&str>)> {
     match tiles {
-        crate::model::TemplateTiles::Ids(ids) => ids.iter().map(|id| (id.clone(), None)).collect(),
+        crate::model::TemplateTiles::Ids(ids) => ids.iter().map(|id| (id.as_str(), None)).collect(),
         crate::model::TemplateTiles::Captions(map) => map
             .iter()
-            .map(|(id, title)| (id.clone(), Some(title.clone())))
+            .map(|(id, title)| (id.as_str(), Some(title.as_str())))
             .collect(),
     }
 }
@@ -375,13 +352,13 @@ fn tile_action(tile: &crate::model::Tile) -> (Option<String>, ir::TileAction) {
 }
 
 fn board_tile(tile: &crate::model::Tile) -> ir::Tile {
-    let title = tile.title.clone().unwrap_or_default();
-    let name = tile.name.clone().unwrap_or_else(|| title.clone());
+    let title = tile.title.as_deref().unwrap_or_default();
+    let name = tile.name.as_deref().unwrap_or(title);
     let (href, action) = tile_action(tile);
     ir::Tile {
-        id: title.clone(),
-        title,
-        icon: Some(shared::icon_url(tile.icon.as_deref().unwrap_or(&name))),
+        id: title.to_owned(),
+        title: title.to_owned(),
+        icon: Some(shared::icon_url(tile.icon.as_deref().unwrap_or(name))),
         size: tile.tile,
         href,
         action,
@@ -399,12 +376,12 @@ fn board(groups: &[crate::model::TileGroup]) -> Vec<ir::BoardGroup> {
 }
 
 fn category_item(item: &crate::model::CategoryItem) -> ir::TileLike {
-    let title = item.title.clone();
-    let name = item.name.clone().unwrap_or_else(|| title.clone());
-    let (href, action) = action_of(item.action, &name, None, item.subdomain.as_deref());
+    let title = item.title.as_str();
+    let name = item.name.as_deref().unwrap_or(title);
+    let (href, action) = action_of(item.action, name, None, item.subdomain.as_deref());
     ir::TileLike {
-        title,
-        icon: Some(shared::icon_url(item.icon.as_deref().unwrap_or(&name))),
+        title: title.to_owned(),
+        icon: Some(shared::icon_url(item.icon.as_deref().unwrap_or(name))),
         href,
         action,
     }
@@ -440,16 +417,16 @@ fn side_ir(side: &crate::model::Side) -> ir::Side {
     if let Some(block) = &side.templated_tiles {
         let template = &block.template;
         for (id, title) in template_tiles(&block.tiles) {
-            let title = title.unwrap_or_default();
-            let (href, action) = action_of(template.action, &id, None, None);
+            let title = title.unwrap_or("");
+            let (href, action) = action_of(template.action, id, None, None);
             tiles.push(ir::SideTile {
                 id: if title.is_empty() {
-                    id.clone()
+                    id.to_owned()
                 } else {
-                    title.clone()
+                    title.to_owned()
                 },
-                title,
-                icon: Some(shared::icon_url(template.icon.as_deref().unwrap_or(&id))),
+                title: title.to_owned(),
+                icon: Some(shared::icon_url(template.icon.as_deref().unwrap_or(id))),
                 size: template.tile,
                 href,
                 action,
@@ -464,7 +441,7 @@ fn side_ir(side: &crate::model::Side) -> ir::Side {
 }
 
 fn side_tile(tile: &crate::model::SideTile) -> ir::SideTile {
-    let title = tile.title.clone().unwrap_or_default();
+    let title = tile.title.as_deref().unwrap_or_default();
     let name = tile.name.as_deref().unwrap_or_default();
     let (href, action) = action_of(
         tile.action,
@@ -476,9 +453,9 @@ fn side_tile(tile: &crate::model::SideTile) -> ir::SideTile {
         id: if title.is_empty() {
             name.to_owned()
         } else {
-            title.clone()
+            title.to_owned()
         },
-        title,
+        title: title.to_owned(),
         icon: Some(shared::icon_url(tile.icon.as_deref().unwrap_or(name))),
         size: tile.tile,
         href,
@@ -490,8 +467,8 @@ fn side_tile(tile: &crate::model::SideTile) -> ir::SideTile {
 // pages
 // ---------------------------------------------------------------------------
 
-fn footer(shared: &[FooterItem], page: Option<&Vec<FooterItem>>) -> ir::Footer {
-    let links = shared
+fn footer(common: &[FooterItem], page: Option<&[FooterItem]>) -> ir::Footer {
+    let links = common
         .iter()
         .chain(page.into_iter().flatten())
         .map(|item| ir::FooterLink {
@@ -519,7 +496,7 @@ pub fn tool_page(
         },
         board: board(major),
         views: views(category),
-        footer: footer(shared_footer, config.footer.as_ref()),
+        footer: footer(shared_footer, config.footer.as_deref()),
     })
 }
 
@@ -541,7 +518,7 @@ pub fn home_page(
         },
         board: board(major),
         sides: side_map,
-        footer: footer(shared_footer, config.footer.as_ref()),
+        footer: footer(shared_footer, config.footer.as_deref()),
     })
 }
 
