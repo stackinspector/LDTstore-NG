@@ -1,11 +1,6 @@
 copyright: © 老弟一号工作室 × [Berylsoft](//r.ldt.pc.wiki/r/poweredby-1)
 image_root: //s1.ldt.pc.wiki/image/
-routes:
-  icon: //s1.ldt.pc.wiki/image/icon/
-  tool_icon: //s1.ldt.pc.wiki/image/icon-tool/
-  r: //r.ldt.pc.wiki/r/
-  r2: //r.ldt.pc.wiki/r2/
-  mirror: //r.ldt.pc.wiki/mirror/
+redirect_root: //r.ldt.pc.wiki/
 link_titles:
   official: 官方网站
   link: 首发链接
