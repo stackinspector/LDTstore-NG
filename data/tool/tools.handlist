@@ -743,7 +743,7 @@
       downloads:
         x64: x64
         x86: x86
-        ARM64: arm64
+        arm64: ARM64
       description: |
         绝大多数现代软件只需要最新的VC 2015+运行库，因此可能不需要补齐所有版本的VC运行库。以上链接使用微软提供的直链下载最新版。
     - name: vcrtpack

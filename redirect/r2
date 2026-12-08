@@ -1,12 +1,12 @@
 tbtool www.tbtool.cn
 kbtool http://www.kbtool.cn
-kbtool-d-od http://wp.smxdiy.top/%E5%8D%A1%E7%A1%AC%E5%B7%A5%E5%85%B7%E7%AE%B1(%E5%AF%86%E7%A0%81%EF%BC%9A1234)/kaying_tools_V2.97_setup.zip
+# kbtool-d-od http://wp.smxdiy.top/%E5%8D%A1%E7%A1%AC%E5%B7%A5%E5%85%B7%E7%AE%B1(%E5%AF%86%E7%A0%81%EF%BC%9A1234)/kaying_tools_V2.97_setup.zip
 dismxx www.chuyu.me
 dismxx-ghr github.com/Chuyu-Team/Dism-Multi-language/releases/
 techpowerup www.techpowerup.com/download/
 geeks3d www.geeks3d.com/dlz/
 guru3d www.guru3d.com/files/index.html
-nirsoft www.nirsoft.net
+# nirsoft www.nirsoft.net
 
 itellyou-old msdn.itellyou.cn
 itellyou-next next.itellyou.cn
@@ -60,7 +60,7 @@ hwinfo www.hwinfo.com
 logviewer www.hwinfo.com/forum/threads/logviewer-for-hwinfo-is-available.802/
 speccy www.ccleaner.com/speccy
 geekbench www.geekbench.com
-sisoft www.sisoftware.co.uk
+# sisoft www.sisoftware.co.uk
 hwmon www.cpuid.com/softwares/hwmonitor.html
 coretemp www.alcpu.com/CoreTemp/
 traffic-monitor github.com/zhongyang219/TrafficMonitor/
@@ -78,10 +78,10 @@ vray www.chaos.com/cn/vray/benchmark
 amd-ryzen-master www.amd.com/zh-hans/technologies/ryzen-master
 throttle-stop www.techpowerup.com/download/techpowerup-throttlestop/
 ryzen-controller ryzencontroller.com
-ryzen-controller-gl gitlab.com/ryzen-controller-team/ryzen-controller
+# ryzen-controller-gl gitlab.com/ryzen-controller-team/ryzen-controller
 ctr www.guru3d.com/files-details/clocktuner-for-ryzen-download.html
 hydra www.patreon.com/1usmus
-setfsb www.majorgeeks.com/files/details/setfsb.html
+# setfsb www.majorgeeks.com/files/details/setfsb.html
 
 memtest www.memtest.org
 rmtp nga.178.com/read.php?tid=20355919
@@ -96,7 +96,7 @@ gpucaps ozone3d.net/gpu_caps_viewer/
 easymats www.bilibili.com/read/cv9422803
 ddu www.wagnardsoft.com
 msi-afterburner www.msi.com/Landing/afterburner
-msi-afterburner-guru3d www.guru3d.com/download/msi-afterburner-beta-download/
+# msi-afterburner-guru3d www.guru3d.com/download/msi-afterburner-beta-download/
 nvidia-inspector www.techpowerup.com/download/nvidia-inspector/
 nvidia-inspector-profile github.com/Orbmu2k/nvidiaProfileInspector/
 vgabios www.techpowerup.com/vgabios/
@@ -128,9 +128,9 @@ ventoy www.ventoy.net
 wmct-10 www.microsoft.com/zh-cn/software-download/windows10
 wmct-11 www.microsoft.com/zh-cn/software-download/windows11
 cmwtat cmwtat.cloudmoe.com
-vcrt-latest-x64 aka.ms/vs/17/release/vc_redist.x64.exe
-vcrt-latest-x86 aka.ms/vs/17/release/vc_redist.x86.exe
-vcrt-latest-arm64 aka.ms/vs/17/release/vc_redist.arm64.exe
+vcrt-latest-d-x64 aka.ms/vs/17/release/vc_redist.x64.exe
+vcrt-latest-d-x86 aka.ms/vs/17/release/vc_redist.x86.exe
+vcrt-latest-d-arm64 aka.ms/vs/17/release/vc_redist.arm64.exe
 vcrtpack www.techpowerup.com/download/visual-c-redistributable-runtime-package-all-in-one/
 vcrtpack-ya www.mefcl.com/yxk-dreamcast.html
 dx-repair blog.csdn.net/vbcom/article/details/6962388
@@ -143,7 +143,7 @@ firpe www.firpe.cn
 hotpe www.hotpe.top
 uui www.pendrivelinux.com/universal-usb-installer-easy-as-1-2-3/
 wtga bbs.luobotou.org/thread-761-1-1.html
-wtga-gh github.com/nkc3g4/wtg-assistant
+# wtga-gh github.com/nkc3g4/wtg-assistant
 
 p95 www.mersenne.org/download/
 furmark www.geeks3d.com/furmark/
@@ -160,7 +160,7 @@ passmark-keytest www.passmark.com/products/keytest/index.php
 chipgenius www.mydigit.cn/forum.php?mod=viewthread&tid=263544
 geekuninstaller geekuninstaller.com
 windbg docs.microsoft.com/zh-cn/windows-hardware/drivers/debugger/debugger-download-tools
-windbg-msstore apps.microsoft.com/detail/9pgjgd53tn86
+# windbg-msstore apps.microsoft.com/detail/9pgjgd53tn86
 everything www.voidtools.com/zh-cn/
 windirstat windirstat.net
 wiztree www.diskanalyzer.com
@@ -185,20 +185,20 @@ powertoys docs.microsoft.com/zh-cn/windows/powertoys/
 autoruns docs.microsoft.com/en-us/sysinternals/downloads/autoruns
 eartrumpet eartrumpet.app
 eartrumpet-msstore apps.microsoft.com/detail/9nblggh516xp
-snipaste zh.snipaste.com
-snipaste-msstore apps.microsoft.com/detail/9p1wxpkb68kx
-ditto ditto-cp.sourceforge.io
-ditto-msstore apps.microsoft.com/detail/9nblggh3zbjq
+# snipaste zh.snipaste.com
+# snipaste-msstore apps.microsoft.com/detail/9p1wxpkb68kx
+# ditto ditto-cp.sourceforge.io
+# ditto-msstore apps.microsoft.com/detail/9nblggh3zbjq
 utools www.u.tools
 winaero-tweaker winaerotweaker.com
 quicklook-msstore apps.microsoft.com/detail/9nv4bs3l1h4s
-revo-uninst www.revouninstaller.com
-uninstall-tool crystalidea.com/uninstall-tool
-landrop landrop.app
-duplicatecleaner www.duplicatecleaner.com
+# revo-uninst www.revouninstaller.com
+# uninstall-tool crystalidea.com/uninstall-tool
+# landrop landrop.app
+# duplicatecleaner www.duplicatecleaner.com
 autosizer http://www.southbaypc.com/AutoSizer/
-uninst-adobe-cc helpx.adobe.com/cn/creative-cloud/help/uninstall-creative-cloud-desktop-app.html
-lenovo-winupdate iknow.lenovo.com.cn/detail/dc_178562.html
+# uninst-adobe-cc helpx.adobe.com/cn/creative-cloud/help/uninstall-creative-cloud-desktop-app.html
+# lenovo-winupdate iknow.lenovo.com.cn/detail/dc_178562.html
 fancontrol github.com/Rem0o/FanControl.Releases
 
 ventoy-bfsu mirrors.bfsu.edu.cn/github-release/ventoy/Ventoy/LatestRelease/
