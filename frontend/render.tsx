@@ -58,4 +58,4 @@ for (const job of input.jobs) {
   }
 }
 
-console.log(JSON.stringify(out));
+Deno.stdout.write(new TextEncoder().encode(JSON.stringify(out)))
