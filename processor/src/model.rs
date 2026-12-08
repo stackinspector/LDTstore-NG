@@ -147,17 +147,15 @@ pub enum LinkTitleType {
 
 // integer enum: the schema has to say 1-4, not the derived string form
 impl JsonSchema for LinkTitleType {
-    fn schema_name() -> String {
-        "LinkTitleType".to_owned()
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "LinkTitleType".into()
     }
 
-    fn json_schema(_: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
-        schemars::schema::SchemaObject {
-            instance_type: Some(schemars::schema::InstanceType::Integer.into()),
-            enum_values: Some(vec![1.into(), 2.into(), 3.into(), 4.into()]),
-            ..Default::default()
-        }
-        .into()
+    fn json_schema(_: &mut schemars::SchemaGenerator) -> schemars::Schema {
+        schemars::json_schema!({
+            "type": "integer",
+            "enum": [1, 2, 3, 4]
+        })
     }
 }
 

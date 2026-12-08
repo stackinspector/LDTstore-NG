@@ -9,8 +9,8 @@ description = "Turn the authored handlist data into the content IR the frontend 
 handlist = { git = "https://github.com/Berylsoft/handlist", rev = "23d0b60", features = ["schema"] }
 argh = "0.1"
 indexmap = { version = "2", features = ["serde"] }
-schemars = { version = "0.8", features = ["indexmap2"] }
+schemars = { version = "1.2", features = ["indexmap2"] }
 serde = { version = "1", features = ["derive"] }
 serde_repr = "0.1"
 serde_json = "1"
-ts-rs = { version = "10", features = ["no-serde-warnings"] }
+ts-rs = { version = "12", features = ["no-serde-warnings"] }
