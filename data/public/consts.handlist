@@ -1,7 +1,8 @@
 copyright: © 老弟一号工作室 × [Berylsoft](//r.ldt.pc.wiki/r/poweredby-1)
+image_root: //s1.ldt.pc.wiki/image/
 routes:
-  icon: //s0.ldt.pc.wiki/image/icon/
-  tool_icon: //s0.ldt.pc.wiki/image/icon-tool/
+  icon: //s1.ldt.pc.wiki/image/icon/
+  tool_icon: //s1.ldt.pc.wiki/image/icon-tool/
   r: //r.ldt.pc.wiki/r/
   r2: //r.ldt.pc.wiki/r2/
   mirror: //r.ldt.pc.wiki/mirror/
