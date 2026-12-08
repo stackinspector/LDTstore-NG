@@ -21,6 +21,8 @@
 "s0.ldt.pc.wiki":
   code:
     app: app
+  data:
+    app: app
 "ldtstore.com.cn":
   page:
     "index.html": classic
