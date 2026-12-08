@@ -3,10 +3,10 @@
   "tasks": {
     "build": "deno check src build.tsx && deno run --allow-read --allow-write --allow-env --allow-run build.tsx",
     "dev": "deno run --allow-read --allow-write --allow-env --allow-run --allow-net --watch=src,mock,build.tsx,dev.tsx dev.tsx",
-    "check": "deno check src build.tsx dev.tsx",
-    "lint": "deno lint src build.tsx dev.tsx",
-    "fmt": "deno fmt src build.tsx dev.tsx",
-    "fmt:check": "deno fmt --check src build.tsx dev.tsx",
+    "check": "deno check src build.tsx dev.tsx render.tsx",
+    "lint": "deno lint src build.tsx dev.tsx render.tsx",
+    "fmt": "deno fmt src build.tsx dev.tsx render.tsx",
+    "fmt:check": "deno fmt --check src build.tsx dev.tsx render.tsx",
     "mock": "python3 tools/extract-plain-mock.py && python3 tools/extract-tool-mock.py && python3 tools/extract-home-mock.py && python3 tools/extract-classic-mock.py && python3 tools/shape.py",
     "types": "cd ../processor && cargo test"
   },

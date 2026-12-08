@@ -29,19 +29,21 @@
       落点：替换 `frontend/src/components/RichText.tsx`，并把 `data/` 里手写 HTML 清掉。
       （**这是之前约好的提醒项。**）
 
-- [ ] **R2 handlist 依赖锁定**：按 commit 锁死（`git = ..., rev = ...`）。
+- [x] **R2 handlist 依赖锁定**：按 commit 锁死（`git = ..., rev = ...`）。
       需要确认：构建机/CI 能否直接访问该 remote（旧仓库曾有 GitHub → Forgejo 的
       `insteadOf` rewrite，新仓库要避开这类环境依赖）。
 
-- [ ] **R3 data-processor**：Rust，handlist → 校验 → 归一化 IR（含 `ts-rs` 导出 TS 类型）。
+- [x] **R3 data-processor**：Rust，handlist → 校验 → 归一化 IR（含 `ts-rs` 导出 TS 类型）。
       验收：把一个类型写错/引用不存在的名字，能拿到带行列与"你是不是想写 X"的诊断；
       IR 与生成类型（`build/types.ts`）的差异由编译器而非人眼发现。
 
 - [ ] **R4 图形页前端**：首页 / LDTools 主屏 / 分类 / 搜索，岛屿化水合。
       验收：禁用 JS 仍能看到全部内容；首屏 HTML 不再内联 153 张卡片（改为按需）。
 
-- [ ] **R5 builder**：编排前端构建、按内容哈希命名、确定性 tar（排序 + 固定 mtime/mode/uid）。
-      验收：连续两次构建得到**相同 tar 哈希**。
+- [x] **R5 builder**：`builder/` 以库形式调用 processor，lightningcss 压缩 CSS，
+      `deno bundle` + `frontend/render.tsx`（renderToString）生成页面与 JS，全部在内存，
+      最后写出确定性 tar（排序 + 固定 mtime/mode/uid）。验收：连续两次构建哈希相同。
+      `serve` binary：轮询源文件，子进程重建，从内存 tar 提供 HTTP。
 
 - [ ] **R6 部署与 CI**：`deploy` 子命令 + 发布后自检（HTTP 200 / 内容摘要 / robots）；
       taroot 用 manifest 决定 `Cache-Control`（HTML `no-cache`，assets `immutable`）。
@@ -105,8 +107,8 @@
 | 侧栏文本 | `data/tool/sides.handlist`（说明）与 `data/public/sides.handlist`（关于本站）渲染为侧栏 |
 | 页脚 | 版权（@CarrotGeball / Berylsoft）+ 关于本站 / 站点说明 + ICP（按 hostname 运行时填充，同旧 `icpreg.ts`） |
 | 首页按钮 | 顶栏右上角，旧 `icon-home` 图形，新标签页打开 `//ldt.pc.wiki/` |
-| 构建 | CSS 在构建期压缩（**临时**自研保守压缩器：只去注释与空白；正式方案交给 Rust builder 用 lightningcss）；favicon 使用 CDN 的 64/512 png |
-| 预览 | 只有 `deno task dev`：构建到 `build/dist/` 并起 HTTP（`--watch` 自动重建），`/` 是全部页面的索引；**`file://` 打开构建产物不会执行 island** |
+| 构建 | 正式流程在 `builder/`：processor 作为库、lightningcss 压缩 CSS、`deno bundle` + `render.tsx` 生成页面、确定性 tar。旧的 `frontend/build.tsx`（自研 CSS 压缩器）仅作对照保留；favicon 使用 CDN 的 64/512 png |
+| 预览 | `builder` 的 `serve` binary：构建一次后把 tar 读进内存，轮询数据/前端源文件，用 `builder --stdout` 子进程重建；`/` 是 tar 内 HTML 的索引。旧的 `deno task dev` 仅作对照保留 |
 | plain 页降级 | 三个开关的 `<input>` 与 `<label>` 成对出现在 `<body>` 开头，去掉 CSS 仍是可读文档 |
 | 内部名称 | 图形页默认隐藏，设置菜单里开启（`html[data-internal]`）；plain 页保留开关且默认显示（供手工拼链接） |
 | plain 开关 | 纯 CSS，用兄弟选择器 + 自绘复选框，不依赖 `:has()`，也不受系统配色影响 |

@@ -7,11 +7,11 @@ LDTstore / LDTools 的下一代站点。
 ```
 data/            内容（handlist，人工编写）
    ↓
-data-processor/  内容编译器：校验、解析跨引用、产出归一化 IR（Rust，待建）
+processor/       内容编译器：校验、解析跨引用、产出归一化 IR（Rust，库 + CLI）
    ↓
 frontend/        预渲染 + 岛屿（Deno + Preact 11，Preact 只管交互）
    ↓
-builder/         编排、打包成 tar、生成 manifest（Rust，待建）
+builder/         编排（lightningcss / deno bundle / SSR）、确定性 tar、预览服务（Rust）
 ```
 
 上一代实现在 `../ldtstore-homepage`（`stackinspector/ldtstore-homepage`），
@@ -22,28 +22,34 @@ builder/         编排、打包成 tar、生成 manifest（Rust，待建）
 | 目录 | 状态 | 说明 |
 |---|---|---|
 | `data/` | ✅ | 8 个 handlist，已从旧 YAML 迁移并格式化（`.fmt.handlist`） |
-| `frontend/` | 🚧 | plain 页（0 字节脚本）+ 图形页 v1（磁贴列 / 壁纸 / 所有应用 / 抽屉） |
-| `data-processor/` | ⏳ | 未开始，见 `docs/roadmap.md` |
-| `builder/` | ⏳ | 未开始 |
+| `frontend/` | ✅ | plain 页（0 字节脚本）+ 图形页（磁贴列 / 壁纸 / 所有应用 / 抽屉） |
+| `processor/` | ✅ | handlist → 校验 → IR；库形式供 builder 调用，CLI 仍可单独跑 |
+| `builder/` | ✅ | 内存流水线 + 确定性 tar + `serve`（watch / 从 tar 提供 HTTP） |
 | `deploy/` | ⏳ | 未开始（Caddy / taroot / 上线检查单） |
 
 ## 前端
 
+正式构建（Rust，见 `builder/README.md`）：
+
+```bash
+cd builder
+cargo run --release -- build            # -> ../build/dist.tar（内存构建，只写 tar）
+cargo run --release --bin serve -- --port 8000   # watch + 从 tar 提供预览
+```
+
+前端自身的检查与类型生成：
+
 ```bash
 cd frontend
 deno task types    # 由 processor/src/ir.rs 生成 ../build/types.ts（产物，不入库）
-deno task dev      # http://127.0.0.1:8000/
-deno task build    # -> ../build/dist/
 deno task check    # 类型检查
 deno task lint
 deno task fmt
 ```
 
-构建默认读取 `frontend/mock/`（IR 样例）。data-processor 落地后，把它的输出目录传给构建即可：
-
-```bash
-IR_DIR=../build/ir/ deno task build     # 指向 processor 的产物；输出与读 mock 完全一致
-```
+`deno task build` / `deno task dev` 是早期没有 builder 时的临时实现，保留作对照；
+正式流程以 `builder` 为准。构建默认读取 `frontend/mock/`（IR 样例），processor 的产物在
+`build/ir/`（`IR_DIR=../build/ir/` 可让旧构建读它）。
 
 对照旧版页面（内容不许丢）：
 

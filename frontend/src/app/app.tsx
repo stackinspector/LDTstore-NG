@@ -106,6 +106,7 @@ function SideTiles(props: { tiles: SideTile[] }) {
         return cell.tile.href
           ? (
             <a
+              key={cell.tile.id}
               class={className}
               style={style}
               href={cell.tile.href}
@@ -115,7 +116,7 @@ function SideTiles(props: { tiles: SideTile[] }) {
               {body}
             </a>
           )
-          : <span class={className} style={style}>{body}</span>;
+          : <span key={cell.tile.id} class={className} style={style}>{body}</span>;
       })}
     </div>
   );

@@ -37,6 +37,13 @@ cargo test                        # 导出 build/types.ts（路径见 .cargo/con
 JSON Schema 与 TypeScript 类型都不再手写：改 Rust 结构体 → 重新生成即可。
 schema 默认不落盘；确实需要文件时用 `schema <dir>` 子命令，目录必须显式给出。
 
+## 库形式
+
+`processor` 同时是库：`ldtstore_data_processor::build(data)` 在内存里返回
+`Output { tool, home, classic, plain, consts }`，`check(data)` 只做校验。
+`builder/` 直接以 path 依赖调用它；`ldtstore-data-processor` 二进制只是把同一份
+`Output` 写成 JSON（`build/ir/`）供旧前端构建对照。
+
 ## 用法
 
 ```bash

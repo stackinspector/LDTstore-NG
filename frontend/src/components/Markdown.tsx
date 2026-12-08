@@ -11,12 +11,12 @@ import type { ComponentChildren } from "preact";
 const INLINE = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]*\]\([^)]*\))/g;
 
 function renderInline(text: string, interactive: boolean): ComponentChildren[] {
-  return text.split(INLINE).filter((part) => part !== "").map((part) => {
+  return text.split(INLINE).filter((part) => part !== "").map((part, index) => {
     if (part.startsWith("**") && part.endsWith("**")) {
-      return <strong>{part.slice(2, -2)}</strong>;
+      return <strong key={index}>{part.slice(2, -2)}</strong>;
     }
     if (part.startsWith("`") && part.endsWith("`")) {
-      return <code>{part.slice(1, -1)}</code>;
+      return <code key={index}>{part.slice(1, -1)}</code>;
     }
     const link = /^\[([^\]]*)\]\(([^)]*)\)$/.exec(part);
     if (link) {
@@ -26,14 +26,24 @@ function renderInline(text: string, interactive: boolean): ComponentChildren[] {
         // with no JavaScript (plain page) the button degrades to plain text
         return interactive
           ? (
-            <button type="button" class="copy" data-copy={value} title={`复制 ${value}`}>
+            <button
+              type="button"
+              class="copy"
+              data-copy={value}
+              title={`复制 ${value}`}
+              key={index}
+            >
               {label}
             </button>
           )
-          : <span class="copy-static">{label}</span>;
+          : <span class="copy-static" key={index}>{label}</span>;
       }
       // link labels may themselves contain **bold**
-      return <a href={href} target="_blank" rel="noopener">{renderInline(label, interactive)}</a>;
+      return (
+        <a href={href} target="_blank" rel="noopener" key={index}>
+          {renderInline(label, interactive)}
+        </a>
+      );
     }
     return part;
   });

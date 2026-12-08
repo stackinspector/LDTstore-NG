@@ -61,8 +61,8 @@ export function Sprite() {
     <svg class="sprite" aria-hidden="true" focusable="false">
       <defs>
         {Object.entries(ICONS).map(([id, icon]) => (
-          <symbol id={`icon-${id}`} viewBox={icon.box}>
-            {icon.paths.map((d) => <path d={d} />)}
+          <symbol id={`icon-${id}`} viewBox={icon.box} key={id}>
+            {icon.paths.map((d, index) => <path d={d} key={index} />)}
           </symbol>
         ))}
       </defs>

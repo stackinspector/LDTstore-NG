@@ -52,7 +52,7 @@ function NodeView(props: { node: ClassicNode }) {
         <MarkdownInline md={list.text} />
       </summary>
       <div class="detail-container">
-        {node.content.map((child) => <SubNodeView node={child} />)}
+        {node.content.map((child, index) => <SubNodeView node={child} key={index} />)}
       </div>
     </details>
   );
@@ -82,10 +82,10 @@ export function ClassicPage(props: { page: PageClassic; icp: Icp | null; css: st
           <span>{page.title}</span>
         </h1>
 
-        {notices.map((node) => <NodeView node={node} />)}
+        {notices.map((node, index) => <NodeView node={node} key={index} />)}
 
         <div class="button-container">
-          {body.map((node) => <NodeView node={node} />)}
+          {body.map((node, index) => <NodeView node={node} key={index} />)}
         </div>
 
         {icp

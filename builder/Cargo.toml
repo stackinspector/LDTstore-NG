@@ -1,0 +1,26 @@
+[package]
+name = "ldtstore-builder"
+version = "0.1.0"
+edition = "2021"
+description = "Build LDTstore pages from the handlist data into a deterministic tar"
+
+[dependencies]
+ldtstore-data-processor = { path = "../processor" }
+argh = "0.1"
+lightningcss = "1.0.0-alpha.72"
+serde = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[lib]
+name = "ldtstore_builder"
+path = "src/lib.rs"
+
+[[bin]]
+name = "builder"
+path = "src/main.rs"
+
+[[bin]]
+name = "serve"
+path = "src/bin/serve.rs"
+
+[workspace]
