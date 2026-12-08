@@ -313,6 +313,16 @@ fn check(data: &Path) -> Result<(), Vec<Problem>> {
 
 fn build(data: &Path, out: &Path) -> Result<(), Vec<Problem>> {
     let dataset = load_dataset(data)?;
+    let build_consts = ir::BuildConsts {
+        icpreg: ir::IcpReg {
+            href: dataset.consts.icpreg.href.clone(),
+            table: dataset.consts.icpreg.table.clone(),
+        },
+        noscript: ir::Noscript {
+            home: dataset.consts.noscript.home.clone(),
+            tool: dataset.consts.noscript.tool.clone(),
+        },
+    };
 
     consts::init(dataset.consts);
     let content = content(
@@ -359,6 +369,7 @@ fn build(data: &Path, out: &Path) -> Result<(), Vec<Problem>> {
         ("page.home.json", to_json(&page_home)?),
         ("page.classic.json", to_json(&page_classic)?),
         ("page.plain.json", to_json(&page_plain)?),
+        ("consts.json", to_json(&build_consts)?),
     ] {
         let path = out.join(name);
         std::fs::write(&path, &value).map_err(|e| vec![Problem::new(&path, e.to_string())])?;

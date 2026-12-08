@@ -251,6 +251,28 @@ def shape(plain: dict, tool: dict) -> tuple[dict, dict, dict]:
     return content, page_plain, page_tool
 
 
+def unquote(key: str) -> str:
+    quotes = ('"', "'")
+    if len(key) >= 2 and key[0] == key[-1] and key[0] in quotes:
+        return key[1:-1]
+    return key
+
+
+def build_consts() -> dict:
+    """The build-time constants the frontend needs (see consts.handlist)."""
+    consts = handlist_min.load(BASE / "data/public/consts.handlist")
+    return {
+        "icpreg": {
+            "href": consts["icpreg"]["href"],
+            "table": {unquote(k): v for k, v in consts["icpreg"]["table"].items()},
+        },
+        "noscript": {
+            "home": consts["noscript"]["home"],
+            "tool": consts["noscript"]["tool"],
+        },
+    }
+
+
 def main() -> None:
     plain = json.loads((RAW / "plain.json").read_text(encoding="utf-8"))
     tool = json.loads((RAW / "tool.json").read_text(encoding="utf-8"))
@@ -261,6 +283,7 @@ def main() -> None:
         ("content.json", content),
         ("page.plain.json", page_plain),
         ("page.tool.json", page_tool),
+        ("consts.json", build_consts()),
     ):
         path = OUT / name
         path.write_text(json.dumps(data, ensure_ascii=False, indent=1) , encoding="utf-8")

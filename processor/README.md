@@ -92,7 +92,7 @@ handlist = { git = "https://github.com/Berylsoft/handlist", rev = "23d0b60" }
 |---|---|
 | `tool/tools.handlist` | `content.json`：`lists`、`group_order`、`tools`、`search` |
 | `tool/sides.handlist` + `public/sides.handlist` | `content.json.sides` |
-| `public/consts.handlist` | 版权、URL 前缀（`icon`/`tool_icon`/`r`/`r2`/`mirror`）、链接标题、镜像标题 |
+| `public/consts.handlist` | 版权、URL 前缀（`icon`/`tool_icon`/`r`/`r2`/`mirror`）、链接标题、镜像标题、备案号表（`icpreg`）、`noscript` 文案；后两项同时输出到 `consts.json` 供构建使用 |
 | `public/footer.handlist` | 各页共用的页脚条目 |
 | `pages/tool.handlist` / `pages/home.handlist` | 页面标题（`page` / `bar`）与页面专属页脚条目 |
 | `tool/major.handlist` | `page.tool.json.board` |
@@ -101,6 +101,7 @@ handlist = { git = "https://github.com/Berylsoft/handlist", rev = "23d0b60" }
 | `home/sides.handlist` + `public/sides.handlist` | `page.home.json.sides` |
 | `legacy/classic.handlist` | `page.classic.json.nodes`（标题暂用默认值，classic 还没有 page 配置） |
 | `pages/tool-plain.handlist` | `page.plain.json` |
+| `public/consts.handlist`（`icpreg` / `noscript`） | `consts.json`（构建期常量，不发给浏览器） |
 
 ## 与旧 codegen 的逻辑对照
 
@@ -158,6 +159,9 @@ footer:                # 追加在 shared footer 之后（home 没有这一项�
     target: ldtools-about
 ```
 
+`icpreg.table` 的键是域名，handlist 的键里不能直接出现 `.`，需要加引号
+（`"pc.wiki": 鲁ICP备…`）。
+
 `plain` 的配置形状相同：`title`（page/bar）+ `intro`（title/text），
 `page` 直接作为文档标题，`bar` 作为页面上的标题，不再由前端拼接后缀。
 
@@ -172,7 +176,7 @@ footer:                # 追加在 shared footer 之后（home 没有这一项�
 
 ## 验证
 
-- 五个 IR 文件与 `frontend/mock/*.json` 语义完全一致；
+- 六个 IR 文件与 `frontend/mock/*.json` 语义完全一致；
 - 前端分别用 `mock/` 和 `build/ir/` 构建，`build/dist/` 的 11 个文件哈希相同；
 - 13 个 handlist 文件通过 schema 与引用校验（`cargo run --release -- check`）。
 

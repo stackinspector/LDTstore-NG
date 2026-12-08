@@ -235,6 +235,35 @@ pub struct CategoryTab {
 }
 
 // ---------------------------------------------------------------------------
+// build-time constants
+// ---------------------------------------------------------------------------
+
+/// Values the frontend build needs that never reach the browser.
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct BuildConsts {
+    pub icpreg: IcpReg,
+    pub noscript: Noscript,
+}
+
+/// Registration records per domain, plus the common registration link.
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct IcpReg {
+    pub href: String,
+    #[ts(type = "Record<string, string>")]
+    pub table: IndexMap<String, String>,
+}
+
+/// `<noscript>` texts, one per graphical page.
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct Noscript {
+    pub home: String,
+    pub tool: String,
+}
+
+// ---------------------------------------------------------------------------
 // pages
 // ---------------------------------------------------------------------------
 

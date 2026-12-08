@@ -1,6 +1,6 @@
 # mock — 前端消费的内容 IR（v1）
 
-这三个文件是**前端唯一的数据来源**，也是 Rust `data-processor` 将来必须产出的形状。
+这些文件是**前端唯一的数据来源**，也是 Rust `data-processor` 将来必须产出的形状。
 现在由三步生成（`deno task mock`）：
 
 ```
@@ -28,6 +28,8 @@ snapshot/…/tool/{plain,index}.html     旧站产物（黄金快照）
 | `page.plain.json` | 简洁版版式（标题、说明块） | `src/pages/plain.tsx`（0 JS） |
 | `page.tool.json` | LDTools 版式：磁贴板、分类页 tab、页脚 | `src/app/app.tsx` + 岛 |
 | `page.home.json` | LDTstore 首页：磁贴板、侧栏（文字/磁贴）、页脚 | 同上（同一套 JS） |
+| `page.classic.json` | 经典版页面（无 JS）：按钮、文本、折叠列表 | `src/pages/classic.tsx` |
+| `consts.json` | 构建期常量：备案号表、`noscript` 文案 | `build.tsx`（不发给浏览器） |
 | `page.classic.json` | classic 页：button / text / list 节点 + 页脚 | `src/pages/classic.tsx`（纯 HTML，0 脚本） |
 
 ## content.json

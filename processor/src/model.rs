@@ -282,6 +282,24 @@ pub struct Consts {
     pub routes: Routes,
     pub link_titles: LinkTitles,
     pub mirror_title: String,
+    pub icpreg: IcpReg,
+    pub noscript: Noscript,
+}
+
+/// Registration records per domain, plus the common registration link.
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct IcpReg {
+    pub href: String,
+    pub table: IndexMap<String, String>,
+}
+
+/// `<noscript>` texts, one per graphical page.
+#[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct Noscript {
+    pub home: String,
+    pub tool: String,
 }
 
 /// URL prefixes from `public/consts.handlist`.

@@ -16,6 +16,7 @@ import { ClassicPage } from "./src/pages/classic.tsx";
 import { PlainPage } from "./src/pages/plain.tsx";
 import type {
   AppRuntime,
+  BuildConsts,
   Content,
   Icp,
   PageClassic,
@@ -30,15 +31,12 @@ const encoder = new TextEncoder();
 const doc = (html: string) => "<!DOCTYPE html>\n" + html + "\n";
 
 /**
- * Registration records. The 备案号 must be present in the served HTML — a
- * regulator's scanner does not run JavaScript, and on the legacy domain an
- * ICP injected by JS nearly cost the registration. So each page is emitted twice:
- * with the record baked in, and without it (for hosts that need none).
+ * The 备案号 must be present in the served HTML — a regulator's scanner does
+ * not run JavaScript, and on the legacy domain an ICP injected by JS nearly
+ * cost the registration. So each page is emitted twice: with the record of the
+ * build's own domain baked in, and without one (for hosts that need none).
+ * The records themselves live in `data/public/consts.handlist`.
  */
-const ICP: Record<string, Icp> = {
-  "pc.wiki": { text: "鲁ICP备2023022036号", href: "https://beian.miit.gov.cn/" },
-  "ldtstore.com.cn": { text: "鲁ICP备2021014114号", href: "https://beian.miit.gov.cn/" },
-};
 const REGISTRY = "pc.wiki";
 
 /**
@@ -136,6 +134,7 @@ export async function build(): Promise<Map<string, Bytes>> {
   const files = new Map<string, Bytes>();
   const ir = irDir();
 
+  const buildConsts: BuildConsts = JSON.parse(await text(`${ir}consts.json`));
   const content: Content = JSON.parse(await text(`${ir}content.json`));
   const pagePlain: PagePlain = JSON.parse(await text(`${ir}page.plain.json`));
   const plainCss = minifyCss(await text("src/styles/plain.css"));
@@ -161,20 +160,24 @@ export async function build(): Promise<Map<string, Bytes>> {
     {
       dir: "tool",
       payload: tool,
-      noscript:
-        "这是标准版页面，需要 JavaScript 才能打开工具详情。也可以使用简洁版（plain.html），它不需要 JavaScript。",
+      noscript: buildConsts.noscript.tool,
     },
     {
       dir: "home",
       payload: home,
-      noscript: "这是 LDTstore 首页，需要 JavaScript 才能打开面板。",
+      noscript: buildConsts.noscript.home,
     },
   ];
 
   // each page is emitted twice: with the registration of its own domain, and
   // without one (mirrors / domains that hold no record)
+  const icpFor = (registry: string): Icp | null => {
+    const text = buildConsts.icpreg.table[registry];
+    return text ? { text, href: buildConsts.icpreg.href } : null;
+  };
+
   const variants = (registry: string): { suffix: string; icp: Icp | null }[] => [
-    { suffix: "", icp: ICP[registry] ?? null },
+    { suffix: "", icp: icpFor(registry) },
     { suffix: "-noreg", icp: null },
   ];
 
