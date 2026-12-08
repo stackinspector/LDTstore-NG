@@ -9,21 +9,22 @@
  * saved or served on its own.
  */
 import { MarkdownInline } from "../components/Markdown.tsx";
-import type { Roots } from "../lib/urls.ts";
+
 import type {
   ClassicList,
   ClassicNode,
   ClassicSubNode,
   Icp,
   PageClassic,
+  SiteRoots,
 } from "../../../build/types.ts";
 
 /** Buttons and texts only: lists do not nest, which the types enforce. */
-function SubNodeView(props: { node: ClassicSubNode; roots: Roots }) {
+function SubNodeView(props: { node: ClassicSubNode; roots: SiteRoots }) {
   return <NodeView node={props.node} roots={props.roots} />;
 }
 
-function NodeView(props: { node: ClassicNode; roots: Roots }) {
+function NodeView(props: { node: ClassicNode; roots: SiteRoots }) {
   const { node, roots } = props;
 
   if (node.type === "button") {
@@ -60,7 +61,7 @@ function NodeView(props: { node: ClassicNode; roots: Roots }) {
 }
 
 export function ClassicPage(
-  props: { page: PageClassic; icp: Icp | null; css: string; roots: Roots },
+  props: { page: PageClassic; icp: Icp | null; css: string; roots: SiteRoots },
 ) {
   const { page, icp, roots } = props;
   // the notice sits right under the heading, outside the 300px button column

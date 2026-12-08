@@ -20,7 +20,7 @@ export interface AppPageProps {
 }
 
 export function AppPage(props: AppPageProps) {
-  const imageRoot = props.content.page.image_root;
+  const imageRoot = props.content.page.roots.image;
   return (
     <html lang="zh" data-page={props.content.kind}>
       <head>

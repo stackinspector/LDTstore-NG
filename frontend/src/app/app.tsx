@@ -28,7 +28,7 @@ import {
   actionHref,
   iconUrl,
   linkHref,
-  type Roots,
+  type SiteRoots,
   subdomainUrl,
   toolIconUrl,
 } from "../lib/urls.ts";
@@ -46,7 +46,7 @@ type Sheet =
 const TABS: Tab[] = ["tool", "link"];
 
 /** Coloured 128×128 icons live under a separate path from the white tile icons. */
-function ToolPlate(props: { tool: Tool; roots: Roots }) {
+function ToolPlate(props: { tool: Tool; roots: SiteRoots }) {
   const src = toolIconUrl(props.roots, props.tool.icon ?? props.tool.id);
   return (
     <span class="tool-plate">
@@ -58,7 +58,7 @@ function ToolPlate(props: { tool: Tool; roots: Roots }) {
 function TileCard(
   props: {
     tile: Tile;
-    roots: Roots;
+    roots: SiteRoots;
     style?: Record<string, string>;
     onOpen: (tile: Tile) => void;
   },
@@ -94,7 +94,7 @@ function TileCard(
 }
 
 /** A side panel's tiles: the grey matrix, three units wide, sizes preserved. */
-function SideTiles(props: { tiles: SideTile[]; roots: Roots }) {
+function SideTiles(props: { tiles: SideTile[]; roots: SiteRoots }) {
   const tiles: Tile[] = props.tiles.map((tile, index) => ({
     ...tile,
     id: tile.title || `side-${index}`,
@@ -135,7 +135,7 @@ function SideTiles(props: { tiles: SideTile[]; roots: Roots }) {
   );
 }
 
-function Board(props: { content: AppRuntime; onOpen: (item: TileLike) => void; roots: Roots }) {
+function Board(props: { content: AppRuntime; onOpen: (item: TileLike) => void; roots: SiteRoots }) {
   const columns = layoutBoard(props.content.board);
 
   return (
@@ -172,7 +172,7 @@ function AllApps(props: {
   tab: Tab;
   onTab: (tab: Tab) => void;
   onOpen: (item: TileLike) => void;
-  roots: Roots;
+  roots: SiteRoots;
 }) {
   const { views, tab, onTab, onOpen } = props;
   const active = views[tab] ?? { title: "", groups: [] };
@@ -251,7 +251,7 @@ function SearchResults(props: {
   tools: Record<string, Tool>;
   expanded: string | null;
   onToggle: (id: string) => void;
-  roots: Roots;
+  roots: SiteRoots;
 }) {
   const needle = props.query.trim().toLowerCase();
   const seen = new Set<string>();
@@ -291,7 +291,7 @@ function SearchResults(props: {
   );
 }
 
-function ToolDetail(props: { tool: Tool; roots: Roots }) {
+function ToolDetail(props: { tool: Tool; roots: SiteRoots }) {
   const { tool } = props;
   return (
     <div class="tool-detail">
@@ -355,7 +355,7 @@ function ToolDetail(props: { tool: Tool; roots: Roots }) {
   );
 }
 
-function ToolRow(props: { tool: Tool; open: boolean; onToggle: () => void; roots: Roots }) {
+function ToolRow(props: { tool: Tool; open: boolean; onToggle: () => void; roots: SiteRoots }) {
   const { tool, open, onToggle, roots } = props;
   return (
     <li class={`tool-row${open ? " open" : ""}`}>
@@ -372,10 +372,7 @@ function ToolRow(props: { tool: Tool; open: boolean; onToggle: () => void; roots
 
 export function App(props: { content: AppRuntime; icp: Icp | null }) {
   const { content, icp } = props;
-  const roots: Roots = {
-    image: content.page.image_root,
-    redirect: content.page.redirect_root,
-  };
+  const roots: SiteRoots = content.page.roots;
   const tools = content.kind === "tool" ? content.tools : {};
   const [view, setView] = useState<View>("tiles");
   const [tab, setTab] = useState<Tab>("tool");

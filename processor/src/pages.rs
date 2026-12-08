@@ -471,8 +471,10 @@ pub fn tool_page(
         page: ir::AppPage {
             title: config.title.page.clone(),
             brand: config.title.bar.clone(),
-            image_root: shared::image_root().to_owned(),
-            redirect_root: shared::redirect_root().to_owned(),
+            roots: ir::SiteRoots {
+                image: shared::image_root().to_owned(),
+                redirect: shared::redirect_root().to_owned(),
+            },
         },
         board: board(major),
         views: views(category),
@@ -495,8 +497,10 @@ pub fn home_page(
         page: ir::AppPage {
             title: config.title.page.clone(),
             brand: config.title.bar.clone(),
-            image_root: shared::image_root().to_owned(),
-            redirect_root: shared::redirect_root().to_owned(),
+            roots: ir::SiteRoots {
+                image: shared::image_root().to_owned(),
+                redirect: shared::redirect_root().to_owned(),
+            },
         },
         board: board(major),
         sides: side_map,

@@ -10,9 +10,9 @@
  * `<body>`, each next to its own label, so the document stays readable with no
  * stylesheet at all.
  */
-import type { Content, Link, PagePlain, Tool, ToolList } from "../../../build/types.ts";
+import type { Content, Link, PagePlain, SiteRoots, Tool, ToolList } from "../../../build/types.ts";
 import { Markdown, MarkdownInline } from "../components/Markdown.tsx";
-import { linkHref, type Roots } from "../lib/urls.ts";
+import { linkHref } from "../lib/urls.ts";
 
 const ROLE_HINT = {
   primary: null,
@@ -26,7 +26,7 @@ const SWITCHES = [
   { id: "invert", label: "切换深色/浅色", checked: false },
 ];
 
-function ToolLinks(props: { links: Link[]; roots: Roots }) {
+function ToolLinks(props: { links: Link[]; roots: SiteRoots }) {
   if (props.links.length === 0) return null;
   return (
     <ul class="links">
@@ -46,7 +46,7 @@ function ToolLinks(props: { links: Link[]; roots: Roots }) {
   );
 }
 
-function ToolBody(props: { tool: Tool; note?: string; roots: Roots }) {
+function ToolBody(props: { tool: Tool; note?: string; roots: SiteRoots }) {
   const { tool, note } = props;
   return (
     <>
@@ -79,7 +79,7 @@ function Section(
     list: ToolList;
     tools: Record<string, Tool>;
     usedIds: Set<string>;
-    roots: Roots;
+    roots: SiteRoots;
   },
 ) {
   const { id, list, tools, usedIds } = props;
@@ -124,7 +124,7 @@ function Section(
 }
 
 export function PlainPage(
-  props: { content: Content; page: PagePlain; css: string; roots: Roots },
+  props: { content: Content; page: PagePlain; css: string; roots: SiteRoots },
 ) {
   const { content, page, roots } = props;
   const usedIds = new Set<string>(["toc"]);

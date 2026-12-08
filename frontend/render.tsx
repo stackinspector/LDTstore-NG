@@ -10,39 +10,13 @@ import { renderToString } from "preact-render-to-string";
 import { AppPage } from "./src/pages/app-page.tsx";
 import { ClassicPage } from "./src/pages/classic.tsx";
 import { PlainPage } from "./src/pages/plain.tsx";
-import type { AppRuntime, Content, Icp, PageClassic, PagePlain } from "../build/types.ts";
-import type { Roots } from "./src/lib/urls.ts";
-
-type Job =
-  | {
-    out: string;
-    page: "app";
-    runtime: AppRuntime;
-    icp: Icp | null;
-    cssHref: string;
-    dataSrc: string;
-    noscript: string;
-  }
-  | {
-    out: string;
-    page: "plain";
-    content: Content;
-    pageData: PagePlain;
-    css: string;
-    roots: Roots;
-  }
-  | {
-    out: string;
-    page: "classic";
-    pageData: PageClassic;
-    icp: Icp | null;
-    css: string;
-    roots: Roots;
-  };
+// The job/protocol types are generated from `processor/src/ir.rs`
+// (`RenderInput` / `RenderJob`), so the Rust builder and this script cannot drift.
+import type { RenderInput } from "../build/types.ts";
 
 const doc = (html: string) => "<!DOCTYPE html>\n" + html + "\n";
 
-const input: { jobs: Job[] } = await new Response(Deno.stdin.readable).json();
+const input: RenderInput = await new Response(Deno.stdin.readable).json();
 const out: Record<string, string> = {};
 
 for (const job of input.jobs) {
@@ -52,8 +26,8 @@ for (const job of input.jobs) {
         <AppPage
           content={job.runtime}
           icp={job.icp}
-          cssHref={job.cssHref}
-          dataSrc={job.dataSrc}
+          cssHref={job.css_href}
+          dataSrc={job.data_src}
           noscript={job.noscript}
         />,
       ),
@@ -63,7 +37,7 @@ for (const job of input.jobs) {
       renderToString(
         <PlainPage
           content={job.content}
-          page={job.pageData}
+          page={job.page_data}
           css={job.css}
           roots={job.roots}
         />,
@@ -73,7 +47,7 @@ for (const job of input.jobs) {
     out[job.out] = doc(
       renderToString(
         <ClassicPage
-          page={job.pageData}
+          page={job.page_data}
           icp={job.icp}
           css={job.css}
           roots={job.roots}

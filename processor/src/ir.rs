@@ -238,6 +238,54 @@ pub struct CategoryTab {
 }
 
 // ---------------------------------------------------------------------------
+// site roots and the SSR protocol
+// ---------------------------------------------------------------------------
+
+/// The two URL roots the frontend prepends (`data/public/consts.handlist`).
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct SiteRoots {
+    pub image: String,
+    pub redirect: String,
+}
+
+/// One SSR job sent to `frontend/render.tsx` by the builder.
+#[derive(Debug, Clone, Serialize, TS)]
+#[serde(tag = "page", rename_all = "lowercase")]
+#[ts(export, export_to = "types.ts")]
+pub enum RenderJob {
+    App {
+        out: String,
+        runtime: AppRuntime,
+        icp: Option<Icp>,
+        css_href: String,
+        data_src: String,
+        noscript: String,
+    },
+    Plain {
+        out: String,
+        content: Content,
+        page_data: PagePlain,
+        css: String,
+        roots: SiteRoots,
+    },
+    Classic {
+        out: String,
+        page_data: PageClassic,
+        icp: Option<Icp>,
+        css: String,
+        roots: SiteRoots,
+    },
+}
+
+/// The payload written to the renderer's stdin.
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export, export_to = "types.ts")]
+pub struct RenderInput {
+    pub jobs: Vec<RenderJob>,
+}
+
+// ---------------------------------------------------------------------------
 // build-time constants
 // ---------------------------------------------------------------------------
 
@@ -247,8 +295,7 @@ pub struct CategoryTab {
 pub struct BuildConsts {
     pub icpreg: IcpReg,
     pub noscript: Noscript,
-    pub image_root: String,
-    pub redirect_root: String,
+    pub roots: SiteRoots,
 }
 
 /// Registration records per domain, plus the common registration link.
@@ -277,10 +324,8 @@ pub struct Noscript {
 pub struct AppPage {
     pub title: String,
     pub brand: String,
-    /// Base URL for the site images (`data/public/consts.handlist: image_root`).
-    pub image_root: String,
-    /// Base URL for the redirect routes (`data/public/consts.handlist: redirect_root`).
-    pub redirect_root: String,
+    /// `image_root` / `redirect_root` from `data/public/consts.handlist`.
+    pub roots: SiteRoots,
 }
 
 #[derive(Debug, Clone, Serialize, TS)]
