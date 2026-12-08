@@ -47,7 +47,9 @@ cargo run --release --bin serve -- --port 8000
 | `plain.html` | `PlainPage` SSR（内联 CSS） |
 | `classic/index.html` | `ClassicPage` SSR（内联 CSS，带 `ldtstore.com.cn` 备案号） |
 
-确定性：条目按路径排序，mode 0644、uid/gid 0、mtime 0；同样的输入两次构建得到相同的 tar sha256。
+确定性：条目按路径排序，mode 0644、uid/gid 0；mtime 统一取**当前 HEAD 的提交时间**
+（工作区干净时），这样同样的源码两次构建得到相同的 tar sha256。工作区有改动（含未跟踪
+文件）或 git 不可用时，mtime 取当前时间——开发中的构建因此不可复现，这是刻意的。
 
 ## 构建期常量
 

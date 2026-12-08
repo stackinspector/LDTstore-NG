@@ -1,8 +1,8 @@
 //! Minimal POSIX ustar writer/reader.
 //!
 //! The writer is deterministic on purpose: entries are sorted by path and every
-//! header uses mode 0644, uid/gid 0 and mtime 0, so the same content always
-//! produces the same bytes.
+//! header uses mode 0644 and uid/gid 0; the caller supplies one mtime for the
+//! whole archive (the HEAD commit time, or "now" for a dirty worktree).
 
 use std::fmt::Write as _;
 
@@ -12,11 +12,11 @@ pub struct Entry {
 }
 
 /// Serialise entries into a tar archive (sorted by path, fixed metadata).
-pub fn write(entries: &mut [Entry]) -> Result<Vec<u8>, String> {
+pub fn write(entries: &mut [Entry], mtime: u64) -> Result<Vec<u8>, String> {
     entries.sort_by(|a, b| a.path.cmp(&b.path));
     let mut out = Vec::new();
     for entry in entries {
-        out.extend(header(&entry.path, entry.data.len())?);
+        out.extend(header(&entry.path, entry.data.len(), mtime)?);
         out.extend_from_slice(&entry.data);
         let padding = (512 - entry.data.len() % 512) % 512;
         out.extend(std::iter::repeat_n(0, padding));
@@ -49,7 +49,7 @@ pub fn read(bytes: &[u8]) -> Result<Vec<Entry>, String> {
     Ok(entries)
 }
 
-fn header(path: &str, size: usize) -> Result<[u8; 512], String> {
+fn header(path: &str, size: usize, mtime: u64) -> Result<[u8; 512], String> {
     if path.len() > 100 {
         return Err(format!("tar entry path is too long: {path}"));
     }
@@ -62,7 +62,7 @@ fn header(path: &str, size: usize) -> Result<[u8; 512], String> {
     octal_field(&mut header[108..116], 0);
     octal_field(&mut header[116..124], 0);
     octal_field(&mut header[124..136], size as u64);
-    octal_field(&mut header[136..148], 0);
+    octal_field(&mut header[136..148], mtime);
     header[148..156].fill(b' ');
     header[156] = b'0'; // regular file
     header[257..263].copy_from_slice(b"ustar\0");

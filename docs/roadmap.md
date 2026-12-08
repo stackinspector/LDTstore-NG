@@ -42,7 +42,8 @@
 
 - [x] **R5 builder**：`builder/` 以库形式调用 processor，lightningcss 压缩 CSS，
       `deno bundle` + `frontend/render.tsx`（renderToString）生成页面与 JS，全部在内存，
-      最后写出确定性 tar（排序 + 固定 mtime/mode/uid）。验收：连续两次构建哈希相同。
+      最后写出确定性 tar（排序 + mode/uid 固定；mtime 用 HEAD 提交时间，工作区不干净时用当前时间）。
+      验收：干净工作区连续两次构建哈希相同。
       `serve` binary：轮询源文件，子进程重建，从内存 tar 提供 HTTP。
 
 - [ ] **R6 部署与 CI**：`deploy` 子命令 + 发布后自检（HTTP 200 / 内容摘要 / robots）；

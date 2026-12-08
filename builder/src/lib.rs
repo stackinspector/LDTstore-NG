@@ -3,4 +3,5 @@
 
 pub mod build;
 pub mod deno;
+pub mod git;
 pub mod tar;

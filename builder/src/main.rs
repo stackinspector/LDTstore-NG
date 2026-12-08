@@ -8,7 +8,7 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use ldtstore_builder::{build, tar};
+use ldtstore_builder::{build, git, tar};
 
 #[derive(argh::FromArgs)]
 /// Build LDTstore pages into a deterministic tar.
@@ -61,7 +61,8 @@ fn main() -> ExitCode {
 
 fn run(root: &Path, data: &Path, args: &BuildArgs) -> Result<(), String> {
     let mut entries = build::build(root, data)?;
-    let archive = tar::write(&mut entries)?;
+    let mtime = git::mtime(root);
+    let archive = tar::write(&mut entries, mtime)?;
 
     if args.stdout {
         std::io::stdout()
@@ -85,7 +86,7 @@ fn run(root: &Path, data: &Path, args: &BuildArgs) -> Result<(), String> {
     }
     std::fs::write(&out, &archive).map_err(|error| format!("{}: {error}", out.display()))?;
     println!(
-        "{}: {} entries, {:.1} KiB",
+        "{}: {} entries, {:.1} KiB, mtime {mtime}",
         out.display(),
         entries.len(),
         archive.len() as f64 / 1024.0
