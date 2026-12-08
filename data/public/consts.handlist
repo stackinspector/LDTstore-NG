@@ -11,3 +11,11 @@ link_titles:
   page_link: 网页链接
   unofficial: "**非官方**页面"
 mirror_title: 镜像下载
+icpreg:
+  href: https://beian.miit.gov.cn/
+  table:
+    pc.wiki: 鲁ICP备2023022036号
+    ldtstore.com.cn: 鲁ICP备2021014114号
+noscript:
+  home: 这是 LDTstore 首页，需要 JavaScript 才能打开面板。
+  tool: 这是标准版页面，需要 JavaScript 才能打开工具详情。也可以使用简洁版（plain.html），它不需要 JavaScript。
