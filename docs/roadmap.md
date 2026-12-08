@@ -76,9 +76,9 @@
 | `no_icon` | 遵循 handlist 的 `no_icon`：无图标的工具行不渲染 `<img>`（避免破图） |
 | `websites_tile` | 工具详情里渲染 3 列磁贴矩阵：灰底、彩色图标、名字右下角；与等价文本链接去重 |
 | 搜索 | 顶栏只留搜索图标；输入与结果都在侧栏（同旧版）。索引键是「标题 + keywords」，命中后列工具行并就地展开 |
-| 数据形状 v1 | 共享 `content.json`（lists/group_order/tools/search/sides）+ 每页 `page.*.json`；list 键带 `group:`/`category:` 前缀；`hidden` 是数据；富文本改 Markdown（`*_md`）；全 snake_case。详见 `frontend/mock/README.md` |
+| 数据形状 v1 | 共享 `content.json`（lists/group_order/tools/search/sides）+ 每页 `page.*.json`；list 键带 `group:`/`category:` 前缀；`hidden` 是数据；富文本改 Markdown（`*_md`）；全 snake_case。详见 `processor/src/ir.rs` |
 | 富文本 | Markdown 子集；复制按钮写成 `[📋](copy:…)`，渲染成 `<button data-copy>`，无 JS 时降级为文本 |
-| classic 类型 | 沿用 `ldtstore/build/build.ts` 的 button/text/list；`text.footer` 改为可选，`list.content` 限定 `(button\|text)[]`（禁止嵌套列表，生成器强制）；两种变更记录在 `frontend/mock/README.md` 与 handlist 注释里 |
+| classic 类型 | 沿用 `ldtstore/build/build.ts` 的 button/text/list；`text.footer` 改为可选，`list.content` 限定 `(button\|text)[]`（禁止嵌套列表，生成器强制）；两种变更记录在 handlist 注释与 `processor/README.md` 里 |
 | classic 页 | 纯 HTML（0 脚本）：button / text / list 三种节点，list 用原生 `<details>` 展开（旧版是 `onclick="detail()"`）；样式沿用旧版蓝色按钮；两版 HTML，有备案版用 `ldtstore.com.cn` 的 `鲁ICP备2021014114号` |
 | 多页面共用一套 JS | `assets/app.js` 同时服务 LDTools 与 LDTstore 首页，只有 `data/{tool,home}.json` 不同；`content.kind` 决定外壳（顶栏/分类/搜索只在 tool 出现） |
 | LDTstore 首页 | 与 LDTools 完全同一套布局规则：**一个分组「首页」**、11 块磁贴（large 4 / wide 5 / small 2）、4 格宽一列（横屏两列，竖屏顺次）；页头只有图标 + `LaodiTeachTips`，没有分类/搜索 |
@@ -86,12 +86,13 @@
 | 分组跨列 | 组从新行开始；一列装不下时折到下一列，标题只跟随第一段（首页只有一个分组，因此标题只出现一次） |
 | 侧栏磁贴 | 灰色 3 格宽矩阵，磁贴保留 `small/wide` 尺寸并按首次适配堆叠（与旧版侧栏一致） |
 | 首页数据 | `data/home/major.handlist` 改为"每项一列、`tile` 即尺寸"的新格式；`sides.handlist` 的尺寸同步为 small/wide |
-| data-processor | 第一版完成：`processor/` 读 `data/*.handlist`，产出 `build/ir/*.json`；与 `frontend/mock/` 语义一致，前端两种来源构建产物逐字节相同 |
+| data-processor | 完成：`processor/` 读 `data/*.handlist`，以库形式被 builder 调用；CLI 仍可写 `build/ir/*.json` 供检查 |
 | 移除 `columns` | 旧字段用于把长链接列表排成两列；显示内部名称后无法这样排版，已从 handlist 与 `model::Tool` 移除 |
 | 类型单一来源 | handlist 输入模型在 `processor/src/model.rs`（serde + schemars，校验时内存生成 schema），IR 在 `processor/src/ir.rs`（serde + ts-rs → `build/types.ts`）；TypeScript 类型与 JSON Schema 均不再手写，也不入库 |
-| IR 来源 | 构建读 `IR_DIR`（默认 `mock/`）；data-processor 输出到 `build/ir/` 后只需改环境变量，`mock/` 降级为快照测试的期望值 |
+| IR 来源 | 唯一来源是 processor：builder 以库形式调用它，IR 只在内存；`build/ir/` 仅是 CLI 的调试输出 |
 | handlist 内容 | 数据文件里**不再有 HTML**，全部 Markdown；换行即换行（不走 CommonMark 软换行），空行分段。迁移脚本 `tools/html-to-md.py` |
 | 内部名称 | 统一由开关控制：工具行 id、分类行 id、**链接的 `[r2] xxx` 路由标签**、plain 页的链接标签 |
+| URL 组装 | IR 只带名字与两个根（`image_root` / `redirect_root`），链接、图标、路由 URL 由前端拼装；避免在数据里重复几百次前缀（`data/tool.json` 从 92 KB 降到约 77 KB） |
 | 链接样式 | 全站链接（工具链接、页脚、侧栏正文）统一旧版暖色 `#ffe5be`，hover 0.35s 渐暗（`opacity: .75`），不再用下划线 |
 | 图标 | 全部集中在 `src/components/Sprite.tsx`（路径取自旧 `fragment/icon.svg.html`，新增 settings）；页面只渲染一次 `<Sprite/>`，其余 `<Icon name=…/>` 通过 `<use>` 引用 |
 | 图形页链接图标 | 用 sprite 里的 `link` / `download` SVG（旧版行为）；emoji 只保留在 plain 页 |
@@ -101,15 +102,15 @@
 | 图标覆盖 | 遵循 handlist 的 `icon` 字段（如 `guide-*` 复用 `pctool` 的图标），修掉教程组图片 404 |
 | 分类外链 | `返回主站` 等条目按 `<a href>` 渲染，新标签页打开 `//ldt.pc.wiki/` |
 | 竖屏 | 侧边留白 28px、列间距 34px，分组之间不再贴在一起 |
-| 磁贴板 | 顺序、分组、每块尺寸（`tile: small\|wide\|large`）只写在 `data/tool/major.handlist`；构建按"一列 4 行、组不跨列"自动分列，mock 生成器不再有硬编码表 |
+| 磁贴板 | 顺序、分组、每块尺寸（`tile: small\|wide\|large`）只写在 `data/tool/major.handlist`；构建按"一列 4 行、组不跨列"自动分列，构建按数据分列，没有硬编码表 |
 | 磁贴基准尺寸 | `--u` 同时受宽高约束（`min(10vw-9px, (100vh-300px)/4)`，上限 128px），保证"一屏放得下就不出滚动条" |
-| 类型检查 | `deno.json` 打开 `noUnusedLocals` / `noUnusedParameters`；`deno task build` 先跑 `deno check` 再构建（`deno run`/`deno bundle` 本身不做类型检查） |
+| 类型检查 | `deno.json` 打开 `noUnusedLocals` / `noUnusedParameters`；`deno task check` 覆盖 `src` 与 `render.tsx`（builder 调用的 `deno bundle` 本身不做类型检查） |
 | 顶栏 | 「主页 / 分类」，搜索图标、设置齿轮、返回首页（旧 `icon-home`） |
 | 侧栏文本 | `data/tool/sides.handlist`（说明）与 `data/public/sides.handlist`（关于本站）渲染为侧栏 |
 | 页脚 | 版权（@CarrotGeball / Berylsoft）+ 关于本站 / 站点说明 + ICP（按 hostname 运行时填充，同旧 `icpreg.ts`） |
 | 首页按钮 | 顶栏右上角，旧 `icon-home` 图形，新标签页打开 `//ldt.pc.wiki/` |
-| 构建 | 正式流程在 `builder/`：processor 作为库、lightningcss 压缩 CSS、`deno bundle` + `render.tsx` 生成页面、确定性 tar。旧的 `frontend/build.tsx`（自研 CSS 压缩器）仅作对照保留；favicon 使用 CDN 的 64/512 png |
-| 预览 | `builder` 的 `serve` binary：构建一次后把 tar 读进内存，轮询数据/前端源文件，用 `builder --stdout` 子进程重建；`/` 是 tar 内 HTML 的索引。旧的 `deno task dev` 仅作对照保留 |
+| 构建 | 正式流程在 `builder/`：processor 作为库、lightningcss 压缩 CSS、`deno bundle` + `render.tsx` 生成页面、确定性 tar。旧的 Deno 构建与 mock 管线已删除；favicon 使用 CDN 的 64/512 png |
+| 预览 | `builder` 的 `serve` binary：构建一次后把 tar 读进内存，轮询数据/前端源文件，用 `builder --stdout` 子进程重建；`/` 是 tar 内 HTML 的索引 |
 | plain 页降级 | 三个开关的 `<input>` 与 `<label>` 成对出现在 `<body>` 开头，去掉 CSS 仍是可读文档 |
 | 内部名称 | 图形页默认隐藏，设置菜单里开启（`html[data-internal]`）；plain 页保留开关且默认显示（供手工拼链接） |
 | plain 开关 | 纯 CSS，用兄弟选择器 + 自绘复选框，不依赖 `:has()`，也不受系统配色影响 |

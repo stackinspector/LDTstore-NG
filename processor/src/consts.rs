@@ -34,30 +34,8 @@ pub fn image_root() -> &'static str {
     &get().image_root
 }
 
-/// The prefix of a route (`r`, `r2`, `mirror`) or an icon route.
-pub fn route_base(key: &str) -> &'static str {
-    let routes = &get().routes;
-    match key {
-        "icon" => &routes.icon,
-        "tool_icon" => &routes.tool_icon,
-        "r" => &routes.r,
-        "r2" => &routes.r2,
-        "mirror" => &routes.mirror,
-        other => panic!("consts has no `{other}` route"),
-    }
-}
-
-pub fn icon_url(name: &str) -> String {
-    format!("{}{name}.webp", route_base("icon"))
-}
-
-pub fn tool_icon_url(name: &str) -> String {
-    format!("{}{name}.webp", route_base("tool_icon"))
-}
-
-/// `action` is `r`, `r2` or `mirror`; the result keeps the trailing slash.
-pub fn router_url(action: &str, name: &str) -> String {
-    format!("{}{name}/", route_base(action))
+pub fn redirect_root() -> &'static str {
+    &get().redirect_root
 }
 
 pub fn link_label(kind: LinkTitleType) -> &'static str {

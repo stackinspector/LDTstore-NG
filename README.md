@@ -47,20 +47,15 @@ deno task lint
 deno task fmt
 ```
 
-`deno task build` / `deno task dev` 是早期没有 builder 时的临时实现，保留作对照；
-正式流程以 `builder` 为准。构建默认读取 `frontend/mock/`（IR 样例），processor 的产物在
-`build/ir/`（`IR_DIR=../build/ir/` 可让旧构建读它）。
+构建与预览只走 `builder`；前端源文件（页面组件、`render.tsx`、样式）由它直接消费，
+旧的 Deno 构建和 mock 管线已经删除。
 
 对照旧版页面（内容不许丢）：
 
 ```bash
+tar -xOf build/dist.tar plain.html > build/plain.html
 python3 frontend/tools/check-parity.py
 ```
-
-`frontend/mock/*.json` 是在 data-processor 存在之前，从旧版产物反推出来的**内容 IR
-（第一版）**：`content.json` + 每页的 `page.*.json`。它既是前端现在的输入，也是 data-processor
-将来要产出的形状（`build/types.ts` 是对应的契约，由 processor 生成）。抽取过程中的半成品写在
-`build/raw/`（gitignore），那只是逆向脚手架，**不是** processor 的输出格式。
 
 ## 约定
 

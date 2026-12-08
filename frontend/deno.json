@@ -1,13 +1,10 @@
 {
   "nodeModulesDir": "none",
   "tasks": {
-    "build": "deno check src build.tsx && deno run --allow-read --allow-write --allow-env --allow-run build.tsx",
-    "dev": "deno run --allow-read --allow-write --allow-env --allow-run --allow-net --watch=src,mock,build.tsx,dev.tsx dev.tsx",
-    "check": "deno check src build.tsx dev.tsx render.tsx",
-    "lint": "deno lint src build.tsx dev.tsx render.tsx",
-    "fmt": "deno fmt src build.tsx dev.tsx render.tsx",
-    "fmt:check": "deno fmt --check src build.tsx dev.tsx render.tsx",
-    "mock": "python3 tools/extract-plain-mock.py && python3 tools/extract-tool-mock.py && python3 tools/extract-home-mock.py && python3 tools/extract-classic-mock.py && python3 tools/shape.py",
+    "check": "deno check src render.tsx",
+    "lint": "deno lint src render.tsx",
+    "fmt": "deno fmt src render.tsx",
+    "fmt:check": "deno fmt --check src render.tsx",
     "types": "cd ../processor && cargo test"
   },
   "compilerOptions": {
@@ -31,14 +28,7 @@
     "preact-render-to-string": "npm:preact-render-to-string@6.8.3"
   },
   "fmt": {
-    "lineWidth": 100,
-    "exclude": [
-      "mock/"
-    ]
+    "lineWidth": 100
   },
-  "lint": {
-    "exclude": [
-      "mock/"
-    ]
-  }
+  "lint": {}
 }

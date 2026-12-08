@@ -24,6 +24,14 @@ import type {
   Tool,
 } from "../../../build/types.ts";
 import { Markdown, MarkdownInline } from "../components/Markdown.tsx";
+import {
+  actionHref,
+  iconUrl,
+  linkHref,
+  type Roots,
+  subdomainUrl,
+  toolIconUrl,
+} from "../lib/urls.ts";
 import { Icon } from "../components/Sprite.tsx";
 import { hue, layoutBoard, packGroup } from "../lib/board.ts";
 
@@ -38,8 +46,8 @@ type Sheet =
 const TABS: Tab[] = ["tool", "link"];
 
 /** Coloured 128×128 icons live under a separate path from the white tile icons. */
-function ToolPlate(props: { tool: Tool; imageRoot: string }) {
-  const src = props.tool.icon ?? `${props.imageRoot}icon-tool/${props.tool.id}.webp`;
+function ToolPlate(props: { tool: Tool; roots: Roots }) {
+  const src = toolIconUrl(props.roots, props.tool.icon ?? props.tool.id);
   return (
     <span class="tool-plate">
       <img src={src} alt="" loading="lazy" width={1} height={1} />
@@ -48,20 +56,26 @@ function ToolPlate(props: { tool: Tool; imageRoot: string }) {
 }
 
 function TileCard(
-  props: { tile: Tile; style?: Record<string, string>; onOpen: (tile: Tile) => void },
+  props: {
+    tile: Tile;
+    roots: Roots;
+    style?: Record<string, string>;
+    onOpen: (tile: Tile) => void;
+  },
 ) {
   const { tile } = props;
   const className = `tile ${tile.size}`;
+  const href = actionHref(props.roots, tile.action);
   const body = (
     <>
-      {tile.icon ? <img class="tile-icon" src={tile.icon} alt="" loading="lazy" /> : null}
+      <img class="tile-icon" src={iconUrl(props.roots, tile.icon)} alt="" loading="lazy" />
       <span class="tile-label">{tile.title}</span>
     </>
   );
 
-  if (tile.href) {
+  if (href) {
     return (
-      <a class={className} style={props.style} href={tile.href} target="_blank" rel="noopener">
+      <a class={className} style={props.style} href={href} target="_blank" rel="noopener">
         {body}
       </a>
     );
@@ -80,7 +94,7 @@ function TileCard(
 }
 
 /** A side panel's tiles: the grey matrix, three units wide, sizes preserved. */
-function SideTiles(props: { tiles: SideTile[] }) {
+function SideTiles(props: { tiles: SideTile[]; roots: Roots }) {
   const tiles: Tile[] = props.tiles.map((tile, index) => ({
     ...tile,
     id: tile.title || `side-${index}`,
@@ -92,7 +106,7 @@ function SideTiles(props: { tiles: SideTile[] }) {
       {group.cells.map((cell) => {
         const body = (
           <>
-            {cell.tile.icon ? <img src={cell.tile.icon} alt="" loading="lazy" /> : null}
+            <img src={iconUrl(props.roots, cell.tile.icon)} alt="" loading="lazy" />
             {cell.tile.title ? <span>{cell.tile.title}</span> : null}
           </>
         );
@@ -101,13 +115,14 @@ function SideTiles(props: { tiles: SideTile[] }) {
           gridColumn: `${cell.x + 1} / span ${cell.w}`,
           gridRow: `${cell.y + 1} / span ${cell.h}`,
         };
-        return cell.tile.href
+        const href = actionHref(props.roots, cell.tile.action);
+        return href
           ? (
             <a
               key={cell.tile.id}
               class={className}
               style={style}
-              href={cell.tile.href}
+              href={href}
               target="_blank"
               rel="noopener"
             >
@@ -120,7 +135,7 @@ function SideTiles(props: { tiles: SideTile[] }) {
   );
 }
 
-function Board(props: { content: AppRuntime; onOpen: (item: TileLike) => void }) {
+function Board(props: { content: AppRuntime; onOpen: (item: TileLike) => void; roots: Roots }) {
   const columns = layoutBoard(props.content.board);
 
   return (
@@ -134,6 +149,7 @@ function Board(props: { content: AppRuntime; onOpen: (item: TileLike) => void })
                 {group.cells.map((cell) => (
                   <TileCard
                     tile={cell.tile}
+                    roots={props.roots}
                     style={{
                       gridColumn: `${cell.x + 1} / span ${cell.w}`,
                       gridRow: `${cell.y + 1} / span ${cell.h}`,
@@ -156,6 +172,7 @@ function AllApps(props: {
   tab: Tab;
   onTab: (tab: Tab) => void;
   onOpen: (item: TileLike) => void;
+  roots: Roots;
 }) {
   const { views, tab, onTab, onOpen } = props;
   const active = views[tab] ?? { title: "", groups: [] };
@@ -181,12 +198,20 @@ function AllApps(props: {
             <ul>
               {group.items.map((item) => (
                 <li>
-                  {item.href
+                  {actionHref(props.roots, item.action)
                     ? (
-                      <a class="all-item" href={item.href} target="_blank" rel="noopener">
-                        {item.icon
-                          ? <img class="row-icon" src={item.icon} alt="" loading="lazy" />
-                          : null}
+                      <a
+                        class="all-item"
+                        href={actionHref(props.roots, item.action)!}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        <img
+                          class="row-icon"
+                          src={iconUrl(props.roots, item.icon)}
+                          alt=""
+                          loading="lazy"
+                        />
                         <span class="all-title">{item.title}</span>
                       </a>
                     )
@@ -197,9 +222,12 @@ function AllApps(props: {
                         disabled={item.action.kind === "none"}
                         onClick={() => onOpen(item)}
                       >
-                        {item.icon
-                          ? <img class="row-icon" src={item.icon} alt="" loading="lazy" />
-                          : null}
+                        <img
+                          class="row-icon"
+                          src={iconUrl(props.roots, item.icon)}
+                          alt=""
+                          loading="lazy"
+                        />
                         <span class="all-title">{item.title}</span>
                         {item.action.target
                           ? <span class="all-name">{item.action.target}</span>
@@ -223,7 +251,7 @@ function SearchResults(props: {
   tools: Record<string, Tool>;
   expanded: string | null;
   onToggle: (id: string) => void;
-  imageRoot: string;
+  roots: Roots;
 }) {
   const needle = props.query.trim().toLowerCase();
   const seen = new Set<string>();
@@ -253,7 +281,7 @@ function SearchResults(props: {
                 tool={tool}
                 open={props.expanded === id}
                 onToggle={() => props.onToggle(id)}
-                imageRoot={props.imageRoot}
+                roots={props.roots}
               />
             );
           })}
@@ -263,8 +291,8 @@ function SearchResults(props: {
   );
 }
 
-function ToolDetail(props: { tool: Tool; imageRoot: string }) {
-  const { tool, imageRoot } = props;
+function ToolDetail(props: { tool: Tool; roots: Roots }) {
+  const { tool } = props;
   return (
     <div class="tool-detail">
       {tool.description_md ? <Markdown md={tool.description_md} interactive /> : null}
@@ -272,11 +300,16 @@ function ToolDetail(props: { tool: Tool; imageRoot: string }) {
         ? (
           <div class="link-tiles">
             {tool.links.map((link) => (
-              <a class="link-tile" href={link.href} target="_blank" rel="noopener">
+              <a
+                class="link-tile"
+                href={linkHref(props.roots, link.route, link.target)}
+                target="_blank"
+                rel="noopener"
+              >
                 <img
-                  src={`${imageRoot}${
-                    tool.tile_icon_type === "tool" ? "icon-tool" : "icon"
-                  }/${link.target}.webp`}
+                  src={tool.tile_icon_type === "tool"
+                    ? toolIconUrl(props.roots, link.target)
+                    : iconUrl(props.roots, link.target)}
                   alt=""
                   loading="lazy"
                 />
@@ -294,7 +327,7 @@ function ToolDetail(props: { tool: Tool; imageRoot: string }) {
             {tool.links.map((link) => (
               <li>
                 <a
-                  href={link.href}
+                  href={linkHref(props.roots, link.route, link.target)}
                   target="_blank"
                   rel="noopener"
                   class={link.icon === "download" ? "dl" : undefined}
@@ -322,25 +355,27 @@ function ToolDetail(props: { tool: Tool; imageRoot: string }) {
   );
 }
 
-function ToolRow(props: { tool: Tool; open: boolean; onToggle: () => void; imageRoot: string }) {
-  const { tool, open, onToggle, imageRoot } = props;
+function ToolRow(props: { tool: Tool; open: boolean; onToggle: () => void; roots: Roots }) {
+  const { tool, open, onToggle, roots } = props;
   return (
     <li class={`tool-row${open ? " open" : ""}`}>
       <button class="tool-head" type="button" aria-expanded={open} onClick={onToggle}>
-        {tool.no_icon
-          ? <span class="tool-plate empty" />
-          : <ToolPlate tool={tool} imageRoot={imageRoot} />}
+        {tool.icon ? <ToolPlate tool={tool} roots={roots} /> : <span class="tool-plate empty" />}
         <span class="tool-name">{tool.title}</span>
         <span class="tool-id">{tool.id}</span>
         <Icon name="expand-right" class="chev" />
       </button>
-      {open ? <ToolDetail tool={tool} imageRoot={imageRoot} /> : null}
+      {open ? <ToolDetail tool={tool} roots={roots} /> : null}
     </li>
   );
 }
 
 export function App(props: { content: AppRuntime; icp: Icp | null }) {
   const { content, icp } = props;
+  const roots: Roots = {
+    image: content.page.image_root,
+    redirect: content.page.redirect_root,
+  };
   const tools = content.kind === "tool" ? content.tools : {};
   const [view, setView] = useState<View>("tiles");
   const [tab, setTab] = useState<Tab>("tool");
@@ -418,7 +453,7 @@ export function App(props: { content: AppRuntime; icp: Icp | null }) {
     <>
       <header class="topbar">
         <a class="brand" href="/">
-          <img src={`${content.page.image_root}shared/laodi-64px.png`} alt="" />
+          <img src={`${roots.image}shared/laodi-64px.png`} alt="" />
           <span>{content.page.brand}</span>
         </a>
         {content.kind === "tool"
@@ -484,7 +519,7 @@ export function App(props: { content: AppRuntime; icp: Icp | null }) {
                 </div>
                 <a
                   class="icon-btn"
-                  href="//ldt.pc.wiki/"
+                  href={subdomainUrl("ldt")}
                   target="_blank"
                   rel="noopener"
                   aria-label="返回首页"
@@ -500,8 +535,16 @@ export function App(props: { content: AppRuntime; icp: Icp | null }) {
 
       <main>
         {content.kind === "tool" && view === "all"
-          ? <AllApps views={content.views} tab={tab} onTab={setTab} onOpen={open} />
-          : <Board content={content} onOpen={open} />}
+          ? (
+            <AllApps
+              views={content.views}
+              tab={tab}
+              onTab={setTab}
+              onOpen={open}
+              roots={roots}
+            />
+          )
+          : <Board content={content} onOpen={open} roots={roots} />}
       </main>
 
       <footer class="footer">
@@ -563,7 +606,7 @@ export function App(props: { content: AppRuntime; icp: Icp | null }) {
                     tools={content.tools}
                     expanded={expanded}
                     onToggle={(id) => setExpanded(expanded === id ? null : id)}
-                    imageRoot={content.page.image_root}
+                    roots={roots}
                   />
                 )
                 : null}
@@ -575,7 +618,7 @@ export function App(props: { content: AppRuntime; icp: Icp | null }) {
             <div class="sheet-body side-body">
               <h2 class="sheet-title">{sheet.side.title}</h2>
               {sheet.side.text_md ? <Markdown md={sheet.side.text_md} interactive /> : null}
-              {sheet.side.tiles ? <SideTiles tiles={sheet.side.tiles} /> : null}
+              {sheet.side.tiles ? <SideTiles tiles={sheet.side.tiles} roots={roots} /> : null}
             </div>
           )
           : null}
@@ -593,7 +636,7 @@ export function App(props: { content: AppRuntime; icp: Icp | null }) {
                       tool={tool}
                       open={expanded === id}
                       onToggle={() => setExpanded(expanded === id ? null : id)}
-                      imageRoot={content.page.image_root}
+                      roots={roots}
                     />
                   );
                 })}

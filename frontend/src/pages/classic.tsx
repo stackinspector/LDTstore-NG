@@ -9,6 +9,7 @@
  * saved or served on its own.
  */
 import { MarkdownInline } from "../components/Markdown.tsx";
+import type { Roots } from "../lib/urls.ts";
 import type {
   ClassicList,
   ClassicNode,
@@ -18,19 +19,19 @@ import type {
 } from "../../../build/types.ts";
 
 /** Buttons and texts only: lists do not nest, which the types enforce. */
-function SubNodeView(props: { node: ClassicSubNode }) {
-  return <NodeView node={props.node} />;
+function SubNodeView(props: { node: ClassicSubNode; roots: Roots }) {
+  return <NodeView node={props.node} roots={props.roots} />;
 }
 
-function NodeView(props: { node: ClassicNode }) {
-  const { node } = props;
+function NodeView(props: { node: ClassicNode; roots: Roots }) {
+  const { node, roots } = props;
 
   if (node.type === "button") {
     const label = <MarkdownInline md={node.text} />;
     return (
       <p>
         {node.target
-          ? <a class="button" href={`//r.ldt.pc.wiki/r/${node.target}`}>{label}</a>
+          ? <a class="button" href={`${roots.redirect}r/${node.target}`}>{label}</a>
           : <span class="button button-nolink">{label}</span>}
       </p>
     );
@@ -52,16 +53,16 @@ function NodeView(props: { node: ClassicNode }) {
         <MarkdownInline md={list.text} />
       </summary>
       <div class="detail-container">
-        {node.content.map((child, index) => <SubNodeView node={child} key={index} />)}
+        {node.content.map((child, index) => <SubNodeView node={child} roots={roots} key={index} />)}
       </div>
     </details>
   );
 }
 
 export function ClassicPage(
-  props: { page: PageClassic; icp: Icp | null; css: string; imageRoot: string },
+  props: { page: PageClassic; icp: Icp | null; css: string; roots: Roots },
 ) {
-  const { page, icp, imageRoot } = props;
+  const { page, icp, roots } = props;
   // the notice sits right under the heading, outside the 300px button column
   const notices = page.nodes.filter((node) => node.type === "text" && node.notice);
   const body = page.nodes.filter((node) => !(node.type === "text" && node.notice));
@@ -73,21 +74,21 @@ export function ClassicPage(
         <meta name="color-scheme" content="light" />
         <meta name="referrer" content="never" />
         <title>{page.title}</title>
-        <link rel="icon" type="image/png" href={`${imageRoot}shared/laodi-64px.png`} />
-        <link rel="shortcut icon" href={`${imageRoot}shared/laodi-64px.png`} />
-        <link rel="apple-touch-icon" href={`${imageRoot}shared/laodi-512px.png`} />
+        <link rel="icon" type="image/png" href={`${roots.image}shared/laodi-64px.png`} />
+        <link rel="shortcut icon" href={`${roots.image}shared/laodi-64px.png`} />
+        <link rel="apple-touch-icon" href={`${roots.image}shared/laodi-512px.png`} />
         <style dangerouslySetInnerHTML={{ __html: props.css }} />
       </head>
       <body>
         <h1>
-          <img class="logo" src={`${imageRoot}shared/laodi-64px.png`} alt={page.title} />
+          <img class="logo" src={`${roots.image}shared/laodi-64px.png`} alt={page.title} />
           <span>{page.title}</span>
         </h1>
 
-        {notices.map((node, index) => <NodeView node={node} key={index} />)}
+        {notices.map((node, index) => <NodeView node={node} roots={roots} key={index} />)}
 
         <div class="button-container">
-          {body.map((node, index) => <NodeView node={node} key={index} />)}
+          {body.map((node, index) => <NodeView node={node} roots={roots} key={index} />)}
         </div>
 
         {icp

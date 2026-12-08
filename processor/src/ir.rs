@@ -36,7 +36,6 @@ pub enum LinkRoute {
 #[derive(Debug, Clone, Serialize, TS)]
 #[ts(export, export_to = "types.ts")]
 pub struct Link {
-    pub href: String,
     pub label_md: String,
     pub icon: LinkIcon,
     pub route: LinkRoute,
@@ -47,12 +46,18 @@ pub struct Link {
 #[serde(rename_all = "lowercase")]
 #[ts(export, export_to = "types.ts")]
 pub enum TileActionKind {
+    /// Redirect routes: the frontend prepends `redirect_root`.
+    R,
+    R2,
+    Mirror,
+    /// `target` is the path to open.
+    Path,
+    /// `target` is the subdomain name (`//<target>.pc.wiki/`).
+    Subdomain,
     Tool,
     Category,
     Side,
     None,
-    #[allow(dead_code)] // part of the TS type, unused by the processor
-    Link,
 }
 
 #[derive(Debug, Clone, Serialize, TS)]
@@ -86,12 +91,10 @@ pub struct Tool {
     pub description_md: String,
     pub notice_md: Option<String>,
     pub links: Vec<Link>,
+    /// Icon file name; the frontend prepends `image_root` + `icon-tool/`.
     #[serde(skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub icon: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    #[ts(optional)]
-    pub no_icon: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub link_layout: Option<LinkLayout>,
@@ -145,9 +148,9 @@ pub struct ToolList {
 pub struct SideTile {
     pub id: String,
     pub title: String,
-    pub icon: Option<String>,
+    /// Icon file name; the frontend prepends `image_root` + `icon/`.
+    pub icon: String,
     pub size: TileSize,
-    pub href: Option<String>,
     pub action: TileAction,
 }
 
@@ -195,8 +198,8 @@ pub struct Content {
 #[ts(export, export_to = "types.ts")]
 pub struct TileLike {
     pub title: String,
-    pub icon: Option<String>,
-    pub href: Option<String>,
+    /// Icon file name; the frontend prepends `image_root` + `icon/`.
+    pub icon: String,
     pub action: TileAction,
 }
 
@@ -205,9 +208,9 @@ pub struct TileLike {
 pub struct Tile {
     pub id: String,
     pub title: String,
-    pub icon: Option<String>,
+    /// Icon file name; the frontend prepends `image_root` + `icon/`.
+    pub icon: String,
     pub size: TileSize,
-    pub href: Option<String>,
     pub action: TileAction,
 }
 
@@ -245,6 +248,7 @@ pub struct BuildConsts {
     pub icpreg: IcpReg,
     pub noscript: Noscript,
     pub image_root: String,
+    pub redirect_root: String,
 }
 
 /// Registration records per domain, plus the common registration link.
@@ -275,6 +279,8 @@ pub struct AppPage {
     pub brand: String,
     /// Base URL for the site images (`data/public/consts.handlist: image_root`).
     pub image_root: String,
+    /// Base URL for the redirect routes (`data/public/consts.handlist: redirect_root`).
+    pub redirect_root: String,
 }
 
 #[derive(Debug, Clone, Serialize, TS)]

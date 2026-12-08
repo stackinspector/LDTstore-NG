@@ -277,9 +277,10 @@ pub struct CategoryItem {
 #[serde(deny_unknown_fields)]
 pub struct Consts {
     pub copyright: String,
-    /// Base URL for non-icon images (favicons, logos, wallpapers).
+    /// Base URL for images (favicons, logos, wallpapers, icons).
     pub image_root: String,
-    pub routes: Routes,
+    /// Base URL for the redirect routes (`r`, `r2`, `mirror`).
+    pub redirect_root: String,
     pub link_titles: LinkTitles,
     pub mirror_title: String,
     pub icpreg: IcpReg,
@@ -300,17 +301,6 @@ pub struct IcpReg {
 pub struct Noscript {
     pub home: String,
     pub tool: String,
-}
-
-/// URL prefixes from `public/consts.handlist`.
-#[derive(Debug, Deserialize, JsonSchema)]
-#[serde(deny_unknown_fields)]
-pub struct Routes {
-    pub icon: String,
-    pub tool_icon: String,
-    pub r: String,
-    pub r2: String,
-    pub mirror: String,
 }
 
 /// Link labels from `public/consts.handlist`, keyed by the title variant.

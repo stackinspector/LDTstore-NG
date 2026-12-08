@@ -168,11 +168,8 @@ pub fn content(
                     icon: if no_icon {
                         None
                     } else {
-                        Some(shared::tool_icon_url(
-                            tool.icon.as_deref().unwrap_or(tool.name.as_str()),
-                        ))
+                        Some(tool.icon.clone().unwrap_or_else(|| tool.name.clone()))
                     },
-                    no_icon: no_icon.then_some(true),
                     link_layout: tool.templated_tiles.as_ref().map(|_| ir::LinkLayout::Tiles),
                     tile_icon_type: tool
                         .templated_tiles
@@ -208,14 +205,7 @@ pub fn content(
 // ---------------------------------------------------------------------------
 
 fn link(route: &str, target: &str, label: &str, icon: ir::LinkIcon) -> ir::Link {
-    let href = match route {
-        "r" => format!("{}{target}", shared::route_base("r")),
-        "r2" => format!("{}{target}", shared::route_base("r2")),
-        "mirror" => format!("{}{target}", shared::route_base("mirror")),
-        other => panic!("unknown route {other}"),
-    };
     ir::Link {
-        href,
         label_md: label.to_owned(),
         icon,
         route: match route {
@@ -310,39 +300,35 @@ fn action_of(
     name: &str,
     path: Option<&str>,
     subdomain: Option<&str>,
-) -> (Option<String>, ir::TileAction) {
+) -> ir::TileAction {
     use crate::model::TileAction as In;
-    let none = ir::TileAction {
-        kind: ir::TileActionKind::None,
-        target: None,
-    };
-    let target = |kind| ir::TileAction {
+    let target = |kind, target: &str| ir::TileAction {
         kind,
-        target: Some(name.to_owned()),
+        target: Some(target.to_owned()),
     };
     match action {
-        In::R => (Some(shared::router_url("r", name)), none),
-        In::R2 => (Some(shared::router_url("r2", name)), none),
-        In::Mirror => (Some(shared::router_url("mirror", name)), none),
-        In::Path => (
-            Some(path.expect("path action needs a path").to_owned()),
-            none,
+        In::R => target(ir::TileActionKind::R, name),
+        In::R2 => target(ir::TileActionKind::R2, name),
+        In::Mirror => target(ir::TileActionKind::Mirror, name),
+        In::Path => target(
+            ir::TileActionKind::Path,
+            path.expect("path action needs a path"),
         ),
-        In::Subdomain => (
-            Some(format!(
-                "//{}.pc.wiki/",
-                subdomain.expect("subdomain action needs a subdomain")
-            )),
-            none,
+        In::Subdomain => target(
+            ir::TileActionKind::Subdomain,
+            subdomain.expect("subdomain action needs a subdomain"),
         ),
-        In::Side => (None, target(ir::TileActionKind::Side)),
-        In::Tool => (None, target(ir::TileActionKind::Tool)),
-        In::Category => (None, target(ir::TileActionKind::Category)),
-        In::None => (None, none),
+        In::Side => target(ir::TileActionKind::Side, name),
+        In::Tool => target(ir::TileActionKind::Tool, name),
+        In::Category => target(ir::TileActionKind::Category, name),
+        In::None => ir::TileAction {
+            kind: ir::TileActionKind::None,
+            target: None,
+        },
     }
 }
 
-fn tile_action(tile: &crate::model::Tile) -> (Option<String>, ir::TileAction) {
+fn tile_action(tile: &crate::model::Tile) -> ir::TileAction {
     action_of(
         tile.action,
         tile.name.as_deref().unwrap_or_default(),
@@ -354,14 +340,12 @@ fn tile_action(tile: &crate::model::Tile) -> (Option<String>, ir::TileAction) {
 fn board_tile(tile: &crate::model::Tile) -> ir::Tile {
     let title = tile.title.as_deref().unwrap_or_default();
     let name = tile.name.as_deref().unwrap_or(title);
-    let (href, action) = tile_action(tile);
     ir::Tile {
         id: title.to_owned(),
         title: title.to_owned(),
-        icon: Some(shared::icon_url(tile.icon.as_deref().unwrap_or(name))),
+        icon: tile.icon.as_deref().unwrap_or(name).to_owned(),
         size: tile.tile,
-        href,
-        action,
+        action: tile_action(tile),
     }
 }
 
@@ -378,12 +362,10 @@ fn board(groups: &[crate::model::TileGroup]) -> Vec<ir::BoardGroup> {
 fn category_item(item: &crate::model::CategoryItem) -> ir::TileLike {
     let title = item.title.as_str();
     let name = item.name.as_deref().unwrap_or(title);
-    let (href, action) = action_of(item.action, name, None, item.subdomain.as_deref());
     ir::TileLike {
         title: title.to_owned(),
-        icon: Some(shared::icon_url(item.icon.as_deref().unwrap_or(name))),
-        href,
-        action,
+        icon: item.icon.as_deref().unwrap_or(name).to_owned(),
+        action: action_of(item.action, name, None, item.subdomain.as_deref()),
     }
 }
 
@@ -418,7 +400,6 @@ fn side_ir(side: &crate::model::Side) -> ir::Side {
         let template = &block.template;
         for (id, title) in template_tiles(&block.tiles) {
             let title = title.unwrap_or("");
-            let (href, action) = action_of(template.action, id, None, None);
             tiles.push(ir::SideTile {
                 id: if title.is_empty() {
                     id.to_owned()
@@ -426,10 +407,9 @@ fn side_ir(side: &crate::model::Side) -> ir::Side {
                     title.to_owned()
                 },
                 title: title.to_owned(),
-                icon: Some(shared::icon_url(template.icon.as_deref().unwrap_or(id))),
+                icon: template.icon.as_deref().unwrap_or(id).to_owned(),
                 size: template.tile,
-                href,
-                action,
+                action: action_of(template.action, id, None, None),
             });
         }
     }
@@ -443,12 +423,6 @@ fn side_ir(side: &crate::model::Side) -> ir::Side {
 fn side_tile(tile: &crate::model::SideTile) -> ir::SideTile {
     let title = tile.title.as_deref().unwrap_or_default();
     let name = tile.name.as_deref().unwrap_or_default();
-    let (href, action) = action_of(
-        tile.action,
-        name,
-        tile.path.as_deref(),
-        tile.subdomain.as_deref(),
-    );
     ir::SideTile {
         id: if title.is_empty() {
             name.to_owned()
@@ -456,10 +430,14 @@ fn side_tile(tile: &crate::model::SideTile) -> ir::SideTile {
             title.to_owned()
         },
         title: title.to_owned(),
-        icon: Some(shared::icon_url(tile.icon.as_deref().unwrap_or(name))),
+        icon: tile.icon.as_deref().unwrap_or(name).to_owned(),
         size: tile.tile,
-        href,
-        action,
+        action: action_of(
+            tile.action,
+            name,
+            tile.path.as_deref(),
+            tile.subdomain.as_deref(),
+        ),
     }
 }
 
@@ -494,6 +472,7 @@ pub fn tool_page(
             title: config.title.page.clone(),
             brand: config.title.bar.clone(),
             image_root: shared::image_root().to_owned(),
+            redirect_root: shared::redirect_root().to_owned(),
         },
         board: board(major),
         views: views(category),
@@ -517,6 +496,7 @@ pub fn home_page(
             title: config.title.page.clone(),
             brand: config.title.bar.clone(),
             image_root: shared::image_root().to_owned(),
+            redirect_root: shared::redirect_root().to_owned(),
         },
         board: board(major),
         sides: side_map,

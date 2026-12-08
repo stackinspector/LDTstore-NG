@@ -1,14 +1,13 @@
 # ldtstore-data-processor
 
 把 `ldtstore-ng/data/**/*.handlist` 编译成前端消费的内容 IR（`content.json` +
-每页一份 `page.*.json`）。前端用 `IR_DIR=../build/ir/ deno task build` 即可直接从
-这里构建，产物与读取 `frontend/mock/` 时**逐字节相同**。
+每页一份 `page.*.json`）。正式构建由 `builder/` 以库形式调用本 crate，IR 只在内存里存在；
+CLI 写出的 `build/ir/*.json` 只用于调试与人工检查。
 
 ```
-data/*.handlist ──► processor ──► build/ir/{content,page.tool,page.home,page.classic,page.plain}.json
-                                        │
-                                        ▼
-                              frontend build（IR_DIR 指向 build/ir）
+data/*.handlist ──► processor（库） ──► IR（内存） ──► builder ──► dist.tar
+                        │
+                        └─ CLI 时可写 build/ir/*.json
 ```
 
 ## 类型来源（唯一的）
@@ -183,11 +182,11 @@ footer:                # 追加在 shared footer 之后（home 没有这一项�
 
 ## 验证
 
-- 六个 IR 文件与 `frontend/mock/*.json` 语义完全一致；
-- 前端分别用 `mock/` 和 `build/ir/` 构建，`build/dist/` 的 11 个文件哈希相同；
-- 13 个 handlist 文件通过 schema 与引用校验（`cargo run --release -- check`）。
+- 13 个 handlist 文件通过 schema 与引用校验（`cargo run --release -- check`）；
+- `builder` 从同一份 IR 产出 tar（`builder build`），页面与数据都来自它；
+- 类型由 `cargo test` 导出到 `build/types.ts`。
 
 ```bash
-cd ldtstore-ng/processor && cargo run --release
-cd ../frontend && IR_DIR=../build/ir/ deno task build
+cd ldtstore-ng/processor && cargo run --release -- check
+cd ../builder && cargo run --release -- build
 ```

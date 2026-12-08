@@ -9,7 +9,9 @@ must not be lost in a rewrite:
   2. every heading, in the same order;
   3. the full text content, ignoring whitespace between tags.
 
-Usage:
+The builder only writes a tar, so extract the page first:
+
+    tar -xOf build/dist.tar plain.html > build/plain.html
     python3 tools/check-parity.py [old.html] [new.html]
 """
 
@@ -23,7 +25,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 FRONTEND = HERE.parent
 DEFAULT_OLD = FRONTEND.parents[1] / "snapshot/prod/tool/plain.html"
-DEFAULT_NEW = FRONTEND.parents[0] / "build/dist/plain.html"
+DEFAULT_NEW = FRONTEND.parent / "build/plain.html"
 
 TAG = re.compile(r"<[^>]+>")
 HREF = re.compile(r'href="([^"]+)"')

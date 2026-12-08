@@ -239,6 +239,7 @@ pub fn build(data: &Path) -> Result<Output, Vec<Problem>> {
             tool: dataset.consts.noscript.tool.clone(),
         },
         image_root: dataset.consts.image_root.clone(),
+        redirect_root: dataset.consts.redirect_root.clone(),
     };
 
     crate::consts::init(dataset.consts);

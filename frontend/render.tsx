@@ -11,6 +11,7 @@ import { AppPage } from "./src/pages/app-page.tsx";
 import { ClassicPage } from "./src/pages/classic.tsx";
 import { PlainPage } from "./src/pages/plain.tsx";
 import type { AppRuntime, Content, Icp, PageClassic, PagePlain } from "../build/types.ts";
+import type { Roots } from "./src/lib/urls.ts";
 
 type Job =
   | {
@@ -28,7 +29,7 @@ type Job =
     content: Content;
     pageData: PagePlain;
     css: string;
-    imageRoot: string;
+    roots: Roots;
   }
   | {
     out: string;
@@ -36,7 +37,7 @@ type Job =
     pageData: PageClassic;
     icp: Icp | null;
     css: string;
-    imageRoot: string;
+    roots: Roots;
   };
 
 const doc = (html: string) => "<!DOCTYPE html>\n" + html + "\n";
@@ -64,7 +65,7 @@ for (const job of input.jobs) {
           content={job.content}
           page={job.pageData}
           css={job.css}
-          imageRoot={job.imageRoot}
+          roots={job.roots}
         />,
       ),
     );
@@ -75,7 +76,7 @@ for (const job of input.jobs) {
           page={job.pageData}
           icp={job.icp}
           css={job.css}
-          imageRoot={job.imageRoot}
+          roots={job.roots}
         />,
       ),
     );

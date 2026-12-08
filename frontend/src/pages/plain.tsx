@@ -12,6 +12,7 @@
  */
 import type { Content, Link, PagePlain, Tool, ToolList } from "../../../build/types.ts";
 import { Markdown, MarkdownInline } from "../components/Markdown.tsx";
+import { linkHref, type Roots } from "../lib/urls.ts";
 
 const ROLE_HINT = {
   primary: null,
@@ -25,13 +26,17 @@ const SWITCHES = [
   { id: "invert", label: "切换深色/浅色", checked: false },
 ];
 
-function ToolLinks(props: { links: Link[] }) {
+function ToolLinks(props: { links: Link[]; roots: Roots }) {
   if (props.links.length === 0) return null;
   return (
     <ul class="links">
       {props.links.map((link) => (
         <li>
-          <a href={link.href} target="_blank" class={link.icon === "download" ? "dl" : undefined}>
+          <a
+            href={linkHref(props.roots, link.route, link.target)}
+            target="_blank"
+            class={link.icon === "download" ? "dl" : undefined}
+          >
             <MarkdownInline md={link.label_md} />
           </a>
           <code>[{link.route}] {link.target}</code>
@@ -41,12 +46,12 @@ function ToolLinks(props: { links: Link[] }) {
   );
 }
 
-function ToolBody(props: { tool: Tool; note?: string }) {
+function ToolBody(props: { tool: Tool; note?: string; roots: Roots }) {
   const { tool, note } = props;
   return (
     <>
       {tool.description_md ? <Markdown md={tool.description_md} /> : null}
-      <ToolLinks links={tool.links} />
+      <ToolLinks links={tool.links} roots={props.roots} />
       {tool.notice_md
         ? (
           <div class="tool-notice">
@@ -69,7 +74,13 @@ function ToolBody(props: { tool: Tool; note?: string }) {
 const groupId = (key: string) => key.replace(/^group:/, "");
 
 function Section(
-  props: { id: string; list: ToolList; tools: Record<string, Tool>; usedIds: Set<string> },
+  props: {
+    id: string;
+    list: ToolList;
+    tools: Record<string, Tool>;
+    usedIds: Set<string>;
+    roots: Roots;
+  },
 ) {
   const { id, list, tools, usedIds } = props;
   usedIds.add(id);
@@ -104,7 +115,7 @@ function Section(
                 {hint ? <span class="hint">{hint}</span> : null}
               </h3>
             )}
-            <ToolBody tool={tool} note={list.cross_notes?.[toolId]} />
+            <ToolBody tool={tool} note={list.cross_notes?.[toolId]} roots={props.roots} />
           </article>
         );
       })}
@@ -113,9 +124,9 @@ function Section(
 }
 
 export function PlainPage(
-  props: { content: Content; page: PagePlain; css: string; imageRoot: string },
+  props: { content: Content; page: PagePlain; css: string; roots: Roots },
 ) {
-  const { content, page, imageRoot } = props;
+  const { content, page, roots } = props;
   const usedIds = new Set<string>(["toc"]);
 
   return (
@@ -125,9 +136,9 @@ export function PlainPage(
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="referrer" content="never" />
         <title>{page.title}</title>
-        <link rel="icon" type="image/png" href={`${imageRoot}shared/laodi-64px.png`} />
-        <link rel="shortcut icon" href={`${imageRoot}shared/laodi-64px.png`} />
-        <link rel="apple-touch-icon" href={`${imageRoot}shared/laodi-512px.png`} />
+        <link rel="icon" type="image/png" href={`${roots.image}shared/laodi-64px.png`} />
+        <link rel="shortcut icon" href={`${roots.image}shared/laodi-64px.png`} />
+        <link rel="apple-touch-icon" href={`${roots.image}shared/laodi-512px.png`} />
         <style dangerouslySetInnerHTML={{ __html: props.css }} />
       </head>
       <body>
@@ -169,6 +180,7 @@ export function PlainPage(
               list={content.lists[key]}
               tools={content.tools}
               usedIds={usedIds}
+              roots={roots}
             />
           ))}
         </div>

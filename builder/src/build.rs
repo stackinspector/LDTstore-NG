@@ -68,7 +68,10 @@ pub fn build(root: &Path, data: &Path) -> Result<Vec<tar::Entry>, String> {
         "content": content,
         "pageData": plain_page,
         "css": plain_css,
-        "imageRoot": output.consts.image_root,
+        "roots": {
+            "image": output.consts.image_root,
+            "redirect": output.consts.redirect_root,
+        },
     }));
     for (suffix, record) in [("", icp(CLASSIC_REGISTRY)), ("-noreg", None)] {
         jobs.push(json!({
@@ -77,7 +80,10 @@ pub fn build(root: &Path, data: &Path) -> Result<Vec<tar::Entry>, String> {
             "pageData": classic_page,
             "icp": record,
             "css": classic_css,
-            "imageRoot": output.consts.image_root,
+            "roots": {
+                "image": output.consts.image_root,
+                "redirect": output.consts.redirect_root,
+            },
         }));
     }
 
