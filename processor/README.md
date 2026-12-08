@@ -30,7 +30,7 @@ data/*.handlist ──► processor ──► build/ir/{content,page.tool,page.h
 
 ```bash
 cd ldtstore-ng/processor
-cargo run --release -- check      # 用 handlist 的 schema 支持校验全部数据
+cargo run --release -- check      # schema + 跨文件引用校验，失败时给出准确位置
 cargo test                        # 导出 build/types.ts（路径见 .cargo/config.toml）
 ```
 
@@ -48,6 +48,34 @@ cargo run --release -- schema <dir>        # 需要 schema 文件时显式输出
 ```
 
 CLI 用 `argh` 定义（`Args` / `Command` 的 `FromArgs` 派生），`--help` 即用法说明。
+
+## 错误报告
+
+`check` 和 `build` 走同一套校验，**build 在写任何文件之前先校验**，所以坏数据不会以
+panic 或半成品的形式出现。每条问题都带文件、行列和源码片段：
+
+```
+data/tool/tools.handlist:2:7: missing required field `title` (at /0/list/0)
+ 2 |     - name: tbtool
+   |       ^
+data/tool/tools.handlist:3:7: unknown field `titel` (at /0/list/0/titel)
+ 3 |       titel: 图吧工具箱
+   |       ^
+data/tool/major.handlist:13:13: `tool` target `nope` is not a tool group
+ 13 |       name: nope
+    |             ^
+error: 3 problems
+```
+
+校验分三层：
+
+1. **语法**（handlist 解析器）：行列 + 提示；
+2. **结构**（schemars 生成的 schema）：类型、枚举、必填、未知字段；
+3. **引用**（`src/validate.rs`）：重复的工具/组名、`cross`/`cross_notice` 指向的组、
+   `side`/`tool`/`category` 目标是否存在、`path`/`subdomain` 动作是否带对应字段、
+   模板磁贴的动作是否只依赖 id。
+
+未知字段会直接报错（`#[serde(deny_unknown_fields)]`），拼错字段名不会再被静默忽略。
 
 `handlist` 不打算发布到 crates.io，因此依赖**锁定到具体 commit**：
 
@@ -136,9 +164,9 @@ footer:                # 追加在 shared footer 之后（home 没有这一项�
 ## 待定 / 未实现
 
 - `downloads_groups`（分组下载）未实现——当前数据没有用到；需要 IR 增加"分组"概念。
-- `cross` 指向隐藏组：旧版会 `unwrap()` panic，现在会静默写进隐藏组的 `cross`（图形页永远不显示）。建议下一版改成报错。
 - 搜索索引重复文本：旧版 panic，新版保留。
-- 页面级常量（`page.tool`/`page.home` 的标题、品牌、页脚链接）仍写在 `pages.rs` 里，等页面级 handlist 出现后移入数据。
+- 数据修正：`category.handlist` 里 `drv` 原本是 `action: side`（旧站 `side('drv')` 是死点击，
+  `drv` 实际是工具组），已改为 `action: tool`；分类项上未使用的 `keyword` 字段已删除。
 - `mirror` 的 active/locked/synced 只判断"是否存在"，与旧版一致。
 - 已移除 `columns`（见上节）。
 
@@ -146,7 +174,7 @@ footer:                # 追加在 shared footer 之后（home 没有这一项�
 
 - 五个 IR 文件与 `frontend/mock/*.json` 语义完全一致；
 - 前端分别用 `mock/` 和 `build/ir/` 构建，`build/dist/` 的 11 个文件哈希相同；
-- 六个 handlist 文件都能通过对应 schema 的校验。
+- 13 个 handlist 文件通过 schema 与引用校验（`cargo run --release -- check`）。
 
 ```bash
 cd ldtstore-ng/processor && cargo run --release

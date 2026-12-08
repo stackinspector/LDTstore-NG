@@ -56,6 +56,7 @@ pub enum TemplateKind {
 
 /// One entry of `tool/major.handlist`.
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct Tile {
     pub tile: TileSize,
     pub action: TileAction,
@@ -73,6 +74,7 @@ pub struct Tile {
 
 /// A board group; entries without a title have no caption.
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct TileGroup {
     #[serde(default)]
     pub title: Option<String>,
@@ -81,6 +83,7 @@ pub struct TileGroup {
 
 /// One tool in `tool/tools.handlist`.
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct Tool {
     pub name: String,
     pub title: String,
@@ -118,6 +121,7 @@ pub struct Tool {
 
 /// A tool group; a group without a `name` is presented as its single tool.
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct ToolGroup {
     #[serde(default)]
     pub name: Option<String>,
@@ -167,12 +171,14 @@ pub enum LinkTitle {
 
 /// A tool's or panel's tile matrix.
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct TemplatedTiles {
     pub template: TileTemplate,
     pub tiles: TemplateTiles,
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct TileTemplate {
     pub tile: TileSize,
     pub action: TileAction,
@@ -196,6 +202,7 @@ pub enum TemplateTiles {
 
 /// One panel in `tool/sides.handlist` or `home/sides.handlist`.
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct Side {
     pub name: String,
     pub title: String,
@@ -212,6 +219,7 @@ pub struct Side {
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct SideTile {
     pub tile: TileSize,
     pub action: TileAction,
@@ -229,24 +237,28 @@ pub struct SideTile {
 
 /// `tool/category.handlist`: the two tabs of the category view.
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct Category {
     pub tool: CategoryTab,
     pub link: CategoryTab,
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct CategoryTab {
     pub title: String,
     pub content: Vec<CategoryGroup>,
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct CategoryGroup {
     pub title: String,
     pub content: Vec<CategoryItem>,
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct CategoryItem {
     #[serde(default)]
     pub name: Option<String>,
@@ -264,6 +276,7 @@ pub struct CategoryItem {
 
 /// `public/consts.handlist`: copyright, URL prefixes and link labels.
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct Consts {
     pub copyright: String,
     pub routes: Routes,
@@ -273,6 +286,7 @@ pub struct Consts {
 
 /// URL prefixes from `public/consts.handlist`.
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct Routes {
     pub icon: String,
     pub tool_icon: String,
@@ -283,6 +297,7 @@ pub struct Routes {
 
 /// Link labels from `public/consts.handlist`, keyed by the title variant.
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct LinkTitles {
     pub official: String,
     pub link: String,
@@ -303,6 +318,7 @@ impl LinkTitles {
 
 /// `title:` of a page config: the document title and the heading text.
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct PageTitles {
     pub page: String,
     pub bar: String,
@@ -310,6 +326,7 @@ pub struct PageTitles {
 
 /// One `public/footer.handlist` or page `footer:` entry.
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct FooterItem {
     pub text: String,
     pub action: FooterAction,
@@ -325,6 +342,7 @@ pub enum FooterAction {
 
 /// One `pages/*.handlist`: the page title and its extra footer entries.
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct PageConfig {
     pub title: PageTitles,
     #[serde(default)]
@@ -336,12 +354,14 @@ pub struct PageConfig {
 // ---------------------------------------------------------------------------
 
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct PlainPage {
     pub title: PageTitles,
     pub intro: PlainIntro,
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
 pub struct PlainIntro {
     pub title: String,
     pub text: String,

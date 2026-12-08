@@ -21,7 +21,6 @@ tool:
         - name: hardware
           title: 综合工具
           action: category
-          keyword: 综合工具
     - title: 用途类
       content:
         - name: info
@@ -94,7 +93,7 @@ link:
       content:
         - name: drv
           title: 板厂下载链接
-          action: side
+          action: tool
         - name: other-collection
           icon: other
           title: 工具站推荐

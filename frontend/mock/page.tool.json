@@ -507,7 +507,7 @@
        "icon": "//s0.ldt.pc.wiki/image/icon/drv.webp",
        "href": null,
        "action": {
-        "kind": "side",
+        "kind": "tool",
         "target": "drv"
        }
       },

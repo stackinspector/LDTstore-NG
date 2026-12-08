@@ -291,7 +291,7 @@ fn tool_links(tool: &crate::model::Tool) -> Vec<ir::Link> {
 }
 
 /// A tile matrix lists ids (no captions) or id → caption pairs.
-fn template_tiles(tiles: &crate::model::TemplateTiles) -> Vec<(&str, Option<&str>)> {
+pub(crate) fn template_tiles(tiles: &crate::model::TemplateTiles) -> Vec<(&str, Option<&str>)> {
     match tiles {
         crate::model::TemplateTiles::Ids(ids) => ids.iter().map(|id| (id.as_str(), None)).collect(),
         crate::model::TemplateTiles::Captions(map) => map

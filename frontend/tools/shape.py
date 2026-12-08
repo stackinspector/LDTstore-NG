@@ -223,11 +223,25 @@ def shape(plain: dict, tool: dict) -> tuple[dict, dict, dict]:
     tool_config = page_config("tool")
     tool_title, tool_bar = page_titles(tool_config)
 
+    # The old page called side('drv') for a category item whose target is a tool
+    # group: a dead click. The handlist authors it as `tool`, so keep the fixture
+    # in sync with the processor's interpretation.
+    views = tool["views"]
+    group_ids = {key.removeprefix("group:") for key in content["lists"]}
+    side_ids = set(content["sides"])
+    for tab in views.values():
+        for group in tab["groups"]:
+            for item in group["items"]:
+                action = item["action"]
+                target = action.get("target")
+                if action["kind"] == "side" and target not in side_ids and target in group_ids:
+                    item["action"] = {"kind": "tool", "target": target}
+
     page_tool = {
         "kind": "tool",
         "page": {"title": tool_title, "brand": tool_bar},
         "board": tool["board"],
-        "views": tool["views"],
+        "views": views,
         "footer": {
             "copyright_md": consts["copyright"],
             "links": footer_links(shared_footer, tool_config),
